@@ -1991,6 +1991,25 @@ html body #page#page#page#page.kllight .hb2 .kh-grid .ke-big p{font-size:14px!im
 #page.kllight .kv-nf-n{flex-wrap:wrap}
 #page.kllight .kv-jp{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;flex-basis:100%;margin-top:8px;font-size:12.5px;line-height:1.35;color:#3A3A3A}
 #page.kllight .kv-jp em{font:700 10px/1.6 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#8B867C}
+
+/* Klockit: needs triangulation as a triangle */
+#page.kllight .kv-tri{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;row-gap:clamp(20px,3vw,40px);max-width:880px;margin:0 auto 40px;padding:8px 0}
+#page.kllight .kv-tri-s{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+#page.kllight .kv-tri-s path{fill:rgba(37,62,171,.05);stroke:#253EAB;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#page.kllight .kv-tri-s path.sp{fill:none;stroke:#CFC9BC;stroke-dasharray:4 4}
+#page.kllight .kv-tv{position:relative;z-index:1;width:min(100%,280px);padding:16px 18px;background:#fff;border:1px solid #DDD6CC;border-top:4px solid var(--c)}
+#page.kllight .kv-tv.f{--c:#253EAB;grid-column:1/3;grid-row:1;justify-self:center}
+#page.kllight .kv-tv.c{--c:#F9DE4A;grid-column:1;grid-row:3;justify-self:start}
+#page.kllight .kv-tv.t{--c:#528B60;grid-column:2;grid-row:3;justify-self:end}
+#page.kllight .kv-tv b{display:flex;align-items:center;gap:8px;font:700 18px/1.2 'Hanken Grotesk',sans-serif;color:#1C1C1C;margin-bottom:8px}
+#page.kllight .kv-tv b i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+#page.kllight .kv-tv.c b i{border:1.5px solid #DDD6CC}
+#page#page#page#page.kllight .hb2 .kv-tv p{display:grid;grid-template-columns:44px 1fr;gap:8px;margin:4px 0 0!important;font-size:14px!important;line-height:1.4!important;color:#3A3A3A!important}
+#page.kllight .kv-tv em{font:700 10px/1.9 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#8B867C}
+#page.kllight .kv-tc{position:relative;z-index:1;grid-column:1/3;grid-row:2;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 26px;background:#1C1C1C;border-radius:40px;text-align:center}
+#page.kllight .kv-tc span{font:700 10px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F9DE4A}
+#page.kllight .kv-tc b{font:700 20px/1.2 'Hanken Grotesk',sans-serif;color:#fff}
+@media (max-width:600px){#page.kllight .kv-tv{width:min(100%,168px);padding:12px}#page.kllight .kv-tv.f{width:min(100%,200px)}#page.kllight .kv-tv b{font-size:15px}#page#page#page#page.kllight .hb2 .kv-tv p{grid-template-columns:1fr;gap:0;font-size:12.5px!important}#page.kllight .kv-tc{padding:12px 18px}#page.kllight .kv-tc b{font-size:17px}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14279,11 +14298,16 @@ function kvNeedFlow(){
     ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it themselves','ahead of time','Appliance Passport + Health Report Card','Health, risk, the next action and the next check'],
     ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is the hardest step','trusted','Measured health checks + verified experts','Efficiency tools take readings before and after; only trained technicians with a Klockit ID recommend work'],
     ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 52% use two or more channels · 53% want it for their parents','handled','Auto-scheduled visits + updates for family','A slot is held; confirm it or do nothing. Family who aren’t there get proof and updates']];
-  return `<div class="kv-core"><span>Core need</span><b>Peace of mind</b><p>Held by three needs. Each one comes from a job households are trying to do, and the pain that gets in the way.</p></div>
+  const V=[['f','Foresight','Keep the home running','No early warning'],['c','Convenience','Care without chasing','Effort outweighs urgency'],['t','Trust','Know the work is right','An unreliable process']];
+  return `<div class="kv-tri" role="img" aria-label="Needs triangulation. Three needs, foresight, convenience and trust, each from a job and a pain, hold up the core need: peace of mind.">
+    <svg class="kv-tri-s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L17 84H83Z"/><path class="sp" d="M50 14L50 50M17 84L50 50M83 84L50 50"/></svg>
+    ${V.map(([k,n,job,pain])=>`<div class="kv-tv ${k}"><b><i></i>${n}</b><p><em>Job</em>${job}</p><p><em>Pain</em>${pain}</p></div>`).join('')}
+    <div class="kv-tc"><span>Core need</span><b>Peace of mind</b></div>
+  </div>
   <div class="kv-nf">
     <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>What households want</span><span>How Klockit answers</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
-      <div class="kv-nf-n"><i></i><b>${n}</b><small class="kv-jp"><em>Job</em>${job}<em>Pain</em>${pain}</small></div>
+      <div class="kv-nf-n"><i></i><b>${n}</b></div>
       <div class="kv-nf-q"><p>“${q}”</p><small>${src}</small></div>
       <div class="kv-nf-w"><span>Care that’s</span><b>${want}</b></div>
       <div class="kv-nf-f"><b>${feat}</b><p>${d}</p></div>
