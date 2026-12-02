@@ -2030,6 +2030,13 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kbp-loop span{p
 #page#page#page#page#page.kllight .hb2 .kw-l{margin-top:clamp(56px,6vw,88px)!important}
 #page#page#page#page.kllight .hb2 .kbx + .kx-beta,#page#page#page#page.kllight .hb2 .kx-beta + .kx-ev{margin-top:clamp(56px,6vw,80px)!important}
 #page#page#page#page.kllight .hb2 .ke-pair + .ke-four{margin-top:28px!important}
+
+/* Klockit: needs triangulation, triangle diagram */
+#page.kllight .kvt-svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
+#page.kllight .kvt-o{stroke:#253EAB;stroke-width:1.4;stroke-dasharray:2 5;stroke-linecap:round}
+#page.kllight .kvt-cy{stroke:#253EAB;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+#page.kllight .kv-tri{display:none}
+@media (max-width:640px){#page.kllight .kvt-svg{display:none}#page.kllight .kv-tri{display:grid}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14315,13 +14322,47 @@ function kvState(){
     </ol>
   </figure>`;
 }
+function kvTriSvg(){
+  const A=[500,130],B=[190,560],C=[810,560],G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+  const sc=(P,k)=>[G[0]+k*(P[0]-G[0]),G[1]+k*(P[1]-G[1])], f=v=>v.toFixed(1), pt=P=>f(P[0])+' '+f(P[1]);
+  const lerp=(P,Q,t)=>[P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t];
+  const F="font-family:'Hanken Grotesk',Helvetica Neue,Arial,sans-serif";
+  const lab=(P,Q,t,off,txt,k)=>{const d=[Q[0]-P[0],Q[1]-P[1]],L=Math.hypot(...d),u=[d[0]/L,d[1]/L];let n=[u[1],-u[0]];const m=lerp(P,Q,t);
+    const toG=[G[0]-m[0],G[1]-m[1]]; if(n[0]*toG[0]+n[1]*toG[1]>0) n=[-n[0],-n[1]];
+    let ang=Math.atan2(u[1],u[0])*180/Math.PI; if(ang>90||ang<-90) ang+=180;
+    const x=m[0]+n[0]*off,y=m[1]+n[1]*off;
+    return `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${f(ang)} ${f(x)} ${f(y)})" style="${F};font-size:13.5px;fill:#1C1C1C"><tspan style="font-size:10.5px;font-weight:700;letter-spacing:.12em;fill:${k}">${txt[0]}</tspan>  ${txt[1]}</text>`;};
+  const I=[sc(A,.46),sc(B,.46),sc(C,.46)], R=[sc(A,.62),sc(B,.62),sc(C,.62)];
+  const seg=(P,Q)=>{const a=lerp(P,Q,.16),b=lerp(P,Q,.84);return `<path d="M${pt(a)}L${pt(b)}" class="kvt-cy" marker-end="url(#kvtAr)"/>`;};
+  const box=(x,y,n,t,c,tc)=>`<g><rect x="${x}" y="${y}" width="210" height="40" fill="#fff" stroke="${c==='#F9DE4A'?'#C9A80A':c}" stroke-width="1.4"/><rect x="${x}" y="${y}" width="40" height="40" fill="${c}"/><text x="${x+20}" y="${y+25.5}" text-anchor="middle" style="${F};font-size:14px;font-weight:700;fill:${tc}">${n}</text><text x="${x+56}" y="${y+26}" style="${F};font-size:17px;font-weight:700;fill:#1C1C1C">${t}</text></g>`;
+  const tip=(P,dx,dy)=>`<path d="M${pt(P)}l${dx} ${dy}" class="kvt-o" marker-end="url(#kvtTip)"/>`;
+  return `<svg class="kvt-svg" viewBox="0 0 1000 646" role="img" aria-label="Needs triangulation. Three needs sit at the corners: 01 Foresight, job keep the home running, pain no early warning; 02 Trust, job know the work is right, pain an unreliable process; 03 Convenience, job care without chasing, pain effort outweighs urgency. At the centre, the core need they hold up: peace of mind.">
+    <defs>
+      <radialGradient id="kvtG" cx="${f(G[0]/10)}%" cy="${f(G[1]/6.8)}%" r="42%"><stop offset="0" stop-color="#253EAB" stop-opacity=".22"/><stop offset=".55" stop-color="#253EAB" stop-opacity=".07"/><stop offset="1" stop-color="#253EAB" stop-opacity="0"/></radialGradient>
+      <marker id="kvtAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#253EAB"/></marker>
+      <marker id="kvtTip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#253EAB"/></marker>
+    </defs>
+    <path d="M${pt(A)}L${pt(B)}L${pt(C)}Z" fill="url(#kvtG)" class="kvt-o"/>
+    ${tip(A,0,-30)}${tip(B,-26,18)}${tip(C,26,18)}
+    ${seg(R[0],R[2])}${seg(R[2],R[1])}${seg(R[1],R[0])}
+    <path d="M${pt(I[0])}L${pt(I[1])}L${pt(I[2])}Z" fill="#253EAB"/>
+    <text x="${G[0]}" y="${f(G[1]+2)}" text-anchor="middle" style="${F};font-size:10.5px;font-weight:700;letter-spacing:.16em;fill:#F9DE4A">CORE NEED</text>
+    <text x="${G[0]}" y="${f(G[1]+28)}" text-anchor="middle" style="${F};font-size:21px;font-weight:700;fill:#fff">Peace of mind</text>
+    ${lab(B,A,.76,16,['JOB','Keep the home running'],'#253EAB')}${lab(A,C,.24,16,['PAIN','No early warning'],'#253EAB')}
+    ${lab(A,C,.76,16,['JOB','Know the work is right'],'#3F7A4E')}${lab(C,B,.24,20,['PAIN','An unreliable process'],'#3F7A4E')}
+    ${lab(C,B,.76,20,['JOB','Care without chasing'],'#9A7B00')}${lab(B,A,.24,16,['PAIN','Effort outweighs urgency'],'#9A7B00')}
+    ${box(395,40,'01','Foresight','#253EAB','#fff')}
+    ${box(770,592,'02','Trust','#528B60','#fff')}
+    ${box(20,592,'03','Convenience','#F9DE4A','#1C1C1C')}
+  </svg>`;
+}
 function kvNeedFlow(){
   const R=[
     ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it themselves','ahead of time','Appliance Passport + Health Report Card','Health, risk, the next action and the next check'],
     ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is the hardest step','trusted','Measured health checks + verified experts','Efficiency tools take readings before and after; only trained technicians with a Klockit ID recommend work'],
     ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 52% use two or more channels · 53% want it for their parents','handled','Auto-scheduled visits + updates for family','A slot is held; confirm it or do nothing. Family who aren’t there get proof and updates']];
   const V=[['f','Foresight','Keep the home running','No early warning'],['c','Convenience','Care without chasing','Effort outweighs urgency'],['t','Trust','Know the work is right','An unreliable process']];
-  return `<div class="kv-tri" role="img" aria-label="Needs triangulation. Three needs, foresight, convenience and trust, each from a job and a pain, hold up the core need: peace of mind.">
+  return `${kvTriSvg()}<div class="kv-tri" role="img" aria-label="Needs triangulation. Three needs, foresight, convenience and trust, each from a job and a pain, hold up the core need: peace of mind.">
     <svg class="kv-tri-s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L17 84H83Z"/><path class="sp" d="M50 14L50 50M17 84L50 50M83 84L50 50"/></svg>
     ${V.map(([k,n,job,pain])=>`<div class="kv-tv ${k}"><b><i></i>${n}</b><p><em>Job</em>${job}</p><p><em>Pain</em>${pain}</p></div>`).join('')}
     <div class="kv-tc"><span>Core need</span><b>Peace of mind</b></div>
