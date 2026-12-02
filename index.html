@@ -13274,7 +13274,7 @@ function stdShell(root,p){
     head.className='cs-chap std';
     head.innerHTML=`<div class="cs-chap-top"><span class="cs-chap-n">${pad(i+1)}<em> / ${pad(N)}</em></span><ol class="cs-chap-t" aria-hidden="true">${chaps.map((_,j)=>`<li class="${j<i?'d':j===i?'c':''}"></li>`).join('')}</ol></div><h2 class="cs-chap-h">${c.name}</h2>${sub?`<p class="cs-chap-s">${sub}</p>`:''}`;
     c.head=head;
-    if(typeof RTOOLS!=='undefined'&&RTOOLS[head.id]&&!head.querySelector('.cs-rt')){ const q=RQ[head.id]||[]; head.insertAdjacentHTML('beforeend',`${q[0]?`<p class="cs-rq"><span>Research question</span>${q[0]}</p>`:''}<div class="cs-rt"><span>Research methods</span><ul>${RTOOLS[head.id].map(t=>`<li>${t}</li>`).join('')}</ul></div>${q[1]?`<p class="cs-rm"><span>What it measured</span>${q[1]}</p>`:''}`); }
+    if(typeof RTOOLS!=='undefined'&&RTOOLS[head.id]&&!head.querySelector('.cs-rt')){ const q=RQ[head.id]||[]; head.insertAdjacentHTML('beforeend',`${q[0]?`<p class="cs-rq"><span>Research question</span>${q[0]}</p>`:''}<div class="cs-rt"><span>Research methods</span><ul>${RTOOLS[head.id].map(t=>`<li>${t}</li>`).join('')}</ul></div>`); }
     if(p!=='gp') c.mem.slice(1).forEach(({el})=>{ const nm=nameOf(el), s=subOf(el); el.className='cs-subchap'; el.innerHTML=`<span class="cs-subchap-k">${nm}</span>${s?`<p class="cs-subchap-s">${s}</p>`:''}`; });
   });
   chaps.forEach(c=>{ const h=c.head, q=h&&RQ[h.id]; if(!q||!q[2]||h.dataset.bw) return; h.dataset.bw='1';
