@@ -14724,7 +14724,7 @@ function kxContext(){
 function kxHeard(){
   const D=[[68,'decide, find and remember servicing themselves','Survey'],[48,'say finding a trusted technician is hardest','Survey'],[52,'look after the home through 2+ channels','Survey'],[53,'would like it for their parents (8 of 15)','Interviews']];
   return `<p class="kh-ss"><b>Survey: 25</b> urban Indians, mostly in tier 1 cities</p>
-  <div class="kvb" role="img" aria-label="${D.map(([v,t])=>v+'% '+t).join('; ')}">${D.map(([v,t,src],i)=>`<div class="kvb-c${i===3?' iv':''}"><div class="kvb-t"><i style="height:${v}%"><b>${v}<small>%</small></b></i></div><p>${t}</p><span>${src}</span></div>`).join('')}</div>
+  <div class="kvb" role="img" aria-label="${D.map(([v,t])=>v+'% '+t).join('; ')}">${D.map(([v,t,src],i)=>`<div class="kvb-c${i===3?' iv':''}"><div class="kvb-t"><i style="height:${v}%"></i><b style="bottom:calc(${v}% + 6px)">${v}<small>%</small></b></div><p>${t}</p><span>${src}</span></div>`).join('')}</div>
   <p class="kh-ss kh-ss2"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>`;
 }
 
