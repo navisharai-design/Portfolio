@@ -13047,7 +13047,7 @@ function pxDD(){
 function stdLearn(o){
   const li=x=>Array.isArray(x)?`<li><b>${x[0]}</b> ${x[1]}</li>`:`<li>${x}</li>`;
   const g=(k,a)=>a&&a.length?`<div class="ls-g"><span class="ls-k">${k}</span><ul>${a.map(li).join('')}</ul></div>`:'';
-  return `<div class="ls-learn"><div class="ls-col">${g('What I learned',(o.learned||[]).slice(0,3))}</div>
+  return `<div class="ls-learn"><div class="ls-col">${g('What I learned',(o.learned||[]).slice(0,o.max||3))}</div>
     <figure class="ls-ty">${o.media||''}<p class="ls-t">Thank you.</p>${o.by?`<p class="ls-by">${o.by}</p>`:''}</figure></div>`;
 }
 function pixCaseHTML(){
@@ -14736,7 +14736,7 @@ function klockitCaseHTML(){
   </section>
 
   <section class="kxs kl-f" id="kl-learn">
-    ${stdLearn({
+    ${stdLearn({ max:4,
       learned:[['Look for the third need.','Foresight only appeared when the flow, competitors and people sat side by side.'],['Test the price, not just the service.','The pop-up showed the service felt right; what people would pay for a plan needs its own test.'],['Appliances alone won’t sell a subscription.','Feedback we received: people won’t pay a subscription for appliance care alone. The next version has to cover more of the home.'],['Bring the supply side in early.','Technicians shape the service as much as households do, so they belong in it from week one.']],
       media:`<div class="ls-m ls-cov"><video class="kx-ty-v" autoplay muted loop playsinline preload="metadata" poster="${IMG.kl_ty_p}" aria-label="The Klockit team walking down a corridor at NID, waving and smiling"><source src="${IMG.kl_ty_v}" type='video/mp4; codecs="avc1.640028"'><source src="${IMG.kl_ty_v_webm}" type='video/webm; codecs="vp9"'></video></div>`})}
   </section>
