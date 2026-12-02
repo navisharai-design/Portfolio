@@ -1913,6 +1913,9 @@ html body #page#page#page#page.kllight .kh-grid{row-gap:44px}
 #page#page#page#page.kllight .hb2 .kh-dir li{font-size:14px!important;line-height:1.45!important;color:#1C1C1C!important}
 @media (max-width:1100px){#page.kllight .kh-dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){#page.kllight .kh-dir{grid-template-columns:minmax(0,1fr)}}
+
+#page.kllight .kst-q u.d{--u:#F6D7C3}
+#page#page#page#page.kllight .kst-q p{font-size:clamp(24px,2.8vw,36px)!important;line-height:1.25!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14524,7 +14527,7 @@ function kxHeard(){
     ['Understand','Make appliance health easier to understand.','2 and 6',['Appliance health assessments','Maintenance history','Context-specific care recommendations']],
     ['Trust','Make professional servicing more dependable.','3',['Verified technicians','Repeat technician preference','Transparent service records and follow-ups']],
     ['Coordinate','Reduce the responsibility of managing appliance care.','4',['Centralised service management','Remote service updates','One place for all appliance records']]].map(([h,t,r,l],n)=>`<article><span class="kn-k">0${n+1}</span><h4>${h}</h4><p>${t}</p><small class="kh-resp">Responds to insight${r.length>1?'s':''} ${r}</small><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
-  <div class="kst-q"><span>The question</span><p>How might home care feel <u class="f">continuous</u>, <u class="t">trustworthy</u> and <u class="c">low-effort</u>?</p></div>`;
+  <div class="kst-q"><span>The question</span><p>How might we help households <u class="f">anticipate</u> what their home needs, <u class="d">understand</u> its health, <u class="t">trust</u> who looks after it and <u class="c">coordinate</u> care, without carrying it alone?</p></div>`;
 }
 
 function bindKst(){
