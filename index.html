@@ -1890,6 +1890,15 @@ html body #page#page#page#page.kllight .kh-grid{row-gap:44px}
 #page.kllight .kl-ctx-c span{display:block;font:700 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F9DE4A}
 #page#page#page#page.kllight .hb2 .kl-ctx-c p{margin:10px 0 0!important;max-width:44em;font:400 clamp(20px,2vw,26px)/1.35 'Hanken Grotesk',sans-serif!important;color:#fff!important}
 #page#page#page#page.kllight .hb2 .kl-ctx-c p b{font-weight:600;color:#F9DE4A!important}
+
+/* Klockit: six key research insights */
+#page.kllight .kh-ins-l{margin:40px 0 14px;font:700 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1C1C1C}
+#page.kllight .kh-ins2 article{display:flex;flex-direction:column;gap:10px}
+#page#page#page#page.kllight .hb2 .kh-ins2 h4{margin:0!important}
+#page.kllight .kh-ins2 .kh-tags{font:500 12px/1.45 'Hanken Grotesk',sans-serif;color:#6B6B6B}
+#page#page#page#page.kllight .hb2 .kh-ins2 p{margin:0!important;font-size:15px!important;line-height:1.55!important;color:#3A3A3A!important}
+#page.kllight .kh-ten{margin-top:auto;padding:12px 14px;border-left:3px solid #F9DE4A;background:#FBF8EC;font-size:14.5px;line-height:1.5;color:#1C1C1C}
+#page.kllight .kh-ten span{display:block;margin-bottom:4px;font:700 10.5px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#253EAB}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14483,11 +14492,18 @@ function kxContext(){
 function kxHeard(){
   const D=[['Self-managed','decide, find a technician and remember servicing themselves',68,''],['Trust is the hardest part','say finding a trusted technician is the hardest step',48,'k'],['Scattered','look after the home through two or more channels',52,'']];
   const big=([k,t,v,c])=>`<div class="ke-big ${c} kh-b"><span class="kh-bk">${k}</span><b>${v}<small>%</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>0%</span><span>100%</span></div><p>${t}</p></div>`;
-  const I=[['01 · Fix it when it breaks','Care is reactive. The AC is the one exception.','The older generation in India generally has a reactive mindset. They prefer paying for repairs only when something breaks.'],['02 · Trust','Trust is lost before the technician arrives.','You have to find a carpenter, he will give a quote, you don’t know whether that’s an appropriate quote or not. So trust is not there.'],['03 · Slipping through','Care gets forgotten when life moves.','The warranty also ended, and I also came here, so I forgot about it.'],['04 · Scattered cover','Warranties and AMCs don’t earn belief.','They took a 3-year extended warranty, and immediately like a month or two after the extension period, the TV was out.']];
+  const I=[
+    ['Maintenance is driven by failure, not foresight.','Preventive vs. reactive behaviour · Spending behaviour · Attitude','Homeowners tend to spend on appliance maintenance when a problem becomes noticeable or starts disrupting daily life. When appliances continue functioning, maintenance is easier to postpone, even if servicing is due.','People want their appliances to last longer, but don’t see an immediate reason to spend on maintaining something that is still working.'],
+    ['Homeowners know when something is wrong, but not necessarily what is wrong.','Awareness and knowledge · Appliance issues · Appliance age','People often identify appliance problems through visible symptoms, unusual sounds or declining performance. However, identifying the actual issue, its severity and the maintenance required is more difficult.','Homeowners are expected to make maintenance decisions without having the technical knowledge to assess appliance health.'],
+    ['Finding a technician is easy; trusting one is difficult.','Trust · Current technician choice · Existing alternatives','Homeowners rely on recommendations, familiar technicians and previous experiences when choosing service providers. Although platforms make technicians accessible, accessibility does not automatically translate into trust.','People want the convenience of organised services without compromising the confidence that comes from dealing with someone familiar.'],
+    ['Appliance care depends on the homeowner’s ability to remember and coordinate.','Remote management · Spending behaviour · Learning from past experiences','Maintenance involves remembering service schedules, finding technicians, coordinating visits and following up. These responsibilities may also be distributed among family members, particularly when the homeowner is not physically present.','Maintaining appliances is an ongoing responsibility, but there is no consistent system to manage it collectively.'],
+    ['Not all appliances deserve the same urgency.','Categorisation and prioritisation · Appliance type · Spending behaviour','Homeowners prioritise maintenance based on how essential an appliance is to their everyday routine. A malfunctioning refrigerator or washing machine may demand immediate attention, while other appliance issues can wait.','Maintenance decisions are based on immediate household disruption rather than the actual condition or long-term maintenance needs of an appliance.'],
+    ['Appliance maintenance is influenced by conditions beyond the appliance itself.','Weather · Water quality · Seasonal factors · Type of house','Appliance usage and maintenance requirements vary according to environmental conditions, household context and usage patterns. A standardised maintenance schedule may not reflect these differences.','Homeowners need maintenance recommendations that reflect how and where their appliances are used, rather than generic service intervals.']];
   return `<p class="kh-ss"><b>Survey: 25</b> urban Indians, mostly in tier 1 cities</p>
   <div class="ke-pair kh-pair kh-grid">${[...D,['For their parents','of interviewees would like it for their parents (8 of 15)',53,'k']].map(big).join('')}</div>
   <p class="kh-ss kh-ss2"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>
-  <div class="kh-ins">${I.map(([e,h,q])=>`<article><span class="kn-k">${e}</span><h4>${h}</h4><blockquote>“${q}”</blockquote></article>`).join('')}</div>
+  <p class="kh-ins-l">Key research insights</p>
+  <div class="kh-ins kh-ins2">${I.map(([h,t,b,x],n)=>`<article><span class="kn-k">0${n+1}</span><h4>${h}</h4><small class="kh-tags">${t}</small><p>${b}</p><div class="kh-ten"><span>Underlying tension</span>${x}</div></article>`).join('')}</div>
   <div class="kst-q"><span>The question</span><p>How might home care feel <u class="f">continuous</u>, <u class="t">trustworthy</u> and <u class="c">low-effort</u>?</p></div>`;
 }
 
