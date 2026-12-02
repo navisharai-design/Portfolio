@@ -2104,6 +2104,16 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t b{left:0;
 #page.kllight .kmx-w{max-width:760px;margin-left:auto;margin-right:auto}
 #page#page#page#page.kllight .hb2 .kh-ss3{margin:0 0 clamp(40px,5vw,64px)!important}
 #page#page#page#page.kllight .hb2 .kv-nf{margin-top:24px!important}
+
+/* Klockit: matrix takeaway caption */
+#page#page#page#page.kllight .hb2 .kmx-cap{max-width:760px;margin:20px auto 0!important;padding-left:30px;font-size:16px!important;line-height:1.5!important;color:#1C1C1C!important}
+#page.kllight .kmx-cap b{color:#253EAB}
+#page#page#page#page.kllight .hb2 .kmx-cap + .kx-src{max-width:760px;margin:8px auto 0!important;padding-left:30px}
+@media (max-width:760px){#page#page#page#page.kllight .hb2 .kmx-cap,#page#page#page#page.kllight .hb2 .kmx-cap + .kx-src{padding-left:0}}
+
+html body #page#page#page#page#page#page#page.kllight #pContent .kmx-cap + .kx-src{max-width:760px!important;margin:8px auto 0!important;padding-left:30px!important;box-sizing:border-box}
+html body #page#page#page#page#page#page#page.kllight #pContent .kmx-cap{box-sizing:border-box}
+@media (max-width:760px){html body #page#page#page#page#page#page#page.kllight #pContent .kmx-cap + .kx-src{padding-left:0!important}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13562,7 +13572,8 @@ function kxMatrix(){
   </div>
   <div class="kmx-x"><span>← Reactive: care starts after something breaks</span><span>Preventive: care starts before →</span></div>
   <div class="kmx-y"><span>↑ The whole home</span><span>One product or trade ↓</span></div></div>
-  <p class="kx-src">Placement is the team’s reading of what each offers, not measured data.</p>`;
+  <p class="kmx-cap"><b>The reactive trap.</b> Almost every player earns only when something breaks, so nobody is paid to catch AC gas running low or an RO filter clogging before it fails.</p>
+    <p class="kx-src">Placement is the team’s reading of what each offers, not measured data.</p>`;
 }
 function kxSpectrum(){
   const st=[['01','Reactive','Something has already broken'],['02','Customer-scheduled','A routine visit the customer books'],['03','Preventive, customer-triggered','A plan exists; the customer still asks'],['04','Preventive by design','Triggered by the appliance’s condition']];
