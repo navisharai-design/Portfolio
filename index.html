@@ -2024,7 +2024,7 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kbp-loop::befor
 html body #page#page#page#page#page#page#page.kllight #pContent .kbp-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 10px;background:#FFFCF4;font-size:12px;font-weight:600;color:#253EAB;white-space:nowrap}
 
 /* Klockit: breathing room between blocks */
-#page#page#page#page.kllight .hb2 .kv-nf,html body #page#page#page#page#page.kllight article .kv-nf ~ .kst-q{margin-top:clamp(64px,7vw,104px)!important}
+html body #page#page#page#page#page.kllight article .kv-tri ~ .kst-q{margin-top:clamp(64px,7vw,104px)!important}
 #page.kllight .kv-tri{margin-bottom:0}
 #page#page#page#page.kllight .hb2 .kl-what-s + .kxc{margin-top:clamp(40px,4vw,56px)!important}
 #page#page#page#page#page.kllight .hb2 .kw-l{margin-top:clamp(56px,6vw,88px)!important}
@@ -2099,6 +2099,11 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t b{left:0;
 @media (max-width:600px){html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t::before,html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t i{left:0;right:auto;width:36px}}
 
 @media (max-width:600px){html body #page#page#page#page#page#page#page.kllight #pContent .kvb-c span{letter-spacing:.04em;font-size:9.5px}}
+
+/* Klockit: smaller market matrix, interview line above insights */
+#page.kllight .kmx-w{max-width:760px;margin-left:auto;margin-right:auto}
+#page#page#page#page.kllight .hb2 .kh-ss3{margin:0 0 clamp(40px,5vw,64px)!important}
+#page#page#page#page.kllight .hb2 .kv-nf{margin-top:24px!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13006,7 +13011,7 @@ const CS_TINT={
   wtlight:['#F6F5EB','#F3EEDF','#ECEFE2','#EEF2E8','#F5F0D9','#F3E9DF','#EAEFE1','#EDF2E6','#F6F5EB']
 };
 const CHNAME={gu:{context:'Context',research:'Behavioural analysis',insights:'Root cause',problem:'Persona & empathy',validation:'UX audit',solution:'Designing the feature',outcome:'Why GPay',learn:'Recommendation'},hb:{context:'Project overview',research:'Discovery phase',validation:'Validation phase'},kk:{context:'The opportunity',research:'Consumer research',insights:'Insight to strategy',problem:'The pairing system',solution:'Identity & packaging',validation:'The pairing ritual',outcome:'Strategic outcome',learn:'Learnings'}};
-const CHSUB={kl:{context:'',approach:'',idea:'How each need, and the insights behind it, shaped a part of Klockit.',klockit:'',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
+const CHSUB={kl:{context:'',approach:'',idea:'',klockit:'',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
 function chapterize(root){
   const first=root.querySelector('.hb-side [data-jump]'); if(!first) return;
   root.querySelectorAll('.hb-side [data-jump]').forEach(b=>{ if(!document.getElementById(b.dataset.jump)) b.remove(); });
@@ -13546,7 +13551,7 @@ function kxRipple(){
 }
 
 function kxMatrix(){
-  const D=[['Local technicians','A fix when called, one trade at a time',12,84,'g'],['Urban Company','Sells a visit, across many home services',22,24,'g'],['Croma ZipCare','Sells a contract across appliances',46,62,'g'],['Brand AMCs and extended warranties','A plan for one brand or one product',64,84,'g']];
+  const D=[['Local technicians','A fix when called, one trade at a time',18,72,'g'],['Urban Company','Sells a visit, across many home services',22,24,'g'],['Croma ZipCare','Sells a contract across appliances',42,56,'g'],['Brand AMCs and extended warranties','A plan for one brand or one product',63,72,'g']];
   return `<div class="kmx-w"><div class="kmx" role="img" aria-label="Competitive matrix of home care. Horizontal axis: how care starts, from reactive, after something breaks, to preventive, before it breaks. Vertical axis: what it covers, from one product or trade to the whole home. Local technicians are reactive and cover one trade. Urban Company is mostly reactive and covers many home services. Croma ZipCare sells contracts across appliances. Brand AMCs and extended warranties are plans for one brand or product. Klockit starts as preventive care across appliances of any brand, and grows towards preventive care for the whole home, the open space.">
     <div class="kmx-q tr"><span>Open space</span><b>Preventive care for the whole home</b></div>
     <div class="kmx-q tl"><span>Wide, but reactive</span></div><div class="kmx-q bl"><span>One fix at a time</span></div><div class="kmx-q br"><span>Plans, product by product</span></div>
@@ -14419,17 +14424,19 @@ function kvTriSvg(){
   </svg>`;
 }
 function kvNeedFlow(){
-  const R=[
-    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
-    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix'],
-    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
   const V=[['f','Foresight','Keep the home running','No early warning'],['c','Convenience','Care without chasing','Effort outweighs urgency'],['t','Trust','Know the work is right','An unreliable process']];
   return `${kvTriSvg()}<div class="kv-tri" role="img" aria-label="Needs triangulation. Three needs, foresight, convenience and trust, each from a job and a pain, hold up the core need: peace of mind.">
     <svg class="kv-tri-s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L17 84H83Z"/><path class="sp" d="M50 14L50 50M17 84L50 50M83 84L50 50"/></svg>
     ${V.map(([k,n,job,pain])=>`<div class="kv-tv ${k}"><b><i></i>${n}</b><p><em>Job</em>${job}</p><p><em>Pain</em>${pain}</p></div>`).join('')}
     <div class="kv-tc"><span>Core need</span><b>Peace of mind</b></div>
-  </div>
-  <div class="kv-nf">
+  </div>`;
+}
+function kvNeedTable(){
+  const R=[
+    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
+    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix'],
+    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
+  return `<div class="kv-nf">
     <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>They want</span><span>Klockit’s answer</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
       <div class="kv-nf-n"><i></i><b>${n}</b></div>
@@ -14439,6 +14446,7 @@ function kvNeedFlow(){
     </div>`).join('')}
   </div>`;
 }
+
 function kvValue(){
   const G={d:'Demand',s:'Supply',c:'Channels & enablers'};
   const card=([n,g,,,gets,gives])=>`<div class="kv-vc ${g}"><span class="kv-vg">${G[g]}</span><b>${n}</b><p class="kv-get"><i>Gets</i>${gets}</p><p class="kv-give"><i>Gives</i>${gives}</p></div>`;
@@ -14739,8 +14747,7 @@ function kxContext(){
 function kxHeard(){
   const D=[[68,'decide, find and remember servicing themselves','Survey'],[48,'say finding a trusted technician is hardest','Survey'],[52,'look after the home through 2+ channels','Survey'],[53,'would like it for their parents (8 of 15)','Interviews']];
   return `<p class="kh-ss"><b>Survey: 25</b> urban Indians, mostly in tier 1 cities</p>
-  <div class="kvb" role="img" aria-label="${D.map(([v,t])=>v+'% '+t).join('; ')}">${D.map(([v,t,src],i)=>`<div class="kvb-c${i%2?' k':''}"><div class="kvb-t"><i style="height:${v}%"></i><b>${v}<small>%</small></b></div><p>${t}</p><span>${src}</span></div>`).join('')}</div>
-  <p class="kh-ss kh-ss2"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>`;
+  <div class="kvb" role="img" aria-label="${D.map(([v,t])=>v+'% '+t).join('; ')}">${D.map(([v,t,src],i)=>`<div class="kvb-c${i%2?' k':''}"><div class="kvb-t"><i style="height:${v}%"></i><b>${v}<small>%</small></b></div><p>${t}</p><span>${src}</span></div>`).join('')}</div>`;
 }
 
 function kxSynth(){
@@ -14754,7 +14761,8 @@ function kxSynth(){
     ['s','Trust deficit','No baseline, no proof','48%','say trust is the hardest step'],
     ['l','Mental load','Scattered and remembered alone','52%','juggle 2+ channels'],
     ['d','Maid-leave domino','One absence, the routine collapses','','From interviews']];
-  return `<div class="kxo">
+  return `<p class="kh-ss kh-ss3"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>
+  <div class="kxo">
     <div class="kxo-orb" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><b class="d1"></b><b class="d2"></b><b class="d3"></b><b class="d4"></b>
       <div class="kxo-c"><span>Home care</span>carried alone</div></div>
     ${I.map(([k,h,sub,n,lbl],i)=>`<article class="kxo-k p${i}"><div class="kxo-t"><h4><small>0${i+1}</small>${h}</h4><span class="kxo-i"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg></span></div><p>${sub}</p><div class="kxo-n">${n?`<b>${n}</b>`:''}<span>${lbl}</span></div></article>`).join('')}
@@ -14951,7 +14959,7 @@ function klockitCaseHTML(){
     <h3 class="kx-h3"><i class="kx-step">04</i>The home care market, and where Klockit starts</h3>
     ${kxMatrix()}
     <p class="kx-p kw-l">Where the white space is</p>
-    <div class="kw-g">${[['Gig apps','A skilled visit, but a different stranger every time, with no memory of past work.'],['Maid agencies','Daily help at home, but no technical or preventive care.'],['Property managers','Built for empty or rented flats, not homes people live in.'],['Klockit','Proof before any work, and continuity for homes people live in.']].map(([h,t],i)=>`<div class="${i===3?'on':''}"><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+    <div class="kw-g">${[['Gig apps','A skilled visit, but a different stranger every time, with no memory of past work.'],['Maid agencies','Daily help at home, but no technical or preventive care.'],['Property managers','Built for empty or rented flats, not homes people live in.'],['The gap','Proof before any work, and continuity for homes people live in.']].map(([h,t],i)=>`<div class="${i===3?'on':''}"><b>${h}</b><p>${t}</p></div>`).join('')}</div>
     <h3 class="kx-h3"><i class="kx-step">05</i>What the research told us</h3>
     ${kxSynth()}
   </section>
@@ -14966,16 +14974,18 @@ function klockitCaseHTML(){
     <h3 class="kl-what-h">Putting the care in home care.</h3>
     <p class="kl-what-s">Klockit starts with appliances, where care can be measured, and is built to extend to the rest of the home.</p>
     ${kxIntroducing()}
-    <h3 class="kx-h3" id="kxProdH"><i class="kx-step">01</i>The product, step by step</h3>
+    <h3 class="kx-h3"><i class="kx-step">01</i>How Klockit answers each need</h3>
+    ${kvNeedTable()}
+    <h3 class="kx-h3" id="kxProdH"><i class="kx-step">02</i>The product, step by step</h3>
     ${kxProduct()}
-    <h3 class="kx-h3"><i class="kx-step">02</i>The free home audit <small class="kx-lab">The turning point</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">03</i>The free home audit <small class="kx-lab">The turning point</small></h3>
     ${knAudit()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>Two people, two ways in</h3>
+    <h3 class="kx-h3"><i class="kx-step">04</i>Two people, two ways in</h3>
     <div class="kw-two">
       <div><span>Parents at home</span><b>No app needed</b><ul><li>A phone call or a WhatsApp voice note to reach Klockit</li><li>The expert’s name and photo ahead of time, and a code at the door</li><li>No cash and no haggling at the door</li></ul></div>
       <div class="on"><span>The child, from afar</span><b>Full control in the app</b><ul><li>Approves any part or extra work before it’s done</li><li>Before-and-after readings and a proof report after every visit</li><li>Every visit and record for the home in one place</li></ul></div>
     </div>
-    <h3 class="kx-h3"><i class="kx-step">04</i>Try the app</h3>
+    <h3 class="kx-h3"><i class="kx-step">05</i>Try the app</h3>
     <div class="kx-try" id="kxTry">
       <div class="kx-try-h"><span class="eyebrow">Interactive prototype</span><h3 class="kx-try-t">Try Klockit yourself</h3><p>A working build of the app: set up a home, book a visit, track it and take the free audit.</p></div>
       <div class="kx-try-f"><iframe class="kx-try-if" title="Klockit interactive prototype" loading="lazy"></iframe><span class="kx-try-ld">Loading the prototype…</span></div>
