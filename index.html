@@ -12884,7 +12884,7 @@ const CS_TINT={
   wtlight:['#F6F5EB','#F3EEDF','#ECEFE2','#EEF2E8','#F5F0D9','#F3E9DF','#EAEFE1','#EDF2E6','#F6F5EB']
 };
 const CHNAME={gu:{context:'Context',research:'Behavioural analysis',insights:'Root cause',problem:'Persona & empathy',validation:'UX audit',solution:'Designing the feature',outcome:'Why GPay',learn:'Recommendation'},hb:{context:'Project overview',research:'Discovery phase',validation:'Validation phase'},kk:{context:'The opportunity',research:'Consumer research',insights:'Insight to strategy',problem:'The pairing system',solution:'Identity & packaging',validation:'The pairing ritual',outcome:'Strategic outcome',learn:'Learnings'}};
-const CHSUB={kl:{context:'',approach:'',idea:'How each need, and the directions behind it, shaped a part of Klockit.',klockit:'One service that notices, measures and manages care, starting with appliances.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
+const CHSUB={kl:{context:'',approach:'',idea:'How each need, and the insights behind it, shaped a part of Klockit.',klockit:'One service that notices, measures and manages care, starting with appliances.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
 function chapterize(root){
   const first=root.querySelector('.hb-side [data-jump]'); if(!first) return;
   root.querySelectorAll('.hb-side [data-jump]').forEach(b=>{ if(!document.getElementById(b.dataset.jump)) b.remove(); });
@@ -14268,9 +14268,9 @@ function kvState(){
 }
 function kvNeedFlow(){
   const R=[
-    ['f','Foresight','Nobody notices until it forces itself into view.','Anticipate · Understand · 68% manage it themselves','ahead of time','Appliance Passport + Health Report Card','Health, risk, the next action and the next check'],
-    ['t','Trust','Is this repair really needed, or is someone selling?','Trust · 48% say trust is the hardest step','trusted','Measured health checks + verified experts','Efficiency tools take readings before and after; only trained technicians with a Klockit ID recommend work'],
-    ['c','Convenience','Every extra step is a reason to live with it a little longer.','Coordinate · 52% use two or more channels · 53% want it for their parents','handled','Auto-scheduled visits + updates for family','A slot is held; confirm it or do nothing. Family who aren’t there get proof and updates']];
+    ['f','Foresight','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it themselves','ahead of time','Appliance Passport + Health Report Card','Health, risk, the next action and the next check'],
+    ['t','Trust','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is the hardest step','trusted','Measured health checks + verified experts','Efficiency tools take readings before and after; only trained technicians with a Klockit ID recommend work'],
+    ['c','Convenience','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 52% use two or more channels · 53% want it for their parents','handled','Auto-scheduled visits + updates for family','A slot is held; confirm it or do nothing. Family who aren’t there get proof and updates']];
   return `<div class="kv-nf">
     <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>What households want</span><span>How Klockit answers</span></div>
     ${R.map(([k,n,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
@@ -14595,11 +14595,7 @@ function kxSynth(){
     ['The “maid leave” domino effect.','','','When regular help takes unannounced leave, the household routine collapses, and no home care service addresses daily continuity.']];
   return `<p class="kh-ins-l">Key research insights</p>
   <div class="kh-ins kh-ins2">${I.map(([h,t,b,x],n)=>`<article><span class="kn-k">0${n+1}</span><h4>${h}</h4><div class="kh-ten"><span>From the research</span>${x}</div></article>`).join('')}</div>
-  <p class="kh-dir-l">Four insights, turned into four design opportunities.</p>
-  <div class="kh-dir">${[['Anticipate','Help homeowners move from reactive to preventive care.','3',['Personalised maintenance schedules','Preventive reminders','Prioritising what matters most']],
-    ['Understand','Make the health of the home easier to understand.','2',['Home health assessments','Maintenance history','Context-specific care recommendations']],
-    ['Trust','Make professional servicing more dependable.','1 and 2',['Verified technicians','Repeat technician preference','Transparent service records and follow-ups']],
-    ['Coordinate','Reduce the responsibility of managing home care.','1, 3 and 4',['Centralised service management','Remote service updates','One place for all home records']]].map(([h,t,r,l],n)=>`<article><span class="kn-k">0${n+1}</span><h4>${h}</h4><p>${t}</p><small class="kh-resp">Responds to insight${r.length>1?'s':''} ${r}</small><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>`;
+`;
 }
 function kxHMW(){
   return `<div class="kst-q"><span>The question</span><p>How might we help households <u class="f">anticipate</u> what their home needs, <u class="d">understand</u> its health, <u class="t">trust</u> who looks after it and <u class="c">coordinate</u> care, without carrying it alone?</p></div>`;
@@ -14692,7 +14688,7 @@ function kxGrowth(){
 /* ===== Klockit · added evidence and depth ===== */
 
 function knRole(){
-  return `<div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Service blueprint and the two plans','Pop-up service kit and the visit flow','Research synthesis: insights, directions and needs'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  return `<div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Service blueprint and the two plans','Pop-up service kit and the visit flow','Research synthesis: insights and needs'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">I supported</span><ul>${['Interviews and the survey','App prototype','Business model'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">Team</span><p>Team project</p></div></div>`;
 }
@@ -14808,7 +14804,7 @@ function klockitCaseHTML(){
     <h3 class="kx-h3"><i class="kx-step">06</i>What the research told us</h3>
     ${kxSynth()}
     <h3 class="kx-h3"><i class="kx-step">07</i>Core need identification and need validation</h3>
-    <p class="kx-p">The four directions meet in three needs: Anticipate and Understand need foresight, Coordinate needs convenience, and Trust needs trust. Together they add up to peace of mind.</p>
+    <p class="kx-p">The four insights meet in three needs: foresight, convenience and trust. Together they add up to peace of mind.</p>
     ${kxNeeds()}
     ${kxHMW()}
   </section>
