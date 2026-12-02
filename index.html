@@ -14172,13 +14172,7 @@ function kxFrag(){
   s+=`<text x="${W/2}" y="${H-16}" text-anchor="middle" style="font:italic 500 13px var(--sans);fill:${B}">…and again, at the next breakdown</text></svg>`;
   return `<div class="kfx kfx-flow"><div class="kfx-a"><h3 class="kx-h3">A fragmented service ecosystem</h3>
   <div class="kff"><div class="kff-in">${s}</div></div><p class="kff-hint">Scroll sideways →</p>
-  <p class="kx-frag-x"><b>No single home care service</b> manages the home end to end.</p></div>
-  <div class="kfx-b"><h3 class="kx-h3">Why it matters</h3>
-  <div class="kx-rip3 kx-r4">
-    <div class="kc"><span>Cost of waiting</span><b>1.4×</b><p>Repair after failure costs 1.4× scheduled servicing, and 2× condition-based care.</p><small>Source: US DOE, O&amp;M Best Practices Guide, Release 3.0 (2010), ch. 5. Measured on building equipment.</small></div>
-    
-    
-  </div></div></div>`;
+  <p class="kx-frag-x"><b>No single home care service</b> manages the home end to end.</p></div></div>`;
 }
 
 /* Klockit · service core and periphery, and a compact business model */
@@ -14772,7 +14766,6 @@ function klockitCaseHTML(){
   <section class="kl-rolestrip" id="kl-rolestrip">${knRole()}</section>
 
   <section class="kxs kl-f" id="kl-context">
-    ${kdAsset()}
     ${kxFrag()}
     <div class="kl-ctx-c"><span>In short</span><p>Home care is currently an <b>unstructured responsibility placed on homeowners</b>. Klockit proposes a system that makes that responsibility easier to manage.</p></div>
   </section>
@@ -14822,9 +14815,7 @@ function klockitCaseHTML(){
     ${kxProduct()}
     <h3 class="kx-h3"><i class="kx-step">03</i>The free home audit <small class="kx-lab">The turning point</small></h3>
     ${knAudit()}
-    <h3 class="kx-h3"><i class="kx-step">04</i>App sitemap <small class="kx-lab">From the service blueprint</small></h3>
-    ${kxSitemap()}
-    <h3 class="kx-h3"><i class="kx-step">05</i>Try the app</h3>
+    <h3 class="kx-h3"><i class="kx-step">04</i>Try the app</h3>
     <div class="kx-try" id="kxTry">
       <div class="kx-try-h"><span class="eyebrow">Interactive prototype</span><h3 class="kx-try-t">Try Klockit yourself</h3><p>A working build of the app: set up a home, book a visit, track it and take the free audit.</p></div>
       <div class="kx-try-f"><iframe class="kx-try-if" title="Klockit interactive prototype" loading="lazy"></iframe><span class="kx-try-ld">Loading the prototype…</span></div>
@@ -14835,9 +14826,7 @@ function klockitCaseHTML(){
     <h3 class="kx-h3"><i class="kx-step">01</i>Service blueprint</h3>
     ${kxBlueprint()}
     <p class="kx-fold"><b>The expert’s side:</b> verified and given a Klockit ID, matched by skill and area, measures before touching anything, and is paid for quality and complete proof, not upsells.</p>
-    <h3 class="kx-h3"><i class="kx-step">02</i>Stakeholder map <small class="kx-lab">Who relates to whom</small></h3>
-    <div class="klsm"><iframe class="klsm-if" title="Klockit stakeholder map: an interactive map of who relates to whom" loading="lazy" scrolling="no"></iframe></div>
-    <h3 class="kx-h3"><i class="kx-step">03</i>Business model map <small class="kx-lab">One plan, any brand, renewed by default</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">02</i>Business model map <small class="kx-lab">One plan, any brand, renewed by default</small></h3>
     <p class="kbm-in">Households pay one yearly plan. Klockit pays verified experts per visit, and earns more from rate-card repairs, parts and partners.</p>
     ${kxBizMap()}
   </section>
