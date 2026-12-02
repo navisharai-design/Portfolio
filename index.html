@@ -2245,6 +2245,12 @@ html body #home#home .hwy-g4 .hwy-pf span{display:block;margin-bottom:3px;font-w
 html body #home#home .hwy-g4 .hwy-pf i{font-style:normal;color:#7E93FF;display:inline-block;transition:transform .2s}
 html body #home#home .hwy-g4 .hwy-pf:hover i{transform:translateX(3px)}
 html body .wk-lens{display:inline-block;margin:14px 0 -4px;padding:3px 10px;border-radius:999px;background:#EEF1FF;color:#1F3BFF;font:600 11px/1.4 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+
+/* case studies: research methods strip */
+html body #page .cs-rt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:22px 0 0}
+html body #page .cs-rt>span{font:600 11px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B6B6B}
+html body #page .cs-rt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+html body #page .cs-rt li{padding:5px 12px;border:1px solid rgba(0,0,0,.14);border-radius:999px;font:500 13px/1.3 'Hanken Grotesk',system-ui,sans-serif;color:inherit;background:rgba(255,255,255,.6)}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13154,6 +13160,14 @@ const CS_TINT={
 };
 const CHNAME={gu:{context:'Context',research:'Behavioural analysis',insights:'Root cause',problem:'Persona & empathy',validation:'UX audit',solution:'Designing the feature',outcome:'Why GPay',learn:'Recommendation'},hb:{context:'Project overview',research:'Discovery phase',validation:'Validation phase'},kk:{context:'The opportunity',research:'Consumer research',insights:'Insight to strategy',problem:'The pairing system',solution:'Identity & packaging',validation:'The pairing ritual',outcome:'Strategic outcome',learn:'Learnings'}};
 const CHSUB={kl:{context:'',approach:'',idea:'',klockit:'',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
+const RTOOLS={
+  'kl-research':['Survey · n = 25','1:1 interviews · 15','Desk research','Competitor teardown','Personas','Journey mapping','Pop-up testing'],
+  'dp-research':['Field visits','Stakeholder interviews','Primary and secondary research','Organisational audit','PESTEL','Competitor matrix','Business model canvas'],
+  'hb-research':['Slow ethnography','Fly on the wall · shadowing','Contextual inquiry','Spatial and behaviour mapping','Quantification','Simulation','Two-week pilot'],
+  'px-research':['Review mining · G2, Capterra','Stakeholder interviews','Surveys','Secondary research','Company vote'],
+  'wt-research':['Interviews','Participatory experience audit','Case-based scenarios','Global benchmarking','Pattern analysis','Causal mapping'],
+  'gp-c-empathise':['Literature scan','Survey · n = 30','Interviews','Contextual enquiry','Empathy map','Journey mapping']
+};
 function chapterize(root){
   const first=root.querySelector('.hb-side [data-jump]'); if(!first) return;
   root.querySelectorAll('.hb-side [data-jump]').forEach(b=>{ if(!document.getElementById(b.dataset.jump)) b.remove(); });
@@ -13174,6 +13188,7 @@ function chapterize(root){
     const id=el.id; el.removeAttribute('id');
     if(empty) el.replaceWith(d); else el.before(d);
     d.id=id; made.push([d,norm(name)]);
+    if(RTOOLS[id]) d.insertAdjacentHTML('beforeend',`<div class="cs-rt"><span>Research methods</span><ul>${RTOOLS[id].map(t=>`<li>${t}</li>`).join('')}</ul></div>`);
   });
   // labels inside a chapter must not repeat its name
   made.forEach(([d,nm],i)=>{
@@ -13240,6 +13255,7 @@ function stdShell(root,p){
     head.className='cs-chap std';
     head.innerHTML=`<div class="cs-chap-top"><span class="cs-chap-n">${pad(i+1)}<em> / ${pad(N)}</em></span><ol class="cs-chap-t" aria-hidden="true">${chaps.map((_,j)=>`<li class="${j<i?'d':j===i?'c':''}"></li>`).join('')}</ol></div><h2 class="cs-chap-h">${c.name}</h2>${sub?`<p class="cs-chap-s">${sub}</p>`:''}`;
     c.head=head;
+    if(typeof RTOOLS!=='undefined'&&RTOOLS[head.id]&&!head.querySelector('.cs-rt')) head.insertAdjacentHTML('beforeend',`<div class="cs-rt"><span>Research methods</span><ul>${RTOOLS[head.id].map(t=>`<li>${t}</li>`).join('')}</ul></div>`);
     if(p!=='gp') c.mem.slice(1).forEach(({el})=>{ const nm=nameOf(el), s=subOf(el); el.className='cs-subchap'; el.innerHTML=`<span class="cs-subchap-k">${nm}</span>${s?`<p class="cs-subchap-s">${s}</p>`:''}`; });
   });
   // section labels that only repeat a chapter name (Chirpmonks' "Research ↘") are now redundant
