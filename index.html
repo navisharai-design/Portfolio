@@ -1868,7 +1868,7 @@ html body #home#home#home#home#home#home#home#home .hwy-g li{background:rgba(255
 html body #home#home#home#home#home#home#home#home .hwy-g p{color:rgba(255,255,255,.82)!important}
 
 
-@media (min-width:761px){html body #page#page#page#page.kllight .kh-pair3{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}}
+html body #page#page#page#page.kllight .kh-grid{row-gap:44px}
 
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
@@ -14462,13 +14462,12 @@ function kxContext(){
 }
 /* context in numbers + what people told us */
 function kxHeard(){
-  const D=[['Self-managed','decide, find a technician and remember servicing themselves',66,''],['Trust is the hardest part','say finding a trusted technician is the hardest step',48,'k'],['Scattered','look after the home through two or more channels',52,'']];
+  const D=[['Self-managed','decide, find a technician and remember servicing themselves',68,''],['Trust is the hardest part','say finding a trusted technician is the hardest step',48,'k'],['Scattered','look after the home through two or more channels',52,'']];
   const big=([k,t,v,c])=>`<div class="ke-big ${c} kh-b"><span class="kh-bk">${k}</span><b>${v}<small>%</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>0%</span><span>100%</span></div><p>${t}</p></div>`;
   const I=[['01 · Fix it when it breaks','Care is reactive. The AC is the one exception.','The older generation in India generally has a reactive mindset. They prefer paying for repairs only when something breaks.'],['02 · Trust','Trust is lost before the technician arrives.','You have to find a carpenter, he will give a quote, you don’t know whether that’s an appropriate quote or not. So trust is not there.'],['03 · Slipping through','Care gets forgotten when life moves.','The warranty also ended, and I also came here, so I forgot about it.'],['04 · Scattered cover','Warranties and AMCs don’t earn belief.','They took a 3-year extended warranty, and immediately like a month or two after the extension period, the TV was out.']];
-  return `<p class="kh-ss"><b>Survey: 50</b> urban Indians, mostly in tier 1 cities</p>
-  <div class="ke-pair kh-pair kh-pair3">${D.map(big).join('')}</div>
+  return `<p class="kh-ss"><b>Survey: 25</b> urban Indians, mostly in tier 1 cities</p>
+  <div class="ke-pair kh-pair kh-grid">${[...D,['For their parents','of interviewees would like it for their parents (8 of 15)',53,'k']].map(big).join('')}</div>
   <p class="kh-ss kh-ss2"><b>1:1 in-depth: 15</b> primary decision makers for their family</p>
-  <div class="ke-pair kh-pair">${big(['For their parents','would like it for their parents (8 of 15)',53,''])}</div>
   <div class="kh-ins">${I.map(([e,h,q])=>`<article><span class="kn-k">${e}</span><h4>${h}</h4><blockquote>“${q}”</blockquote></article>`).join('')}</div>
   <div class="kst-q"><span>The question</span><p>How might home care feel <u class="f">continuous</u>, <u class="t">trustworthy</u> and <u class="c">low-effort</u>?</p></div>`;
 }
