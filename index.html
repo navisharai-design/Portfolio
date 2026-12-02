@@ -13506,8 +13506,7 @@ function kxProtoSVG(k){
   const cols=stg.map(g=>g.len*cw+'fr').join(' ');
   const bub=(i,cls,lab)=>{const x=Math.min(90,Math.max(10,X(i)/W*100)), y=Y(J.s[i][1])/H*100; return `<p class="kj-bub ${cls}" style="left:${x.toFixed(2)}%;top:calc(${y.toFixed(1)}% + 30px)"><small>${lab}</small>${J.s[i][2]}</p>`;};
   const gid='kdA'+k;
-  return `<div class="kj-head"><div><b>${J.n}</b><em>${J.who}</em></div></div>
-  <div class="kj-cols" style="grid-template-columns:${cols}">${stg.map(g=>`<div class="kj-st"><b>${g.t}</b><ol start="${g.a+1}">${J.s.slice(g.a,g.a+g.len).map(x=>`<li>${x[2]}</li>`).join('')}</ol></div>`).join('')}</div>
+  return `  <div class="kj-cols" style="grid-template-columns:${cols}">${stg.map(g=>`<div class="kj-st"><b>${g.t}</b><ol start="${g.a+1}">${J.s.slice(g.a,g.a+g.len).map(x=>`<li>${x[2]}</li>`).join('')}</ol></div>`).join('')}</div>
   <div class="kj-plot kd-plot"><svg viewBox="0 0 ${W} ${H}" class="kx-pj-s" role="img" aria-label="${J.n}’s experience over the journey: ${J.s.map((s,i)=>(i+1)+'. '+s[2]).join(' ')} The high point is step ${hi+1}; the low point is step ${lo+1}.">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${KD.pb}" stop-opacity=".75"/><stop offset="1" stop-color="${KD.pb}" stop-opacity="0"/></linearGradient></defs>
     ${stg.map((g,i)=>`<rect x="${g.a*cw}" y="0" width="${g.len*cw}" height="${B}" class="kd-band${i%2?' o':''}"/>`).join('')}
