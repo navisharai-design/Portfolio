@@ -1942,6 +1942,8 @@ html body #page#page#page#page.kllight .kh-grid{row-gap:44px}
 #page.kllight .kmx-y{position:absolute;left:0;top:0;bottom:28px;width:22px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
 #page.kllight .kmx-y span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 11.5px/1 'Hanken Grotesk',sans-serif;color:#3A3A3A;white-space:nowrap}
 @media (max-width:760px){#page.kllight .kmx-w{overflow-x:auto;-webkit-overflow-scrolling:touch}#page.kllight .kmx,#page.kllight .kmx-x{min-width:780px}}
+
+#page.kllight .kv-nf-r.u{--c:#C8743A}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -12849,7 +12851,7 @@ const CS_TINT={
   wtlight:['#F6F5EB','#F3EEDF','#ECEFE2','#EEF2E8','#F5F0D9','#F3E9DF','#EAEFE1','#EDF2E6','#F6F5EB']
 };
 const CHNAME={gu:{context:'Context',research:'Behavioural analysis',insights:'Root cause',problem:'Persona & empathy',validation:'UX audit',solution:'Designing the feature',outcome:'Why GPay',learn:'Recommendation'},hb:{context:'Project overview',research:'Discovery phase',validation:'Validation phase'},kk:{context:'The opportunity',research:'Consumer research',insights:'Insight to strategy',problem:'The pairing system',solution:'Identity & packaging',validation:'The pairing ritual',outcome:'Strategic outcome',learn:'Learnings'}};
-const CHSUB={kl:{context:'',approach:'',idea:'How each need shaped a part of Klockit.',klockit:'One service that notices, measures and manages care for the whole home.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
+const CHSUB={kl:{context:'',approach:'',idea:'How each direction shaped a part of Klockit.',klockit:'One service that notices, measures and manages care for the whole home.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
 function chapterize(root){
   const first=root.querySelector('.hb-side [data-jump]'); if(!first) return;
   root.querySelectorAll('.hb-side [data-jump]').forEach(b=>{ if(!document.getElementById(b.dataset.jump)) b.remove(); });
@@ -14235,14 +14237,15 @@ function kvState(){
 }
 function kvNeedFlow(){
   const R=[
-    ['f','Foresight','Nobody notices until it forces itself into view.','Behaviour map · Teardown · Worksheet · Persona','noticed','Appliance Passport + Health Report Card','Health, risk, the next action and the next check'],
-    ['t','Trust','Is this repair really needed, or is someone selling?','Teardown · LiveLaw · Worksheet · Personas','trusted','Measured health checks + verified experts','Efficiency tools take readings before and after; only trained technicians with a Klockit ID recommend work'],
-    ['c','Convenience','Every extra step is a reason to live with it a little longer.','Persona · Worksheet','handled','Auto-scheduled visits','A slot is held; confirm it or do nothing']];
+    ['f','Anticipate','Maintenance is driven by failure, not foresight. Not everything in the home deserves the same urgency.','Insights 01 · 05','ahead of time','Auto-scheduled visits + priorities','A slot is held before something fails; what matters most to the household comes first'],
+    ['u','Understand','Homeowners know when something is wrong, but not what. Conditions beyond the item change what care it needs.','Insights 02 · 06','explained','Appliance Passport + Health Report Card','Health, risk, the next action and the next check, shaped by the home’s local conditions'],
+    ['t','Trust','Finding a technician is easy; trusting one is difficult.','Insight 03','trusted','Measured health checks + verified experts','Efficiency tools take readings before and after; only trained technicians with a Klockit ID recommend work'],
+    ['c','Coordinate','Home care depends on the homeowner’s ability to remember and coordinate.','Insight 04','handled','One app + proof-of-work reports','Every visit, record and update in one place, shared on WhatsApp']];
   return `<div class="kv-nf">
-    <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>What households want</span><span>How Klockit answers</span></div>
+    <div class="kv-nf-h"><span>Direction</span><span>What we found</span><span>What households want</span><span>How Klockit answers</span></div>
     ${R.map(([k,n,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
       <div class="kv-nf-n"><i></i><b>${n}</b></div>
-      <div class="kv-nf-q"><p>“${q}”</p><small>${src}</small></div>
+      <div class="kv-nf-q"><p>${q}</p><small>${src}</small></div>
       <div class="kv-nf-w"><span>Care that’s</span><b>${want}</b></div>
       <div class="kv-nf-f"><b>${feat}</b><p>${d}</p></div>
     </div>`).join('')}
