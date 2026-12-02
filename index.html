@@ -2084,6 +2084,21 @@ html body #page#page#page#page#page.kllight .kvb-c.iv span{color:#3F7A4E}
 @media (max-width:600px){html body #page#page#page#page#page.kllight .hb2 .kvb-c p{font-size:12px!important}html body #page#page#page#page#page.kllight .kvb-t i{left:12%;right:12%}}
 
 html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t b{color:#1C1C1C!important;opacity:1!important}
+
+/* Klockit: vertical bars in the original stat colours */
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t{background:none;border-bottom:none}
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t::before{content:"";position:absolute;left:18%;right:18%;top:0;bottom:0;border-radius:999px!important;background:repeating-linear-gradient(135deg,#E8E3D9 0 5px,#DCD5CA 5px 6px)}
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t i{border-radius:999px!important;background:linear-gradient(0deg,#B7C3EE,#253EAB)}
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-c.k .kvb-t i{background:linear-gradient(0deg,#FBF0A6,#F9DE4A)}
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-c span{color:#8B867C!important}
+@media (max-width:600px){html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t::before{left:12%;right:12%}}
+
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t{margin-top:48px;height:clamp(130px,14vw,170px)}
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t::before,html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t i{left:0;right:auto;width:44px}
+html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t b{left:0;transform:none;bottom:calc(100% + 10px)}
+@media (max-width:600px){html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t::before,html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t i{left:0;right:auto;width:36px}}
+
+@media (max-width:600px){html body #page#page#page#page#page#page#page.kllight #pContent .kvb-c span{letter-spacing:.04em;font-size:9.5px}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14724,7 +14739,7 @@ function kxContext(){
 function kxHeard(){
   const D=[[68,'decide, find and remember servicing themselves','Survey'],[48,'say finding a trusted technician is hardest','Survey'],[52,'look after the home through 2+ channels','Survey'],[53,'would like it for their parents (8 of 15)','Interviews']];
   return `<p class="kh-ss"><b>Survey: 25</b> urban Indians, mostly in tier 1 cities</p>
-  <div class="kvb" role="img" aria-label="${D.map(([v,t])=>v+'% '+t).join('; ')}">${D.map(([v,t,src],i)=>`<div class="kvb-c${i===3?' iv':''}"><div class="kvb-t"><i style="height:${v}%"></i><b style="bottom:calc(${v}% + 6px)">${v}<small>%</small></b></div><p>${t}</p><span>${src}</span></div>`).join('')}</div>
+  <div class="kvb" role="img" aria-label="${D.map(([v,t])=>v+'% '+t).join('; ')}">${D.map(([v,t,src],i)=>`<div class="kvb-c${i%2?' k':''}"><div class="kvb-t"><i style="height:${v}%"></i><b>${v}<small>%</small></b></div><p>${t}</p><span>${src}</span></div>`).join('')}</div>
   <p class="kh-ss kh-ss2"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>`;
 }
 
