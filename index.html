@@ -2162,6 +2162,27 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kmx-cap{box-siz
 html body #page#page#page#page#page#page#page.kllight #pContent .kp2-av{border-radius:50%!important}
 html body #page#page#page#page#page#page#page.kllight #pContent .kp2-q{border-radius:999px!important;background:#253EAB!important}
 html body #page#page#page#page#page#page#page.kllight #pContent .kp2-c.a .kp2-q{background:#F9DE4A!important;color:#1C1C1C!important}
+
+/* Klockit journey v3: stages, thoughts, feeling curve, rows */
+#page.kllight .kj2-in{min-width:900px;padding-left:0}
+#page.kllight .kj2-row{display:grid;gap:10px;align-items:stretch;margin-top:10px}
+#page.kllight .kj2-row>b{align-self:center;font:700 13px/1.25 'Hanken Grotesk',sans-serif;color:#1C1C1C}
+#page.kllight .kj2-row>b small{display:block;font-size:11px;font-weight:400;color:#8B867C}
+#page#page#page#page.kllight .hb2 .kj2-d{margin:0 0 14px!important;font-size:14.5px!important;color:#55524B!important}
+#page.kllight .kj2-hd .kj2-band{margin:0 22px 0 0;column-gap:10px;border:0;background:none}
+#page.kllight .kj2-hd .kj2-band span{background:#F4F6FD;border:1.5px solid #253EAB}
+#page.kllight .kj2-hd .kj2-band span+span{border-left:1.5px solid #253EAB}
+#page.kllight .kj2-hd .kj2-band::after{top:0;bottom:0;right:-22px}
+#page#page#page#page.kllight .hb2 .kj2-bubs p{margin:0 0 6px!important;font-style:italic}
+#page.kllight .kj2-ch{position:relative;height:220px;margin-left:0}
+#page.kllight .kj2-y{left:-26px;width:18px}
+#page.kllight .kj2-y span{font-weight:700}
+#page#page#page#page.kllight .hb2 .kj2-fl p{margin:0!important;text-align:center;font-size:12px!important;font-weight:700;color:#253EAB!important}
+#page#page#page#page.kllight .hb2 .kj2-row.kj2-t p,#page#page#page#page.kllight .hb2 .kj2-row.kj2-p p,#page#page#page#page.kllight .hb2 .kj2-row.kj2-o p{margin:0!important;padding:12px;font-size:13px!important;line-height:1.4!important;color:#1C1C1C!important}
+#page.kllight .kj2-row.kj2-t p{background:#F7F5F0;border:1px solid #ECE7DD}
+#page.kllight .kj2-row.kj2-p p{background:#F6DDD8}
+#page.kllight .kj2-row.kj2-o p{background:#E3E7F7}
+#page.kllight .kj2-row.kj2-t + .kj2-p,#page.kllight .kj2-row.kj2-bubs{margin-top:16px}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13648,10 +13669,16 @@ function kxStats(items){
 }
 // proto journey: how a breakdown feels today, one face per moment
 const KX_PJ={
-  r:{n:'The time-poor homeowner',who:'care without the interruptions',st:[['A busy week',2],['Something’s off',2],['Getting it fixed',2],['Afterwards',2]],hmw:'How might we keep the home cared for without the homeowner having to remember, chase or wait?',s:[
-    ['neutral',.50,'Servicing is due, but the week is full.'],['neutral',.42,'Puts it off; it still works.'],['worried',.28,'Notices something isn’t working well, but not why.'],['annoyed',.20,'Searches for a technician between meetings.'],['angry',.06,'Takes time off to wait for the visit.'],['unsure',.26,'Agrees to a repair without knowing if it was needed.'],['smile',.58,'It works again.'],['neutral',.40,'Nothing is noted for next time.']]},
-  a:{n:'The remote caretaker',who:'care from a distance',st:[['From afar',2],['A call home',2],['Arranging help',2],['After the visit',2]],hmw:'How might we give a caretaker visibility, proof of service and peace of mind from another city?',s:[
-    ['neutral',.48,'Parents mention small problems on calls.'],['worried',.30,'Can’t see how bad it is from another city.'],['shock',.06,'Something stops working; the parents are stuck.'],['annoyed',.18,'Finds a technician over the phone.'],['worried',.24,'Can’t be there when a stranger visits.'],['unsure',.28,'Hears what was done only from the parents.'],['smile',.56,'Relieved it’s fixed.'],['neutral',.40,'No record to check before the next call.']]}
+  r:{n:'The time-poor homeowner',who:'handles appliance care on their own',d:'Acts when something fails, and trusts known technicians.',s:[
+    ['Notice',[[4,'neutral'],[3,'worried']],'Unaware, then uneasy','It still works and the water tastes fine, so why service it?','Uses it until performance drops. Notices odd sounds or smells.','The appliance itself: sounds, smells, slow cooling.','RO filter never changed for 1 to 2 years.','A signal that says when to call.'],
+    ['Decide',[[3,'unsure']],'Unsure, tolerating it','A workaround exists, so I can delay. Will they upsell me?','Tries a DIY fix or asks family. Then calls a known technician.','Known local technician by phone, or the Urban Company app.','Skipped descaling for 6 years, then paid about ₹6,000 for a motor.','Vetted technicians with upfront prices.'],
+    ['Fix',[[2.5,'annoyed']],'Suspicious, annoyed','Is the diagnosis honest?','Books by app, portal or phone. Stays to watch the work.','Brand portal, Urban Company, technician visit.','Reschedules and no-shows. ₹300 for 15 minutes of work.','Transparent diagnosis and work done in view.','2 to 3'],
+    ['Aftercare',[[4,'relief']],'Relieved, then forgets','An AMC only if it costs less than repairs.','Pays, then forgets until the next failure.','Payment, plus yearly service prompts from some brands.','Nobody tracks warranties or when it was last serviced.','Bundled yearly service reminders.']]},
+  a:{n:'The remote caretaker',who:'manages a home from another city',d:'Looks after a home, parents or a rental from afar, through proxies and referrals.',s:[
+    ['Sense',[[2,'worried']],'Worried from afar','Elderly parents will postpone repairs. It is not a nice feeling.','Parent or tenant reports an issue. Searches online for numbers.','Phone, WhatsApp, online search.','No central place to find vetted vendors.','One trusted service to call.'],
+    ['Delegate',[[3,'relief']],'Relieved to hand it off','Trust comes from referrals. I just want to give instructions and get it done.','Calls a caretaker or property manager. Negotiates the price.','Email or phone with an assigned employee.','Cannot tell if a quote is fair.','Vetted vendors with clear quotes.'],
+    ['Oversee',[[2,'unsure']],'Dependent, little control','I depend on what they tell me.','Waits for a video or update from the proxy.','Videos and updates from the caretaker.','Technicians ignore an elderly parent. A manager gave the tenant my number.','Photo and video proof of the work.'],
+    ['Aftercare',[[3,'neutral']],'Calmer with check-ins','I want someone checking in periodically.','Pays the bill remotely.','Online payment and occasional check-ins.','Slow response in a health emergency.','Periodic check-ins, fast emergency response, anti-fall upgrades.']]}
 };
 function kxFace(t){
   const E='<circle cx="-7" cy="-4" r="2.2" class="k"/><circle cx="7" cy="-4" r="2.2" class="k"/>';
@@ -13698,28 +13725,30 @@ function kxPersonas(){
     </div></article>`).join('')}</div>`;
 }
 function kxProtoSVG(k){
-  const J=KX_PJ[k], n=J.s.length, W=1000, H=260, cw=W/n, X=i=>(i+.5)*cw, Y=v=>H-14-(v/.62)*(H-40);
-  const tone=v=>v>=.45?'g':v>=.22?'m':'l';
-  const P=J.s.map(([,v],i)=>[X(i),Y(v)]);
-  let d=`M0 ${P[0][1].toFixed(1)} L${P.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join(' L')} L${W} ${P[n-1][1].toFixed(1)}`;
-  const lv=[['Good',.58],['Okay',.40],['Stressed',.22],['Angry',.04]];
-  let c=0; const stg=J.st.map(([t,len])=>{const o={t,a:c,len}; c+=len; return o;});
-  const gid='kj2G'+k;
+  const J=KX_PJ[k], n=J.s.length, W=1000, H=220, cw=W/n, Y=v=>H-18-((v-1)/4)*(H-44);
+  const tone=v=>v>=3.5?'g':v>=2.5?'m':'l';
+  const pts=[]; J.s.forEach(([,vs],i)=>vs.forEach(([v,f],j)=>pts.push([(i+(j+1)/(vs.length+1))*cw,Y(v),v,f])));
+  const d=`M0 ${pts[0][1].toFixed(1)} L${pts.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join(' L')} L${W} ${pts[pts.length-1][1].toFixed(1)}`;
+  const gid='kj2G'+k, cols=`grid-template-columns:120px repeat(${n},minmax(0,1fr))`;
+  const row=(lab,idx,cls)=>`<div class="kj2-row ${cls}" style="${cols}"><b>${lab}</b>${J.s.map(x=>`<p>${x[idx]}</p>`).join('')}</div>`;
   return `<div class="kj2"><div class="kj2-in">
-    <div class="kj2-band" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${stg.map((g,i)=>`<span style="grid-column:${g.a+1}/span ${g.len}">${g.t}</span>`).join('')}</div>
-    <div class="kj2-bubs" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${J.s.map(([,v,t])=>`<p class="${tone(v)}">${t}</p>`).join('')}</div>
-    <div class="kj2-ch"><div class="kj2-y">${lv.map(([t,v])=>`<span style="top:${(Y(v)/H*100).toFixed(1)}%">${t}</span>`).join('')}</div>
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${J.n}: how each step feels. ${J.s.map((s,i)=>(i+1)+'. '+s[2]).join(' ')}">
+    <p class="kj2-d">${J.d}</p>
+    <div class="kj2-row kj2-hd" style="${cols}"><b></b><div class="kj2-band" style="grid-column:2/-1;grid-template-columns:repeat(${n},minmax(0,1fr))">${J.s.map((x,i)=>`<span>${i+1}. ${x[0]}</span>`).join('')}</div></div>
+    <div class="kj2-row kj2-bubs" style="${cols}"><b>Thoughts</b>${J.s.map(x=>`<p class="${tone(Math.min(...x[1].map(v=>v[0])))}">“${x[3]}”</p>`).join('')}</div>
+    <div class="kj2-row" style="${cols}"><b>Feeling<small>1 to 5</small></b><div class="kj2-ch" style="grid-column:2/-1">
+      <div class="kj2-y">${[5,4,3,2,1].map(v=>`<span style="top:${(Y(v)/H*100).toFixed(1)}%">${v}</span>`).join('')}</div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${J.n}: feeling at each stage, 1 to 5. ${J.s.map(x=>x[0]+': '+x[1].map(v=>v[0]).join(' then ')+', '+x[2]).join('. ')}.">
         <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253EAB" stop-opacity=".28"/><stop offset="1" stop-color="#253EAB" stop-opacity=".02"/></linearGradient></defs>
-        ${lv.map(([,v])=>`<path d="M0 ${Y(v).toFixed(1)}H${W}" class="kj2-gl"/>`).join('')}
-        ${P.map(([x,y])=>`<path d="M${x.toFixed(1)} 0V${H}" class="kj2-vl"/>`).join('')}
+        ${[5,4,3,2,1].map(v=>`<path d="M0 ${Y(v).toFixed(1)}H${W}" class="kj2-gl"/>`).join('')}
+        ${J.s.slice(1).map((_,i)=>`<path d="M${((i+1)*cw).toFixed(1)} 0V${H}" class="kj2-vl"/>`).join('')}
         <path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#${gid})"/>
         <path d="${d}" class="kj2-ln"/>
         <path d="M0 ${H-.5}H${W}" class="kj2-ax"/>
       </svg>
-      ${J.s.map(([f,v],i)=>`<svg class="kj2-face ${tone(v)}" viewBox="-24 -24 48 48" style="left:${(X(i)/W*100).toFixed(2)}%;top:${(Y(v)/H*100).toFixed(1)}%" aria-hidden="true">${kxFace(f)}</svg>`).join('')}
-    </div>
-    <div class="kj2-x" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${J.s.map((_,i)=>`<span>${String(i+1).padStart(2,'0')}</span>`).join('')}</div>
+      ${pts.map(([x,y,v,f])=>`<svg class="kj2-face ${tone(v)}" viewBox="-24 -24 48 48" style="left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(1)}%" aria-hidden="true">${kxFace(f)}</svg>`).join('')}
+    </div></div>
+    <div class="kj2-row kj2-fl" style="${cols}"><b></b>${J.s.map(x=>`<p>${x[8]||x[1].map(v=>v[0]).join(' → ')} · ${x[2]}</p>`).join('')}</div>
+    ${row('Actions',4,'kj2-t')}${row('Touchpoints',5,'kj2-t')}${row('Pain points',6,'kj2-p')}${row('Opportunities',7,'kj2-o')}
   </div></div>`;
 }
 function kxProto(){
