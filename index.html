@@ -12824,7 +12824,7 @@ const CS_TINT={
   wtlight:['#F6F5EB','#F3EEDF','#ECEFE2','#EEF2E8','#F5F0D9','#F3E9DF','#EAEFE1','#EDF2E6','#F6F5EB']
 };
 const CHNAME={gu:{context:'Context',research:'Behavioural analysis',insights:'Root cause',problem:'Persona & empathy',validation:'UX audit',solution:'Designing the feature',outcome:'Why GPay',learn:'Recommendation'},hb:{context:'Project overview',research:'Discovery phase',validation:'Validation phase'},kk:{context:'The opportunity',research:'Consumer research',insights:'Insight to strategy',problem:'The pairing system',solution:'Identity & packaging',validation:'The pairing ritual',outcome:'Strategic outcome',learn:'Learnings'}};
-const CHSUB={kl:{context:'Nobody cares for the home until something breaks. Until then, the household manages all of it.',approach:'',idea:'How each need shaped a part of Klockit.',klockit:'One service that notices, measures and manages care for the whole home.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
+const CHSUB={kl:{context:'',approach:'',idea:'How each need shaped a part of Klockit.',klockit:'One service that notices, measures and manages care for the whole home.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
 function chapterize(root){
   const first=root.querySelector('.hb-side [data-jump]'); if(!first) return;
   root.querySelectorAll('.hb-side [data-jump]').forEach(b=>{ if(!document.getElementById(b.dataset.jump)) b.remove(); });
@@ -13388,10 +13388,10 @@ function kxStats(items){
 }
 // proto journey: how a breakdown feels today, one face per moment
 const KX_PJ={
-  r:{n:'The Proactive Planner',who:'already doing it, by hand',st:[['Plans',2],['Tracks',2],['The visit',2],['Afterwards',2]],hmw:'How might we take the tracking off the Planner’s hands, and prove the money is working?',s:[
-    ['smile',.66,'AMCs and warranties are already in place.'],['neutral',.52,'Logs due dates in a notebook and WhatsApp reminders.'],['annoyed',.34,'Juggles a separate vendor app for each appliance.'],['worried',.24,'A reminder slips through the gaps.'],['angry',.08,'The technician misses the slot.'],['annoyed',.20,'Re-books and chases the vendor again.'],['unsure',.30,'Can’t tell if the money already spent is working.'],['shock',.05,'A warranty lapses before anyone noticed.']]},
-  a:{n:'The Delayer',who:'selectively preventive',st:[['Keeps up',2],['Puts it off',2],['Forced to act',2],['Afterwards',2]],hmw:'How might we give the Delayer an outside prompt, and a first step that costs nothing?',s:[
-    ['smile',.62,'Gets the AC checked before summer.'],['neutral',.50,'Everything else can wait.'],['neutral',.42,'Notices a small problem and lets it be.'],['worried',.32,'Would rather not know what it might cost.'],['shock',.05,'Something stops working and forces the issue.'],['annoyed',.18,'Compares prices and doubts every quote.'],['unsure',.28,'Pays for the fix, still unsure it was needed.'],['neutral',.38,'Back to waiting for the next breakdown.']]}
+  r:{n:'The time-poor homeowner',who:'care without the interruptions',st:[['A busy week',2],['Something’s off',2],['Getting it fixed',2],['Afterwards',2]],hmw:'How might we keep the home cared for without the homeowner having to remember, chase or wait?',s:[
+    ['neutral',.50,'Servicing is due, but the week is full.'],['neutral',.42,'Puts it off; it still works.'],['worried',.28,'Notices something isn’t working well, but not why.'],['annoyed',.20,'Searches for a technician between meetings.'],['angry',.06,'Takes time off to wait for the visit.'],['unsure',.26,'Agrees to a repair without knowing if it was needed.'],['smile',.58,'It works again.'],['neutral',.40,'Nothing is noted for next time.']]},
+  a:{n:'The remote caretaker',who:'care from a distance',st:[['From afar',2],['A call home',2],['Arranging help',2],['After the visit',2]],hmw:'How might we give a caretaker visibility, proof of service and peace of mind from another city?',s:[
+    ['neutral',.48,'Parents mention small problems on calls.'],['worried',.30,'Can’t see how bad it is from another city.'],['shock',.06,'Something stops working; the parents are stuck.'],['annoyed',.18,'Finds a technician over the phone.'],['worried',.24,'Can’t be there when a stranger visits.'],['unsure',.28,'Hears what was done only from the parents.'],['smile',.56,'Relieved it’s fixed.'],['neutral',.40,'No record to check before the next call.']]}
 };
 function kxFace(t){
   const E='<circle cx="-7" cy="-4" r="2.2" class="k"/><circle cx="7" cy="-4" r="2.2" class="k"/>';
@@ -14280,7 +14280,7 @@ function kdAsset(){
   return `<div class="kd-asset">
     
     <div class="kd-asset-g">
-      <div class="kd-num"><b>77%<small>/100</small></b><p>of the average Indian household’s total assets are in real estate.</p><p class="kd-sub">That is share of assets, not the share of households that own a home.</p></div>
+      <div class="kd-num"><b>77%<small>/100</small></b><p>of the average Indian household’s total assets are in real estate.</p></div>
       <div class="kd-asset-v">
         <div class="kd-stack" id="kxWaf" role="img" aria-label="Average Indian household assets: 77% real estate, 11% gold, 7% other durables, 5% financial">${S.map(([k,v])=>`<i class="${k}" style="--v:${v}"></i>`).join('')}<span class="kd-mk" style="left:77%"><em>77</em></span></div>
         <div class="kd-ax"><span>0%</span><span>100%</span></div>
@@ -14617,8 +14617,7 @@ function kxGrowth(){
 /* ===== Klockit · added evidence and depth ===== */
 
 function knRole(){
-  return `<p class="kn-lead">A service that turns a one-time repair into ongoing care for the home, and proves every suggestion with readings. Tested with a live pop-up service prototype.</p>
-  <div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Service blueprint and the two plans','Pop-up service kit and the visit flow','Research synthesis: the three needs'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  return `<div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Service blueprint and the two plans','Pop-up service kit and the visit flow','Research synthesis: the three needs'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">I supported</span><ul>${['Interviews and the survey','App prototype','Business model'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">Team</span><p>Team project</p></div></div>`;
 }
@@ -14722,7 +14721,7 @@ function klockitCaseHTML(){
       <article><div class="kx-per-h"><span class="kx-av kx-av-img"><img src="assets/kl-p-homeowner.webp" alt="Portrait for the time-poor homeowner persona"></span><div><b>The time-poor homeowner</b><em>Care without the interruptions</em></div></div><p>Wants home maintenance to happen without interrupting daily routines.</p><div class="kx-gf"><div><span>Behaviour</span>Delegates tasks, and forgets schedules.</div><div><span>Values</span>Convenience.</div></div><div class="kx-want"><i>Visits scheduled for them</i><i>Nothing to remember</i><i>One app for the home</i></div></article>
       <article class="a"><div class="kx-per-h"><span class="kx-av kx-av-img"><img src="assets/kl-p-caretaker.webp" alt="Portrait for the remote caretaker persona"></span><div><b>The remote caretaker</b><em>Care from a distance</em></div></div><p>Wants visibility and control over a home they cannot physically supervise.</p><div class="kx-gf"><div><span>Behaviour</span>Coordinates remotely, and needs proof of service.</div><div><span>Values</span>Trust and reassurance.</div></div><div class="kx-want"><i>Proof of every visit</i><i>Updates from afar</i><i>One trusted provider</i></div></article>
     </div>
-    <h3 class="kx-h3"><i class="kx-step">03</i>User journey after an appliance breaks</h3>
+    <h3 class="kx-h3"><i class="kx-step">03</i>User journey when something breaks</h3>
     ${kxProto()}
     <h3 class="kx-h3"><i class="kx-step">04</i>Mapping against our two closest competitors</h3>
     ${kxSpectrum()}
