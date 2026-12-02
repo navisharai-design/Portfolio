@@ -2022,6 +2022,14 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kbp-fp b{flex:n
 html body #page#page#page#page#page#page#page.kllight #pContent .kbp-loop{position:relative;height:30px;margin:2px 60px 0 40px;border:2px dashed #253EAB;border-top:none;border-radius:0 0 14px 14px!important}
 html body #page#page#page#page#page#page#page.kllight #pContent .kbp-loop::before{content:"";position:absolute;left:-7px;top:-4px;border:6px solid transparent;border-bottom:9px solid #253EAB;border-top:none}
 html body #page#page#page#page#page#page#page.kllight #pContent .kbp-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 10px;background:#FFFCF4;font-size:12px;font-weight:600;color:#253EAB;white-space:nowrap}
+
+/* Klockit: breathing room between blocks */
+#page#page#page#page.kllight .hb2 .kv-nf,html body #page#page#page#page#page.kllight article .kv-nf ~ .kst-q{margin-top:clamp(64px,7vw,104px)!important}
+#page.kllight .kv-tri{margin-bottom:0}
+#page#page#page#page.kllight .hb2 .kl-what-s + .kxc{margin-top:clamp(40px,4vw,56px)!important}
+#page#page#page#page#page.kllight .hb2 .kw-l{margin-top:clamp(56px,6vw,88px)!important}
+#page#page#page#page.kllight .hb2 .kbx + .kx-beta,#page#page#page#page.kllight .hb2 .kx-beta + .kx-ev{margin-top:clamp(56px,6vw,80px)!important}
+#page#page#page#page.kllight .hb2 .ke-pair + .ke-four{margin-top:28px!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13729,7 +13737,6 @@ function kxBlueprint(){
   R=row(); h+=lab(R,'Support systems','tools and people')+S.map((x,i)=>`<div class="kbp-c kbp-sp" style="grid-column:${C(i)};grid-row:${R}"><span>${x[8]}</span><i></i><span class="kbp-pp">${x[9]}</span></div>`).join('');
   R=row(); h+=`<div class="kbp-loop" style="grid-column:${C(2)}/${C(8)+1};grid-row:${R}"><span>Next visit is scheduled from the readings: the loop starts again at 03</span></div>`;
   return `<div class="kbp-wrap"><div class="kbp-key-l"><span class="kbp-kin">Instant: book for the problem you have</span><span class="kbp-klo">Longevity: free home audit, then a plan</span><span class="kbp-kkm">Key moment: hover or tap it to see why</span></div>
-  <p class="kbp-read">Read across a row to follow one person. Read down a column to see everything at that step.</p>
   <div class="kbp-scroll" tabindex="0" role="region" aria-label="Service blueprint, nine steps in five stages: entry, trust gate, proof, memory and recurring care. Two customer rows: the person managing the home, in the app, and the person at home, on WhatsApp or a call. Three fail points with their recovery. Check-ups loop back to booking; scroll sideways on small screens"><div class="kbp" style="grid-template-columns:118px repeat(${n},minmax(128px,1fr))">${h}</div></div></div>`;
 }
 
@@ -14641,7 +14648,7 @@ function kxSynth(){
     ['The trust deficit in diagnostics.','','','48% say finding a trusted technician is the hardest step. With no baseline reading of the home, households can’t tell a real fault from an exaggerated one.'],
     ['Fragmented mental load.','','','52% look after the home through two or more channels, and 68% decide, find a technician and remember servicing themselves, with no memory of past work.'],
     ['The “maid leave” domino effect.','','','When regular help takes unannounced leave, the household routine collapses, and no home care service addresses daily continuity.']];
-  return `<p class="kh-ins-l">Key research insights</p>
+  return `
   <div class="kh-ins kh-ins2">${I.map(([h,t,b,x],n)=>`<article><span class="kn-k">0${n+1}</span><h4>${h}</h4><div class="kh-ten"><span>From the research</span>${x}</div></article>`).join('')}</div>
 `;
 }
@@ -14837,7 +14844,6 @@ function klockitCaseHTML(){
     ${kxMatrix()}
     <p class="kx-p kw-l">Where the white space is</p>
     <div class="kw-g">${[['Gig apps','A skilled visit, but a different stranger every time, with no memory of past work.'],['Maid agencies','Daily help at home, but no technical or preventive care.'],['Property managers','Built for empty or rented flats, not homes people live in.'],['Klockit','Proof before any work, and continuity for homes people live in.']].map(([h,t],i)=>`<div class="${i===3?'on':''}"><b>${h}</b><p>${t}</p></div>`).join('')}</div>
-    <p class="kx-src">Categories, not specific companies: the team’s reading of where each one stops.</p>
     <h3 class="kx-h3"><i class="kx-step">05</i>What the research told us</h3>
     ${kxSynth()}
   </section>
@@ -14856,7 +14862,7 @@ function klockitCaseHTML(){
     ${kxProduct()}
     <h3 class="kx-h3"><i class="kx-step">02</i>The free home audit <small class="kx-lab">The turning point</small></h3>
     ${knAudit()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>Two people, two ways in <small class="kx-lab">For the remote caretaker’s home</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">03</i>Two people, two ways in</h3>
     <div class="kw-two">
       <div><span>Parents at home</span><b>No app needed</b><ul><li>A phone call or a WhatsApp voice note to reach Klockit</li><li>The expert’s name and photo ahead of time, and a code at the door</li><li>No cash and no haggling at the door</li></ul></div>
       <div class="on"><span>The child, from afar</span><b>Full control in the app</b><ul><li>Approves any part or extra work before it’s done</li><li>Before-and-after readings and a proof report after every visit</li><li>Every visit and record for the home in one place</li></ul></div>
@@ -14871,20 +14877,19 @@ function klockitCaseHTML(){
   <section class="kxs kl-f" id="kl-runs">
     <h3 class="kx-h3"><i class="kx-step">01</i>Service blueprint</h3>
     ${kxBlueprint()}
-    <p class="kx-fold"><b>The expert’s side:</b> verified and given a Klockit ID, matched by skill and area, measures before touching anything, and is paid for quality and complete proof, not upsells.</p>
-    <h3 class="kx-h3"><i class="kx-step">02</i>Business model map <small class="kx-lab">One plan, any brand, renewed by default</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">02</i>Business model map</h3>
     <p class="kbm-in">Households pay one yearly plan. Klockit pays verified experts per visit, and earns more from rate-card repairs, parts and partners.</p>
     ${kxBizMap()}
   </section>
 
   <section class="kxs kl-f" id="kl-test">
-        <h3 class="kx-h3"><i class="kx-step">01</i>Alpha: where would a household spend 100 points? <small class="kx-lab">Tested the needs</small></h3>
+        <h3 class="kx-h3"><i class="kx-step">01</i>Alpha: where would a household spend 100 points?</h3>
     <p class="kx-p">A one-page worksheet with a card set, to test whether foresight, trust and time really decide how a home is looked after.</p>
     <div class="kx-sheet">
       <figure class="kx-paper"><span class="kx-paper-u" aria-hidden="true"></span><img src="${IMG.kl_ws}" alt="The Klockit worksheet, What does your home ask of you?: allocate 100 points across home cards, sort how each is looked after and pick an archetype, then sort 18 services into must have, should have and don’t need"><figcaption>The worksheet, used with a separate physical card set.</figcaption></figure>
       <div class="kx-sheet-st">${[['01 · Allocate','100','points to spend across 23 cards: home systems, appliances and home care.'],['02 · Sort','5','ways a home gets looked after, from “I regularly take care of this” to “not sure”.'],['Archetypes','8','care personalities to pick from, from the Delayer to the Self-maintainer.'],['03 · Evaluate','18','services sorted into must have, should have and don’t need.']].map(([l,v,t])=>`<div><span>${l}</span><b>${v}</b><p>${t}</p></div>`).join('')}</div>
     </div>
-    <h3 class="kx-h3"><i class="kx-step">02</i>Beta: one evening, a working service <small class="kx-lab">Tested the service</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">02</i>Beta: one evening, a working service</h3>
     <div class="kbx" role="group" aria-label="The beta: on 18 September we ran Klockit as a service prototype, a one-evening pop-up at the NID Design Shop with 10 participants. A laptop stood in for the appliance. Each participant got a diagnosis report on their laptop’s health, a deep clean, and a consultation on managing their laptop better, then gave feedback."><div class="kbx-top"><span class="kbx-tag">Service prototype</span></div><div class="kbx-facts"><div><b>18 Sep</b><span>One evening</span></div><div><b>NID</b><span>Design Shop pop-up</span></div><div class="hi"><b>10</b><span>Participants</span></div><div class="lap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg><span>Laptop as the stand-in appliance</span></div></div><ol class="kbx-flow"><li><i>01</i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17.5" rx="2"/><path d="M9 3.5h6v2.5H9z"/><path d="M7.5 13h2.2l1.4-3 2 6 1.4-3h2"/></svg><b>Diagnosis report</b><span>On their laptop’s health</span></li><li><i>02</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.7 4.3 4.3 1.7-4.3 1.7L12 15.5l-1.7-4.3L6 9.5l4.3-1.7z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5.5 15.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><b>Deep clean</b><span>Done on the spot</span></li><li><i>03</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h11v8h-6l-3.5 3v-3H3.5z"/><path d="M14.5 9h6v8h-1.5v2.5L16 17h-5v-3.5"/></svg><b>Consultation</b><span>On managing their laptop better</span></li><li class="fb"><i>04</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><b>Feedback</b><span>Where the numbers below come from</span></li></ol></div>
     <div class="kx-beta">
       <figure class="b1"><img src="${IMG.kl_beta_check}" alt="Three team members in Klockit T-shirts fill in a device health assessment, beside the pop-up poster"><figcaption><i>01</i>Device health check, before the service</figcaption></figure>
@@ -14892,7 +14897,7 @@ function klockitCaseHTML(){
       <figure class="b3"><img src="${IMG.kl_beta_hand}" alt="The team hands a Klockit brochure to a customer"><figcaption><i>03</i>Hand-over, with a brochure and a feedback form</figcaption></figure>
     </div>
     ${kxKit()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>What visitors said <small class="kx-lab">Pop-up feedback</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">03</i>What visitors said</h3>
     <div class="ke-pair">
       ${[['100','%','Open to preventive care',100,'',['0%','100%']],['4.5','/5','Average rating',87.5,'k',['1','5']]].map(([n,u,t,v,c,ax])=>`<div class="ke-big ${c}"><b>${n}<small>${u}</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div><p>${t}</p></div>`).join('')}
     </div>
@@ -14903,8 +14908,7 @@ function klockitCaseHTML(){
   </section>
 
   <section class="kxs kl-f" id="kl-next">
-    <h3 class="kx-h3"><i class="kx-step">01</i>Three horizons, from trust to stewardship <small class="kx-lab">Growth path · proposed direction</small></h3>
-    <p class="kx-p">Klockit doesn’t launch everything at once. It earns trust where care can be measured, then widens to the home.</p>
+    <h3 class="kx-h3"><i class="kx-step">01</i>Three horizons, from trust to stewardship <small class="kx-lab">Proposed direction</small></h3>
     ${kxGrowth()}
     <h3 class="kx-h3"><i class="kx-step">02</i>What we’d measure in a pilot <small class="kx-lab">Goals to test, not results</small></h3>
     <div class="kw-m">${[['Trust','Share of repairs approved remotely with no dispute over price'],['Retention','Share of care plans renewed after a year'],['Continuity','How quickly help reaches the home when something breaks'],['Price','What households will pay for a plan, and for how much of the home']].map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
