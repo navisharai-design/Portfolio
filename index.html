@@ -2225,6 +2225,9 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kbp-st small{di
 /* homepage: kicker line above the statement, tags below it */
 html body #home .nhero .nh-main .nh-kick{margin:0 0 14px!important;font:500 clamp(15px,1.3vw,18px)/1.4 'Hanken Grotesk',system-ui,sans-serif;color:#4D6BFF;letter-spacing:-.005em}
 html body #home .nhero .nh-main .nh-tags.nh-tags2{margin:22px 0 0!important}
+
+#page#page#page#page.kllight .hb2 .kv-stk{margin:16px 0 0!important;font-size:15px!important;color:#3A3A3A!important}
+#page.kllight .kv-stk b{color:#253EAB}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14589,9 +14592,9 @@ function kvNeedFlow(){
 }
 function kvNeedTable(){
   const R=[
-    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 04 · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
-    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix'],
-    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
+    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Trust deficit · Mental load · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
+    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Payer isn’t the resident · Trust deficit · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix'],
+    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Payer isn’t the resident · Mental load · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
   return `<div class="kv-nf">
     <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>They want</span><span>Klockit’s answer</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
@@ -15132,6 +15135,7 @@ function klockitCaseHTML(){
     ${kxIntroducing()}
     <h3 class="kx-h3"><i class="kx-step">01</i>How Klockit answers each need</h3>
     ${kvNeedTable()}
+    <p class="kv-stk"><b>Care follows the stakes</b> is why Klockit starts with appliances, where upkeep already happens.</p>
     <h3 class="kx-h3" id="kxProdH"><i class="kx-step">02</i>The product, step by step</h3>
     ${kxProduct()}
     <h3 class="kx-h3"><i class="kx-step">03</i>The free home audit <small class="kx-lab">The turning point</small></h3>
