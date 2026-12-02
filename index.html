@@ -14639,54 +14639,46 @@ function kxGrowth(){
   const B='#253EAB',Y='#F9DE4A',K='#1C1C1C',M='#8B867C',L='#D9D1C4';
   const T=(x,y,t,st,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-family:'Hanken Grotesk',sans-serif;${st}">${t}</text>`;
   const ar=(x,y,r)=>`<path d="M-6 -4.5L0 0L-6 4.5" fill="none" stroke="${M}" stroke-width="1.5" transform="translate(${x} ${y}) rotate(${r})"/>`;
-  const C=[ // x, r, name, lines, style
-    [160,54,'PILOT',['One city','1,000 homes'],'core'],
-    [288,70,'LAUNCH',['AC + RO purifier'],'core'],
-    [440,80,'NEXT',['Geyser,','washing machine'],'next'],
-    [614,90,'THEN',['Fridge, chimney,','microwave'],'next'],
-    [808,100,'WHOLE HOME',['Home systems,','larger issues:','plumbing, wiring'],'next'],
-    [1020,108,'INDUSTRY · B2B',['Machinery care','for different','industries'],'far']
+  const C=[ // x, r, horizon, name, lines, status, style
+    [250,92,'HORIZON 1','The trust wedge',['A diagnostic home audit','Instant repairs bring','people in'],'Designed and prototyped','core'],
+    [575,118,'HORIZON 2','The continuity layer',['A preventive care plan','(Longevity), widening','from appliances to','more of the home'],'Designed · next to test','next'],
+    [935,140,'HORIZON 3','Home stewardship',['A dedicated home manager','who looks after the home','and supervises every visit,','for families and','remote caretakers'],'Proposed','far']
   ];
-  const cy=268;
-  let s=`<svg viewBox="0 0 1200 610" class="kgw-s" role="img" aria-label="Klockit's growth path as a business model. Households enter through social, referrals, retail checkout, RWAs and employers. A pilot in one city with 1,000 homes, gated by a price test, leads to launch with AC and RO purifiers. Once the fleet is trained and carries a Klockit ID, it widens to geysers and washing machines, then, as renewals hold, to fridges, chimneys and microwaves, and with partners on board, to the whole home, covering home systems and larger issues, and then to industry B2B: maintaining machinery for different industries. Money comes in from annual plans, repairs at a rate card, filters and retail commission. Learnings from every visit flow back through the care desk and data to improve the next stage.">`;
+  const cy=272;
+  let s=`<svg viewBox="0 0 1200 640" class="kgw-s" role="img" aria-label="Klockit's growth path in three horizons. Households enter through social, referrals, retail and RWAs. Horizon 1, the trust wedge: a diagnostic home audit, with Instant repairs bringing people in; designed and prototyped. A price test is the first gate. Horizon 2, the continuity layer: a preventive care plan, Longevity, widening from appliances to more of the home; designed, next to test. Renewals holding is the second gate. Horizon 3, home stewardship: a dedicated home manager who looks after the home and supervises every visit, for families and remote caretakers; proposed. Money comes in from repairs at a rate card, annual plans and filters, and later from remote home managers and retail commission. Learnings from every visit flow back through the care desk and data.">`;
   s+=`<defs><radialGradient id="kgwG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${Y}" stop-opacity=".5"/><stop offset=".6" stop-color="#C9D2F5" stop-opacity=".35"/><stop offset="1" stop-color="#C9D2F5" stop-opacity="0"/></radialGradient></defs>`;
-  s+=`<circle cx="860" cy="250" r="420" fill="url(#kgwG)"/>`;
-  // gates
-  const G=[[220,'GATE 1','Price test'],[362,'GATE 2','Fleet trained, with ID'],[527,'GATE 3','Renewals hold'],[708,'GATE 4','Specialists added'],[914,'GATE 5','B2B partners']];
-  G.forEach(([x,g,t])=>{ s+=`<path d="M${x} 92V480" stroke="${K}" stroke-opacity=".45" stroke-dasharray="4 5"/>`+T(x,62,g,`fill:${K};font-size:10.5px;font-weight:700;letter-spacing:1.6px`)+T(x,80,t,`fill:${M};font-size:11px`); });
-  // forward arcs above, feedback arcs below
+  s+=`<circle cx="900" cy="260" r="430" fill="url(#kgwG)"/>`;
+  const G=[[410,'GATE 1','Price test'],[748,'GATE 2','Renewals hold']];
+  G.forEach(([x,g,t])=>{ s+=`<path d="M${x} 92V490" stroke="${K}" stroke-opacity=".45" stroke-dasharray="4 5"/>`+T(x,62,g,`fill:${K};font-size:10.5px;font-weight:700;letter-spacing:1.6px`)+T(x,80,t,`fill:${M};font-size:11px`); });
   for(let i=0;i<C.length;i++){ const [x,r]=C[i], [px,pr]=i?C[i-1]:[70,22];
-    const y0=cy-pr, y1=cy-r, mx=(px+x)/2, top=Math.min(y0,y1)-40;
-    s+=`<path d="M${px} ${y0}C${px+20} ${top} ${x-20} ${top} ${x} ${y1}" fill="none" stroke="${M}" stroke-width="1.3"/>`+ar(mx,top+10,0);
-    if(i){ const b0=cy+pr, b1=cy+r, bot=Math.max(b0,b1)+34; s+=`<path d="M${x} ${b1}C${x-20} ${bot} ${px+20} ${bot} ${px} ${b0}" fill="none" stroke="${M}" stroke-width="1.1" stroke-dasharray="3 4"/>`+ar(mx,bot-8,180); }
+    const y0=cy-pr, y1=cy-r, mx=(px+x)/2, top=Math.min(y0,y1)-34;
+    s+=`<path d="M${px} ${y0}C${px+20} ${top} ${x-20} ${top} ${x} ${y1}" fill="none" stroke="${M}" stroke-width="1.3"/>`+ar(mx,top+9,0);
+    if(i){ const b0=cy+pr, b1=cy+r, bot=Math.max(b0,b1)+30; s+=`<path d="M${x} ${b1}C${x-20} ${bot} ${px+20} ${bot} ${px} ${b0}" fill="none" stroke="${M}" stroke-width="1.1" stroke-dasharray="3 4"/>`+ar(mx,bot-8,180); }
   }
-  // entry and exit nodes
   s+=`<circle cx="70" cy="${cy}" r="22" fill="#fff" stroke="${Y}" stroke-width="3"/>`+T(70,cy+4,'HOMES',`fill:${K};font-size:9px;font-weight:700;letter-spacing:1px`);
-  s+=`<circle cx="1158" cy="${cy}" r="26" fill="#fff" stroke="${K}" stroke-width="1.3"/>`+T(1158,cy+3,'SCALE',`fill:${K};font-size:9px;font-weight:700;letter-spacing:.8px`);
-  s+=`<path d="M1128 ${cy}H1132" stroke="${M}" stroke-width="1.3"/>`+ar(1132,cy,0);
-  // stage circles
-  C.forEach(([x,r,n,ls,st])=>{
-    const sw=st==='core'?3.2:1.4, sk=st==='core'?B:K, fill=st==='core'?'rgba(255,255,255,.92)':'rgba(255,255,255,.7)', da=st==='far'?' stroke-dasharray="6 6"':'';
-    s+=`<circle cx="${x}" cy="${cy}" r="${r}" fill="${fill}" stroke="${sk}" stroke-width="${sw}"${da}/>`;
-    s+=T(x,cy-6-(ls.length-1)*7,n,`fill:${st==='core'?B:K};font-size:${r>90?15:13}px;font-weight:700;letter-spacing:1.2px`);
-    ls.forEach((l,j)=>{ s+=T(x,cy+14+j*15-(ls.length-1)*7,l,`fill:#4A4640;font-size:11.5px`); });
-  });
-  // test bubble at gate 1
-  s+=`<circle cx="220" cy="176" r="20" fill="${K}"/>`+T(220,180,'TEST',`fill:#fff;font-size:9px;font-weight:700;letter-spacing:1px`);
-  // money-in badges
-  const badge=(x,y,t,c)=>{ const w=Math.round(t.length*6.2+22); return `<g><rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12" fill="${c==='y'?Y:c==='b'?B:'#fff'}" stroke="${c?'none':L}"/>${T(x,y+4,t,`fill:${c==='b'?'#fff':K};font-size:10.5px;font-weight:600`)}</g>`; };
-  s+=badge(150,404,'Annual plans','b')+badge(150,434,'Repairs at rate card','y')+T(150,462,'Money in',`fill:${M};font-size:10.5px`);
-  s+=badge(310,404,'Filters','y')+T(310,432,'Money in',`fill:${M};font-size:10.5px`);
-  s+=badge(614,410,'+ Remote home managers','b')+T(614,436,'Family managing a parent’s home',`fill:${M};font-size:10.5px`);
-  s+=badge(808,430,'Retail commission','')+T(808,458,'Money in',`fill:${M};font-size:10.5px`);
-  // channels in
   s+=T(70,136,'Social · referrals',`fill:${M};font-size:10.5px`)+T(70,150,'retail · RWAs',`fill:${M};font-size:10.5px`);
-  // support loop
-  s+=`<path d="M1158 ${cy+26}V520H70V${cy+22}" fill="none" stroke="${K}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="5 5"/>`+ar(70,cy+30,-90);
-  s+=`<circle cx="513" cy="520" r="38" fill="#fff" stroke="${B}" stroke-width="3"/>`+T(513,517,'CARE DESK',`fill:${B};font-size:8.5px;font-weight:700;letter-spacing:.8px`)+T(513,530,'&amp; DATA',`fill:${B};font-size:8.5px;font-weight:700;letter-spacing:.8px`);
-  s+=`<path d="M70 576H470" stroke="${K}" stroke-width="1.2"/><path d="M556 576H1158" stroke="${K}" stroke-width="1.2"/>`+ar(70,576,180)+ar(470,576,0)+ar(556,576,180)+ar(1158,576,0);
-  s+=T(270,594,'PROVE IT · ONE CITY',`fill:${K};font-size:10.5px;font-weight:700;letter-spacing:1.6px`)+T(851,594,'SCALE IT · HOMES TO INDUSTRY',`fill:${K};font-size:10.5px;font-weight:700;letter-spacing:1.6px`);
-  s+=T(513,472,'Every visit feeds the next',`fill:${M};font-size:11px`);
+  C.forEach(([x,r,h,n,ls,stt,st])=>{
+    const sw=st==='core'?3.2:1.4, sk=st==='core'?B:K, fill=st==='core'?'rgba(255,255,255,.92)':'rgba(255,255,255,.75)', da=st==='far'?' stroke-dasharray="6 6"':'';
+    s+=`<circle cx="${x}" cy="${cy}" r="${r}" fill="${fill}" stroke="${sk}" stroke-width="${sw}"${da}/>`;
+    const top=cy-((ls.length+2)*15)/2+4;
+    s+=T(x,top,h,`fill:${B};font-size:10px;font-weight:700;letter-spacing:1.4px`);
+    s+=T(x,top+19,n,`fill:${K};font-size:${r>110?17:15}px;font-weight:700`);
+    ls.forEach((l,j)=>{ s+=T(x,top+40+j*15,l,`fill:#4A4640;font-size:11.5px`); });
+    const w=Math.round(stt.length*6.3+24);
+    s+=`<rect x="${x-w/2}" y="${cy+r-12}" width="${w}" height="24" rx="12" fill="${st==='core'?B:'#fff'}" stroke="${st==='core'?B:K}" stroke-width="1"${st==='far'?' stroke-dasharray="4 3"':''}/>`+T(x,cy+r+4,stt,`fill:${st==='core'?'#fff':K};font-size:10.5px;font-weight:600`);
+  });
+  s+=`<circle cx="410" cy="182" r="20" fill="${K}"/>`+T(410,186,'TEST',`fill:#fff;font-size:9px;font-weight:700;letter-spacing:1px`);
+  s+=`<path d="M935 ${cy-140}C960 ${cy-170} 1120 ${cy-150} 1140 ${cy-36}" fill="none" stroke="${M}" stroke-width="1.1" stroke-dasharray="3 4"/>`+ar(1140,cy-38,85);
+  s+=`<circle cx="1140" cy="${cy}" r="36" fill="#fff" stroke="${K}" stroke-width="1.2" stroke-dasharray="4 4"/>`+T(1140,cy-3,'LATER',`fill:${K};font-size:9px;font-weight:700;letter-spacing:1px`)+T(1140,cy+11,'Industry B2B',`fill:${M};font-size:9.5px`);
+  const badge=(x,y,t,c)=>{ const w=Math.round(t.length*6.2+22); return `<g><rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12" fill="${c==='y'?Y:c==='b'?B:'#fff'}" stroke="${c?'none':L}"/>${T(x,y+4,t,`fill:${c==='b'?'#fff':K};font-size:10.5px;font-weight:600`)}</g>`; };
+  s+=badge(250,426,'Repairs at rate card','y')+T(250,454,'Money in',`fill:${M};font-size:10.5px`);
+  s+=badge(575,446,'Annual plans','b')+badge(575,476,'Filters','y')+T(575,504,'Money in',`fill:${M};font-size:10.5px`);
+  s+=badge(935,470,'+ Remote home managers','b')+badge(935,500,'Retail commission','')+T(935,528,'Money in',`fill:${M};font-size:10.5px`);
+  s+=`<path d="M1140 ${cy+36}V552H70V${cy+22}" fill="none" stroke="${K}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="5 5"/>`+ar(70,cy+30,-90);
+  s+=`<circle cx="745" cy="552" r="38" fill="#fff" stroke="${B}" stroke-width="3"/>`+T(745,549,'CARE DESK',`fill:${B};font-size:8.5px;font-weight:700;letter-spacing:.8px`)+T(745,562,'&amp; DATA',`fill:${B};font-size:8.5px;font-weight:700;letter-spacing:.8px`);
+  s+=T(400,545,'Every visit feeds the next',`fill:${M};font-size:11px`);
+  s+=`<path d="M70 610H560" stroke="${K}" stroke-width="1.2"/><path d="M640 610H1140" stroke="${K}" stroke-width="1.2"/>`+ar(70,610,180)+ar(560,610,0)+ar(640,610,180)+ar(1140,610,0);
+  s+=T(315,628,'EARN TRUST · WHERE CARE CAN BE MEASURED',`fill:${K};font-size:10.5px;font-weight:700;letter-spacing:1.4px`)+T(890,628,'WIDEN · TO THE WHOLE HOME',`fill:${K};font-size:10.5px;font-weight:700;letter-spacing:1.4px`);
   return `<figure class="kgw">${s}</svg></figure>`;
 }
 
@@ -14880,16 +14872,10 @@ function klockitCaseHTML(){
   </section>
 
   <section class="kxs kl-f" id="kl-next">
-    <h3 class="kx-h3"><i class="kx-step">01</i>Three horizons, from trust to stewardship <small class="kx-lab">Proposed direction</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">01</i>Three horizons, from trust to stewardship <small class="kx-lab">Growth path · proposed direction</small></h3>
     <p class="kx-p">Klockit doesn’t launch everything at once. It earns trust where care can be measured, then widens to the home.</p>
-    <ol class="kw-hz">
-      <li><span>Horizon 1 · The trust wedge</span><b>A diagnostic home audit</b><p>Readings before any work, saved to the Appliance Passport. Instant repairs bring people in. <em>Designed and prototyped</em></p></li>
-      <li><span>Horizon 2 · The continuity layer</span><b>A preventive care plan</b><p>Audited homes move onto Longevity, and the plan widens from appliances to more of the home. <em>Designed; next to test</em></p></li>
-      <li class="on"><span>Horizon 3 · Home stewardship</span><b>A dedicated home manager</b><p>One familiar person who looks after the home and supervises every visit, for families and remote caretakers. <em>Proposed</em></p></li>
-    </ol>
-    <h3 class="kx-h3"><i class="kx-step">02</i>From one city of homes to industries <small class="kx-lab">Growth path</small></h3>
     ${kxGrowth()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>What we’d measure in a pilot <small class="kx-lab">Goals to test, not results</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">02</i>What we’d measure in a pilot <small class="kx-lab">Goals to test, not results</small></h3>
     <div class="kw-m">${[['Trust','Share of repairs approved remotely with no dispute over price'],['Retention','Share of care plans renewed after a year'],['Continuity','How quickly help reaches the home when something breaks'],['Price','What households will pay for a plan, and for how much of the home']].map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
   </section>
 
