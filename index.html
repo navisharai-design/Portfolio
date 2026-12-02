@@ -14433,9 +14433,9 @@ function kvNeedFlow(){
 }
 function kvNeedTable(){
   const R=[
-    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
+    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 04 · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
     ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix'],
-    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
+    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
   return `<div class="kv-nf">
     <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>They want</span><span>Klockit’s answer</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
@@ -14755,12 +14755,12 @@ function kxSynth(){
     u:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
     s:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
     l:'<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>',
-    d:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M10 13l4 4M14 13l-4 4"/>'};
+    d:'<path d="M12 4v16M7 20h10"/><path d="M5 8h14"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z"/>'};
   const I=[
     ['u','Supervision anxiety','Parents alone with strangers','53%','want it for their parents'],
     ['s','Trust deficit','No baseline, no proof','48%','say trust is the hardest step'],
     ['l','Mental load','Scattered and remembered alone','52%','juggle 2+ channels'],
-    ['d','Maid-leave domino','One absence, the routine collapses','','From interviews']];
+    ['d','Care follows the stakes','ACs, purifiers, filters get upkeep; toasters get replaced','','From a domain expert']];
   return `<p class="kh-ss kh-ss3"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>
   <div class="kxo">
     <div class="kxo-orb" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><b class="d1"></b><b class="d2"></b><b class="d3"></b><b class="d4"></b>
