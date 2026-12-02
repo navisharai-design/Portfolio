@@ -2259,6 +2259,9 @@ html body #page .cs-rm{margin:18px 0 0;max-width:52em;font:400 14.5px/1.5 'Hanke
 html body #page .cs-bw{margin:clamp(56px,6vw,88px) 0 0;padding:22px 26px;max-width:52em;border-left:4px solid var(--std-acc,#141414);background:rgba(0,0,0,.04);font:400 clamp(16px,1.4vw,19px)/1.5 'Hanken Grotesk',system-ui,sans-serif;color:inherit}
 html body #page .cs-bw b{font-weight:700}
 #page.kllight .kjs{margin-top:24px}
+
+html body #page#page#page#page#page#page#page.kllight #pContent .kjs-l{margin:0 0 14px!important;font:700 11px/1.3 'Hanken Grotesk',sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#253EAB!important}
+#page.kllight .kx-pj .kjs figcaption{display:none}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13767,12 +13770,12 @@ function kxStats(items){
 }
 // proto journey: how a breakdown feels today, one face per moment
 const KX_PJ={
-  r:{n:'The time-poor homeowner',who:'handles appliance care on their own',d:'Acts when something fails, and trusts known technicians.',s:[
+  r:{n:'The time-poor homeowner',who:'the AC breaks in a busy week',d:'Acts when something fails, and trusts known technicians.',s:[
     ['Notice',[[4,'neutral'],[3,'worried']],'Unaware, then uneasy','It still works and the water tastes fine, so why service it?','Uses it until performance drops. Notices odd sounds or smells.','The appliance itself: sounds, smells, slow cooling.','RO filter never changed for 1 to 2 years.','A signal that says when to call.'],
     ['Decide',[[3,'unsure']],'Unsure, tolerating it','A workaround exists, so I can delay. Will they upsell me?','Tries a DIY fix or asks family. Then calls a known technician.','Known local technician by phone, or the Urban Company app.','Skipped descaling for 6 years, then paid about ₹6,000 for a motor.','Vetted technicians with upfront prices.'],
     ['Fix',[[2.5,'annoyed']],'Suspicious, annoyed','Is the diagnosis honest?','Books by app, portal or phone. Stays to watch the work.','Brand portal, Urban Company, technician visit.','Reschedules and no-shows. ₹300 for 15 minutes of work.','Transparent diagnosis and work done in view.','2 to 3'],
     ['Aftercare',[[4,'relief']],'Relieved, then forgets','An AMC only if it costs less than repairs.','Pays, then forgets until the next failure.','Payment, plus yearly service prompts from some brands.','Nobody tracks warranties or when it was last serviced.','Bundled yearly service reminders.']]},
-  a:{n:'The remote caretaker',who:'manages a home from another city',d:'Looks after a home, parents or a rental from afar, through proxies and referrals.',s:[
+  a:{n:'The remote caretaker',who:'a flat in Chennai, from Bengaluru',d:'Looks after a home, parents or a rental from afar, through proxies and referrals.',s:[
     ['Sense',[[2,'worried']],'Worried from afar','Elderly parents will postpone repairs. It is not a nice feeling.','Parent or tenant reports an issue. Searches online for numbers.','Phone, WhatsApp, online search.','No central place to find vetted vendors.','One trusted service to call.'],
     ['Delegate',[[3,'relief']],'Relieved to hand it off','Trust comes from referrals. I just want to give instructions and get it done.','Calls a caretaker or property manager. Negotiates the price.','Email or phone with an assigned employee.','Cannot tell if a quote is fair.','Vetted vendors with clear quotes.'],
     ['Oversee',[[2,'unsure']],'Dependent, little control','I depend on what they tell me.','Waits for a video or update from the proxy.','Videos and updates from the caretaker.','Technicians ignore an elderly parent. A manager gave the tenant my number.','Photo and video proof of the work.'],
@@ -13822,33 +13825,8 @@ function kxPersonas(){
       <dl class="kp2-d"><div><dt>Bio</dt><dd>${bio}</dd></div><div><dt>Pain point</dt><dd>${pain}</dd></div><div><dt>Need</dt><dd>${need}</dd></div></dl>
     </div></article>`).join('')}</div>`;
 }
-function kxProtoSVG(k){
-  const J=KX_PJ[k], n=J.s.length, W=1000, H=220, cw=W/n, Y=v=>H-18-((v-1)/4)*(H-44);
-  const tone=v=>v>=3.5?'g':v>=2.5?'m':'l';
-  const pts=[]; J.s.forEach(([,vs],i)=>vs.forEach(([v,f],j)=>pts.push([(i+(j+1)/(vs.length+1))*cw,Y(v),v,f])));
-  const d=`M0 ${pts[0][1].toFixed(1)} L${pts.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join(' L')} L${W} ${pts[pts.length-1][1].toFixed(1)}`;
-  const gid='kj2G'+k, cols=`grid-template-columns:120px repeat(${n},minmax(0,1fr))`;
-  const row=(lab,idx,cls)=>`<div class="kj2-row ${cls}" style="${cols}"><b>${lab}</b>${J.s.map(x=>`<p>${x[idx]}</p>`).join('')}</div>`;
-  return `<div class="kj2"><div class="kj2-in">
-    <p class="kj2-d">${J.d}</p>
-    <div class="kj2-row kj2-hd" style="${cols}"><b></b><div class="kj2-band" style="grid-column:2/-1;grid-template-columns:repeat(${n},minmax(0,1fr))">${J.s.map((x,i)=>`<span>${i+1}. ${x[0]}</span>`).join('')}</div></div>
-    <div class="kj2-row kj2-bubs" style="${cols}"><b>Thoughts</b>${J.s.map(x=>`<p class="${tone(Math.min(...x[1].map(v=>v[0])))}">“${x[3]}”</p>`).join('')}</div>
-    <div class="kj2-row" style="${cols}"><b>Feeling<small>1 to 5</small></b><div class="kj2-ch" style="grid-column:2/-1">
-      <div class="kj2-y">${[5,4,3,2,1].map(v=>`<span style="top:${(Y(v)/H*100).toFixed(1)}%">${v}</span>`).join('')}</div>
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${J.n}: feeling at each stage, 1 to 5. ${J.s.map(x=>x[0]+': '+x[1].map(v=>v[0]).join(' then ')+', '+x[2]).join('. ')}.">
-        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253EAB" stop-opacity=".28"/><stop offset="1" stop-color="#253EAB" stop-opacity=".02"/></linearGradient></defs>
-        ${[5,4,3,2,1].map(v=>`<path d="M0 ${Y(v).toFixed(1)}H${W}" class="kj2-gl"/>`).join('')}
-        ${J.s.slice(1).map((_,i)=>`<path d="M${((i+1)*cw).toFixed(1)} 0V${H}" class="kj2-vl"/>`).join('')}
-        <path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#${gid})"/>
-        <path d="${d}" class="kj2-ln"/>
-        <path d="M0 ${H-.5}H${W}" class="kj2-ax"/>
-      </svg>
-      ${pts.map(([x,y,v,f])=>`<svg class="kj2-face ${tone(v)}" viewBox="-24 -24 48 48" style="left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(1)}%" aria-hidden="true">${kxFace(f)}</svg>`).join('')}
-    </div></div>
-    <div class="kj2-row kj2-fl" style="${cols}"><b></b>${J.s.map(x=>`<p>${x[8]||x[1].map(v=>v[0]).join(' → ')} · ${x[2]}</p>`).join('')}</div>
-    ${row('Actions',4,'kj2-t')}${row('Touchpoints',5,'kj2-t')}${row('Pain points',6,'kj2-p')}${row('Opportunities',7,'kj2-o')}
-  </div></div>`;
-}
+const KX_FIG={r:`<figure><a href="assets/kl-j-timepoor.webp" target="_blank" rel="noopener"><img src="assets/kl-j-timepoor.webp" alt="Illustrative scenario: the AC breaks in a busy week. The time-poor homeowner books a slot, the technician cancels, a different technician asks to replace a part he cannot check, and the bill is far more than expected. Each stage shows where local technicians, gig apps and brand AMCs fail, what he needs, and how Klockit answers." loading="lazy"></a><figcaption>The time-poor homeowner: the AC breaks in a busy week</figcaption></figure>`,a:`<figure><a href="assets/kl-j-remote.webp" target="_blank" rel="noopener"><img src="assets/kl-j-remote.webp" alt="Illustrative scenario: a daughter in Bengaluru looks after her parents' flat in Chennai. Across notice, choose help, the visit and afterwards, it shows her thoughts and feelings, where local technicians, gig apps and brand AMCs fail, what she needs, and how Klockit answers." loading="lazy"></a><figcaption>The remote caretaker: looking after a flat in Chennai from Bengaluru</figcaption></figure>`};
+function kxProtoSVG(k){ return `<div class="kjs">${KX_FIG[k]}</div>`; }
 function kxProto(){
   return `<div class="kx-pj" data-p="r">
     <div class="kx-pj-t" role="tablist">${Object.entries(KX_PJ).map(([k,J],i)=>`<button role="tab" data-pj="${k}" aria-selected="${!i}">${J.n}, <em>${J.who}</em></button>`).join('')}</div>
@@ -15163,11 +15141,8 @@ function klockitCaseHTML(){
     <h3 class="kx-h3"><i class="kx-step">02</i>Who we designed for</h3>
     ${kxPersonas()}
     <h3 class="kx-h3"><i class="kx-step">03</i>User journey when something breaks</h3>
-    <div class="kjs">
-      <p class="kjs-l">Illustrative scenarios, built from our research</p>
-      <figure><a href="assets/kl-j-timepoor.webp" target="_blank" rel="noopener"><img src="assets/kl-j-timepoor.webp" alt="Illustrative scenario: the AC breaks in a busy week. The time-poor homeowner books a slot, the technician cancels, a different technician asks to replace a part he cannot check, and the bill is far more than expected. Each stage shows where local technicians, gig apps and brand AMCs fail, what he needs, and how Klockit answers." loading="lazy"></a><figcaption>The time-poor homeowner: the AC breaks in a busy week</figcaption></figure>
-      <figure><a href="assets/kl-j-remote.webp" target="_blank" rel="noopener"><img src="assets/kl-j-remote.webp" alt="Illustrative scenario: a daughter in Bengaluru looks after her parents' flat in Chennai. Across notice, choose help, the visit and afterwards, it shows her thoughts and feelings, where local technicians, gig apps and brand AMCs fail, what she needs, and how Klockit answers." loading="lazy"></a><figcaption>The remote caretaker: looking after a flat in Chennai from Bengaluru</figcaption></figure>
-    </div>
+    <p class="kjs-l">Illustrative scenarios, built from our research</p>
+    ${kxProto()}
     <h3 class="kx-h3"><i class="kx-step">04</i>The home care market, and where Klockit starts</h3>
     ${kxMatrix()}
     <h3 class="kx-h3"><i class="kx-step">05</i>What the research told us</h3>
