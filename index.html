@@ -11659,8 +11659,8 @@ function ipRowHTMLOld(){
 const CARD_KW={klockit:['Service design','Service blueprint','Service prototyping'],police:['Human behaviour study','Contextual inquiry','Public service design'],gpay:['Behavioural design','Product strategy','Financial wellbeing'],dpl:['Organisational design','Systems thinking','Business audit'],kookie:['Brand strategy','Positioning','Branding'],sparrow:['Illustration system','Design system','Brand consistency'],wellness:['Design research','Ecosystem mapping','Strategic design']};
 const ordNx=i=>WORK_ORDER[(WORK_ORDER.indexOf(i)+1)%WORK_ORDER.length], ordPv=i=>WORK_ORDER[(WORK_ORDER.indexOf(i)-1+WORK_ORDER.length)%WORK_ORDER.length];
 const WORKS = [
-  {k:'klockit', m:['Service Blueprint','Research','Business Model'], bg:'#1f3fc4', size:'wide', name:'Klockit', t:'Proactive home care service', disc:'Service Design', dur:'Prototype',
-   h:'A proactive home care service, tested at a pop-up with 10 people: 90% CSAT.', out:'A full service concept: care loop, blueprint, business model and a pilot plan.',
+  {k:'klockit', m:['Service Blueprint','Research','Business Model'], bg:'#1f3fc4', size:'wide', name:'Klockit', t:'Proactive home care app', disc:'Service Design', dur:'Prototype',
+   h:'A proactive home care app and service, tested at a pop-up with 10 people: 90% CSAT.', out:'A full service concept: care loop, blueprint, business model and a pilot plan.',
    role:'Research · Service Design · Strategy', team:'Team project', tags:['Research','Strategy','Systems','Design']},
   {k:'dpl', m:['Organisational Audit','Stakeholder Interviews','Strategic Roadmap'], bg:'#141414', size:'narrow', name:'A Third Eye View', t:'Auditing a 50-year-old loom maker', client:'Dynamic Looms', disc:'Organisational Design Audit · Business Case Study', dur:'8 wks',
    h:'An eight-week design and organisation audit of a 50-year-old loom maker, turned into a roadmap.', out:'Service for Loom: a loom-plus-service bundle and a four-phase, 24-month roadmap.',
@@ -14655,7 +14655,7 @@ function klockitCaseHTML(){
   return `${kxContext()}<div class="hb-wrap">
   ${caseSide('kl')}
   <article class="hb2 kx">
-    ${chead('kl','Service design · Product design · Research · Strategy',`<img class="cs-logo" src="${IMG.kl_logo_kb}" alt="Klockit">`,'Klockit takes on the responsibility of home care. It notices what a home needs before something fails, verifies every visit, and keeps one health record for the whole home.',[
+    ${chead('kl','Service design · Product design · Research · Strategy',`<img class="cs-logo" src="${IMG.kl_logo_kb}" alt="Klockit">`,'Klockit is a home care app that takes on the responsibility of looking after a home. It notices what a home needs before something fails, verifies every visit, and keeps one health record for the whole home.',[
     ['Discipline','Service design &amp; strategy'],['Team','Team project'],['Timeline','Concept · pilot planned'],['Methods','Market sizing · Competitor teardown · Survey · Interviews · Worksheet &amp; pop-up prototypes']],'cs-head-logo')}
     
     <div class="kl-covrow"><div class="hb-cover kl-cov" style="background:${w.bg}">${coverMedia(w,'Klockit cover')}</div><figure class="kl-team"><img src="${IMG.kl_team}" alt="The Klockit team at the pop-up, arms crossed in front of the Klockit proactive laptop care banner"></figure></div>
@@ -14700,7 +14700,7 @@ function klockitCaseHTML(){
   <section class="kxs kl-f" id="kl-klockit">
     
     <div class="kl-what-logo"><img src="${IMG.kl_logo_k}" alt="Klockit"></div>
-    <h3 class="kl-what-h">Proactive home care.</h3>
+    <h3 class="kl-what-h">A proactive home care app.</h3>
     ${kxIntroducing()}
     <h3 class="kx-h3" id="kxProdH"><i class="kx-step">01</i>The product, step by step</h3>
     ${kxProduct()}
