@@ -2114,6 +2114,54 @@ html body #page#page#page#page#page#page#page.kllight #pContent .kvb-t b{left:0;
 html body #page#page#page#page#page#page#page.kllight #pContent .kmx-cap + .kx-src{max-width:760px!important;margin:8px auto 0!important;padding-left:30px!important;box-sizing:border-box}
 html body #page#page#page#page#page#page#page.kllight #pContent .kmx-cap{box-sizing:border-box}
 @media (max-width:760px){html body #page#page#page#page#page#page#page.kllight #pContent .kmx-cap + .kx-src{padding-left:0!important}}
+
+/* Klockit: persona cards and journey, reference layout */
+#page.kllight .kp2{display:grid;gap:clamp(36px,4vw,56px)}
+#page.kllight .kp2-c{position:relative}
+#page#page#page#page.kllight .hb2 .kp2-q{position:relative;display:inline-block;margin:0 0 -18px 48px!important;padding:10px 20px;background:#253EAB;color:#fff!important;font:600 16px/1.3 'Hanken Grotesk',sans-serif!important;border-radius:999px;z-index:1}
+#page.kllight .kp2-q::after{content:"";position:absolute;left:28px;bottom:-9px;border:9px solid transparent;border-top-color:#253EAB;border-bottom:0}
+#page.kllight .kp2-c.a .kp2-q{background:#F9DE4A;color:#1C1C1C!important}
+#page.kllight .kp2-c.a .kp2-q::after{border-top-color:#F9DE4A}
+#page.kllight .kp2-b{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,3vw,44px);align-items:start;padding:clamp(36px,4vw,48px) clamp(20px,3vw,40px) clamp(24px,3vw,36px);background:#fff;border:1px solid #E6E1D6;box-shadow:0 8px 28px rgba(28,28,28,.06)}
+#page.kllight .kp2-av{width:150px;height:150px;border-radius:50%;overflow:hidden;background:#E8EBF8}
+#page.kllight .kp2-av img{width:100%;height:100%;object-fit:cover;display:block}
+#page.kllight .kp2 dl{margin:0;display:grid;gap:16px}
+#page.kllight .kp2 dt{font:700 12px/1.3 'Hanken Grotesk',sans-serif;color:#1C1C1C;margin-bottom:4px}
+#page.kllight .kp2 dd{margin:0;font-size:14.5px;line-height:1.5;color:#55524B}
+#page.kllight .kp2-f dd{font-size:14px}
+#page.kllight .kp2-f div:first-child dd{font-weight:600;color:#1C1C1C}
+@media (max-width:760px){#page.kllight .kp2-b{grid-template-columns:96px minmax(0,1fr)}#page.kllight .kp2-av{width:96px;height:96px}#page.kllight .kp2-d{grid-column:1/-1}#page#page#page#page.kllight .hb2 .kp2-q{margin-left:20px!important;font-size:14px!important}}
+
+#page.kllight .kj2{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+#page.kllight .kj2-in{min-width:860px;padding-left:72px}
+#page.kllight .kj2-band{position:relative;display:grid;margin:0 22px 14px 0;border:1.5px solid #253EAB;border-right:0;background:#F4F6FD}
+#page.kllight .kj2-band::after{content:"";position:absolute;right:-22px;top:-1.5px;bottom:-1.5px;width:22px;background:#253EAB;clip-path:polygon(0 0,100% 50%,0 100%)}
+#page.kllight .kj2-band span{padding:9px 12px;text-align:center;font:700 12px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#253EAB}
+#page.kllight .kj2-band span+span{border-left:1px dashed #9AA6DD}
+#page.kllight .kj2-bubs{display:grid;gap:8px;align-items:end}
+#page#page#page#page.kllight .hb2 .kj2-bubs p{position:relative;margin:0 0 12px!important;padding:9px 10px;font-size:12.5px!important;line-height:1.35!important;color:#1C1C1C!important}
+#page.kllight .kj2-bubs p::after{content:"";position:absolute;left:14px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:inherit}
+#page.kllight .kj2-bubs p.g{background:#E3E7F7;border-top-color:#E3E7F7}
+#page.kllight .kj2-bubs p.m{background:#FBF0A6;border-top-color:#FBF0A6}
+#page.kllight .kj2-bubs p.l{background:#F6DDD8;border-top-color:#F6DDD8}
+#page.kllight .kj2-ch{position:relative;height:260px}
+#page.kllight .kj2-ch>svg:first-of-type{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#page.kllight .kj2-y{position:absolute;left:-72px;top:0;bottom:0;width:64px}
+#page.kllight .kj2-y span{position:absolute;right:0;transform:translateY(-50%);font-size:11.5px;color:#8B867C}
+#page.kllight .kj2-gl{stroke:#E6E1D6;stroke-width:1;vector-effect:non-scaling-stroke}
+#page.kllight .kj2-vl{stroke:#C7CEEE;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+#page.kllight .kj2-ln{fill:none;stroke:#253EAB;stroke-width:2;vector-effect:non-scaling-stroke}
+#page.kllight .kj2-ax{stroke:#253EAB;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#page.kllight .kj2-face{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;overflow:visible}
+#page.kllight .kj2-face .f{stroke:#1C1C1C;stroke-width:1.6}
+#page.kllight .kj2-face.g .f{fill:#F9DE4A}#page.kllight .kj2-face.m .f{fill:#FBF0A6}#page.kllight .kj2-face.l .f{fill:#F2A99C}
+#page.kllight .kj2-face .k{fill:#1C1C1C}#page.kllight .kj2-face .w{fill:#fff;stroke:#1C1C1C;stroke-width:1.2}#page.kllight .kj2-face .l{fill:none;stroke:#1C1C1C;stroke-width:2;stroke-linecap:round}
+#page.kllight .kj2-x{display:grid;margin-top:8px}
+#page.kllight .kj2-x span{text-align:center;font:700 11px/1 'Hanken Grotesk',sans-serif;letter-spacing:.1em;color:#8B867C}
+
+html body #page#page#page#page#page#page#page.kllight #pContent .kp2-av{border-radius:50%!important}
+html body #page#page#page#page#page#page#page.kllight #pContent .kp2-q{border-radius:999px!important;background:#253EAB!important}
+html body #page#page#page#page#page#page#page.kllight #pContent .kp2-c.a .kp2-q{background:#F9DE4A!important;color:#1C1C1C!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13635,25 +13683,44 @@ function kxMood(t,R){
   };
   return `<polygon points="${P.join(' ')}" class="st"/><g transform="translate(0 ${R*.12}) scale(${(R/24).toFixed(2)})">${m[t]||m.neutral}</g>`;
 }
+function kxPersonas(){
+  const P=[
+    ['assets/kl-p-homeowner.webp','The time-poor homeowner','Care without the interruptions',[['Behaviour','Delegates tasks, and forgets schedules'],['Values','Convenience']],
+      'Wants home maintenance to happen without interrupting daily routines.','Takes time off to wait for a visit, then agrees to a repair without knowing if it was needed.','Visits scheduled for them, nothing to remember, one app for the home.'],
+    ['assets/kl-p-caretaker.webp','The remote caretaker','Care from a distance',[['Behaviour','Coordinates remotely, and needs proof of service'],['Values','Trust and reassurance']],
+      'Wants visibility and control over a home they cannot physically supervise.','Can’t see how bad a problem is, or be there when a stranger visits the parents.','Proof of every visit, updates from afar, one trusted provider.']];
+  return `<div class="kp2">${P.map(([img,n,tag,facts,bio,pain,need],i)=>`<article class="kp2-c${i?' a':''}">
+    <p class="kp2-q">${tag}</p>
+    <div class="kp2-b">
+      <div class="kp2-av"><img src="${img}" alt="Portrait for ${n.toLowerCase()} persona"></div>
+      <dl class="kp2-f"><div><dt>Persona</dt><dd>${n}</dd></div>${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="kp2-d"><div><dt>Bio</dt><dd>${bio}</dd></div><div><dt>Pain point</dt><dd>${pain}</dd></div><div><dt>Need</dt><dd>${need}</dd></div></dl>
+    </div></article>`).join('')}</div>`;
+}
 function kxProtoSVG(k){
-  const J=KX_PJ[k], n=J.s.length, W=1000, H=330, B=H-12, cw=W/n, X=i=>(i+.5)*cw, vs=J.s.map(x=>x[1]), mn=Math.min(...vs), mx=Math.max(...vs), Y=v=>52+(1-(v-mn)/(mx-mn||1))*(H-170);
+  const J=KX_PJ[k], n=J.s.length, W=1000, H=260, cw=W/n, X=i=>(i+.5)*cw, Y=v=>H-14-(v/.62)*(H-40);
+  const tone=v=>v>=.45?'g':v>=.22?'m':'l';
+  const P=J.s.map(([,v],i)=>[X(i),Y(v)]);
+  let d=`M0 ${P[0][1].toFixed(1)} L${P.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join(' L')} L${W} ${P[n-1][1].toFixed(1)}`;
+  const lv=[['Good',.58],['Okay',.40],['Stressed',.22],['Angry',.04]];
   let c=0; const stg=J.st.map(([t,len])=>{const o={t,a:c,len}; c+=len; return o;});
-  const hi=J.s.reduce((b,x,i)=>x[1]>J.s[b][1]?i:b,0), lo=J.s.reduce((b,x,i)=>x[1]<J.s[b][1]?i:b,0);
-  const P=J.s.map(([,v],i)=>[X(i),Y(v)]), ext=[[0,P[0][1]],...P,[W,P[n-1][1]]];
-  let d=`M${ext[0][0]} ${ext[0][1].toFixed(1)}`; for(let i=1;i<ext.length;i++){const [x0,y0]=ext[i-1],[x1,y1]=ext[i],m=(x1-x0)/2; d+=` C${(x0+m).toFixed(1)} ${y0.toFixed(1)} ${(x1-m).toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
-  const cols=stg.map(g=>g.len*cw+'fr').join(' ');
-  const bub=(i,cls,lab)=>{const x=Math.min(90,Math.max(10,X(i)/W*100)), y=Y(J.s[i][1])/H*100; return `<p class="kj-bub ${cls}" style="left:${x.toFixed(2)}%;top:calc(${y.toFixed(1)}% + 30px)"><small>${lab}</small>${J.s[i][2]}</p>`;};
-  const gid='kdA'+k;
-  return `  <div class="kj-cols" style="grid-template-columns:${cols}">${stg.map(g=>`<div class="kj-st"><b>${g.t}</b><ol start="${g.a+1}">${J.s.slice(g.a,g.a+g.len).map(x=>`<li>${x[2]}</li>`).join('')}</ol></div>`).join('')}</div>
-  <div class="kj-plot kd-plot"><svg viewBox="0 0 ${W} ${H}" class="kx-pj-s" role="img" aria-label="${J.n}’s experience over the journey: ${J.s.map((s,i)=>(i+1)+'. '+s[2]).join(' ')} The high point is step ${hi+1}; the low point is step ${lo+1}.">
-    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${KD.pb}" stop-opacity=".75"/><stop offset="1" stop-color="${KD.pb}" stop-opacity="0"/></linearGradient></defs>
-    ${stg.map((g,i)=>`<rect x="${g.a*cw}" y="0" width="${g.len*cw}" height="${B}" class="kd-band${i%2?' o':''}"/>`).join('')}
-    ${stg.slice(1).map(g=>`<path d="M${g.a*cw} 0V${B}" class="kd-div"/>`).join('')}
-    <path d="${d} L${W} ${B} L0 ${B} Z" fill="url(#${gid})"/>
-    <path d="${d}" class="kd-dash"/>
-    <path d="M0 ${B}H${W}" class="kd-base"/>
-    ${P.map(([x,y],i)=>kdPin(x.toFixed(1),y.toFixed(1),B,{hot:i===hi||i===lo})+`<text x="${x.toFixed(1)}" y="${(y-16).toFixed(1)}" class="kd-pn">${i+1}</text>`).join('')}
-  </svg>${bub(hi,'hi','High point')}${bub(lo,'lo','Low point')}</div>`;
+  const gid='kj2G'+k;
+  return `<div class="kj2"><div class="kj2-in">
+    <div class="kj2-band" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${stg.map((g,i)=>`<span style="grid-column:${g.a+1}/span ${g.len}">${g.t}</span>`).join('')}</div>
+    <div class="kj2-bubs" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${J.s.map(([,v,t])=>`<p class="${tone(v)}">${t}</p>`).join('')}</div>
+    <div class="kj2-ch"><div class="kj2-y">${lv.map(([t,v])=>`<span style="top:${(Y(v)/H*100).toFixed(1)}%">${t}</span>`).join('')}</div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${J.n}: how each step feels. ${J.s.map((s,i)=>(i+1)+'. '+s[2]).join(' ')}">
+        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253EAB" stop-opacity=".28"/><stop offset="1" stop-color="#253EAB" stop-opacity=".02"/></linearGradient></defs>
+        ${lv.map(([,v])=>`<path d="M0 ${Y(v).toFixed(1)}H${W}" class="kj2-gl"/>`).join('')}
+        ${P.map(([x,y])=>`<path d="M${x.toFixed(1)} 0V${H}" class="kj2-vl"/>`).join('')}
+        <path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#${gid})"/>
+        <path d="${d}" class="kj2-ln"/>
+        <path d="M0 ${H-.5}H${W}" class="kj2-ax"/>
+      </svg>
+      ${J.s.map(([f,v],i)=>`<svg class="kj2-face ${tone(v)}" viewBox="-24 -24 48 48" style="left:${(X(i)/W*100).toFixed(2)}%;top:${(Y(v)/H*100).toFixed(1)}%" aria-hidden="true">${kxFace(f)}</svg>`).join('')}
+    </div>
+    <div class="kj2-x" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${J.s.map((_,i)=>`<span>${String(i+1).padStart(2,'0')}</span>`).join('')}</div>
+  </div></div>`;
 }
 function kxProto(){
   return `<div class="kx-pj" data-p="r">
@@ -14961,10 +15028,7 @@ function klockitCaseHTML(){
     <h3 class="kx-h3"><i class="kx-step">01</i>What people told us</h3>
     ${kxHeard()}
     <h3 class="kx-h3"><i class="kx-step">02</i>Who we designed for</h3>
-    <div class="kx-per">
-      <article><div class="kx-per-h"><span class="kx-av kx-av-img"><img src="assets/kl-p-homeowner.webp" alt="Portrait for the time-poor homeowner persona"></span><div><b>The time-poor homeowner</b><em>Care without the interruptions</em></div></div><p>Wants home maintenance to happen without interrupting daily routines.</p><div class="kx-gf"><div><span>Behaviour</span>Delegates tasks, and forgets schedules.</div><div><span>Values</span>Convenience.</div></div><div class="kx-want"><i>Visits scheduled for them</i><i>Nothing to remember</i><i>One app for the home</i></div></article>
-      <article class="a"><div class="kx-per-h"><span class="kx-av kx-av-img"><img src="assets/kl-p-caretaker.webp" alt="Portrait for the remote caretaker persona"></span><div><b>The remote caretaker</b><em>Care from a distance</em></div></div><p>Wants visibility and control over a home they cannot physically supervise.</p><div class="kx-gf"><div><span>Behaviour</span>Coordinates remotely, and needs proof of service.</div><div><span>Values</span>Trust and reassurance.</div></div><div class="kx-want"><i>Proof of every visit</i><i>Updates from afar</i><i>One trusted provider</i></div></article>
-    </div>
+    ${kxPersonas()}
     <h3 class="kx-h3"><i class="kx-step">03</i>User journey when something breaks</h3>
     ${kxProto()}
     <h3 class="kx-h3"><i class="kx-step">04</i>The home care market, and where Klockit starts</h3>
