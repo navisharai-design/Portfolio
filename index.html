@@ -14391,9 +14391,9 @@ function kvTriSvg(){
 }
 function kvNeedFlow(){
   const R=[
-    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it themselves','ahead of time','Appliance Passport + Health Report Card','Health, risk, the next action and the next check'],
-    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is the hardest step','trusted','Measured health checks + verified experts','Efficiency tools take readings before and after; only trained technicians with a Klockit ID recommend work'],
-    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 52% use two or more channels · 53% want it for their parents','handled','Auto-scheduled visits + updates for family','A slot is held; confirm it or do nothing. Family who aren’t there get proof and updates']];
+    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Insights 02 · 03 · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
+    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Insights 01 · 02 · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix'],
+    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Insights 01 · 03 · 04 · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
   const V=[['f','Foresight','Keep the home running','No early warning'],['c','Convenience','Care without chasing','Effort outweighs urgency'],['t','Trust','Know the work is right','An unreliable process']];
   return `${kvTriSvg()}<div class="kv-tri" role="img" aria-label="Needs triangulation. Three needs, foresight, convenience and trust, each from a job and a pain, hold up the core need: peace of mind.">
     <svg class="kv-tri-s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L17 84H83Z"/><path class="sp" d="M50 14L50 50M17 84L50 50M83 84L50 50"/></svg>
@@ -14401,7 +14401,7 @@ function kvNeedFlow(){
     <div class="kv-tc"><span>Core need</span><b>Peace of mind</b></div>
   </div>
   <div class="kv-nf">
-    <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>What households want</span><span>How Klockit answers</span></div>
+    <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>They want</span><span>Klockit’s answer</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
       <div class="kv-nf-n"><i></i><b>${n}</b></div>
       <div class="kv-nf-q"><p>“${q}”</p><small>${src}</small></div>
