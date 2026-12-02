@@ -1867,18 +1867,6 @@ html body #home#home#home#home#home#home#home#home .hwy-h,html body #home#home#h
 html body #home#home#home#home#home#home#home#home .hwy-g li{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.24)!important}
 html body #home#home#home#home#home#home#home#home .hwy-g p{color:rgba(255,255,255,.82)!important}
 
-/* Klockit personas: photo, job, behaviours */
-#page .kx-per2-l{margin:6px 0 18px;font-size:16px;line-height:1.55;color:#3a3a3a}
-#page .kx-per2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
-#page .kx-per2 article{display:flex;flex-direction:column;gap:0;min-width:0}
-#page .kx-per2 figure{margin:0 0 16px;border-radius:18px!important;overflow:hidden;aspect-ratio:5/4;background:#EDEAE4;border:0!important;box-shadow:none!important;padding:0!important}#page .kx-per2 figure img{border-radius:18px!important}
-#page .kx-per2 figure img{display:block;width:100%;height:100%;object-fit:cover}
-#page .kx-per2 b{font:600 20px/1.25 'Hanken Grotesk',system-ui,sans-serif;color:#1C1C1C}
-#page .kx-per2 p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#5d5b56}
-#page .kx-per2 ul{margin:14px 0 0;padding:0 0 0 20px;display:grid;gap:6px}
-#page .kx-per2 li{font-size:16px;line-height:1.45;color:#1C1C1C}
-#page .kx-per2-n{margin:22px 0 0;font-size:16px;line-height:1.55;color:#3a3a3a}
-@media (max-width:700px){#page .kx-per2{grid-template-columns:minmax(0,1fr)}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14668,7 +14656,10 @@ function klockitCaseHTML(){
     <h3 class="kx-h3"><i class="kx-step">01</i>What people told us</h3>
     ${kxHeard()}
     <h3 class="kx-h3"><i class="kx-step">02</i>Who we designed for</h3>
-    <p class="kx-per2-l">Built around different jobs and behaviours, not demographics.</p><div class="kx-per2"><article><figure><img src="assets/kl-p-homeowner.webp" alt="A young man working on a laptop at home" loading="lazy"></figure><b>The time-poor homeowner</b><p>Wants home maintenance to happen without interrupting daily routines.</p><ul><li>Delegates tasks.</li><li>Forgets schedules.</li><li>Values convenience.</li></ul></article><article><figure><img src="assets/kl-p-caretaker.webp" alt="An elderly couple on a video call with their daughter on a laptop" loading="lazy"></figure><b>The remote caretaker</b><p>Wants visibility and control over a home they cannot physically supervise.</p><ul><li>Coordinates remotely.</li><li>Needs proof of service.</li><li>Values trust and reassurance.</li></ul></article></div><p class="kx-per2-n">The two jobs lead to genuinely different service experiences, not just different onboarding screens.</p>
+    <div class="kx-per">
+      <article><div class="kx-per-h"><span class="kx-av kx-av-img"><img src="assets/kl-p-homeowner.webp" alt="Portrait for the time-poor homeowner persona"></span><div><b>The time-poor homeowner</b><em>Care without the interruptions</em></div></div><p>Wants home maintenance to happen without interrupting daily routines.</p><div class="kx-gf"><div><span>Behaviour</span>Delegates tasks, and forgets schedules.</div><div><span>Values</span>Convenience.</div></div><div class="kx-want"><i>Delegates tasks</i><i>Forgets schedules</i><i>Values convenience</i></div></article>
+      <article class="a"><div class="kx-per-h"><span class="kx-av kx-av-img"><img src="assets/kl-p-caretaker.webp" alt="Portrait for the remote caretaker persona"></span><div><b>The remote caretaker</b><em>Care from a distance</em></div></div><p>Wants visibility and control over a home they cannot physically supervise.</p><div class="kx-gf"><div><span>Behaviour</span>Coordinates remotely, and needs proof of service.</div><div><span>Values</span>Trust and reassurance.</div></div><div class="kx-want"><i>Coordinates remotely</i><i>Needs proof of service</i><i>Values trust and reassurance</i></div></article>
+    </div>
     <h3 class="kx-h3"><i class="kx-step">03</i>User journey after an appliance breaks</h3>
     ${kxProto()}
     <h3 class="kx-h3"><i class="kx-step">04</i>Mapping against our two closest competitors</h3>
