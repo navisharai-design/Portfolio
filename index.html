@@ -11593,7 +11593,7 @@ const MRL=[
 const MAM={defined:['Mostly defined: execution within an established direction.','Mostly defined',0],some:['Somewhat ambiguous: translate an unclear problem into a design opportunity.','Somewhat ambiguous',1],high:['Highly ambiguous: frame the problem and define the direction.','Highly ambiguous',2]};
 /* evidence: WORKS index → skill → [strength 1–3, what the project shows] */
 const ME={
- 0:{amb:2,sub:'Service design',b:'A home management service: research, care loop, blueprint, business model and a pilot plan.',e:{
+ 0:{amb:2,sub:'Service design',b:'A home care and management service: research, care loop, blueprint, business model and a pilot plan.',e:{
    framing:[3,'Found the need nobody named: foresight, beyond time and trust.'],brandstrat:[1,'Shaped the service promise: notices, verifies, handles.'],
    market:[3,'Sized the home-services market and mapped ten competitors.'],bizmodel:[3,'A business model canvas, pricing plans and the economics a pilot must prove.'],
    gtm:[2,'A phased growth plan with a gate before each step.'],roadmap:[3,'Weighed ten how-might-we questions by impact and effort, then phased the rollout.'],
@@ -11658,8 +11658,8 @@ function ipRowHTMLOld(){
 const CARD_KW={klockit:['Service design','Service blueprint','Service prototyping'],police:['Human behaviour study','Contextual inquiry','Public service design'],gpay:['Behavioural design','Product strategy','Financial wellbeing'],dpl:['Organisational design','Systems thinking','Business audit'],kookie:['Brand strategy','Positioning','Branding'],sparrow:['Illustration system','Design system','Brand consistency'],wellness:['Design research','Ecosystem mapping','Strategic design']};
 const ordNx=i=>WORK_ORDER[(WORK_ORDER.indexOf(i)+1)%WORK_ORDER.length], ordPv=i=>WORK_ORDER[(WORK_ORDER.indexOf(i)-1+WORK_ORDER.length)%WORK_ORDER.length];
 const WORKS = [
-  {k:'klockit', m:['Service Blueprint','Research','Business Model'], bg:'#1f3fc4', size:'wide', name:'Klockit', t:'Home management app', disc:'Service Design', dur:'Prototype',
-   h:'A home management app and service, tested at a pop-up with 10 people: 90% CSAT.', out:'A full service concept: care loop, blueprint, business model and a pilot plan.',
+  {k:'klockit', m:['Service Blueprint','Research','Business Model'], bg:'#1f3fc4', size:'wide', name:'Klockit', t:'Putting the care in home care', disc:'Service Design', dur:'Prototype',
+   h:'A home care app that manages the home for you, tested at a pop-up with 10 people: 90% CSAT.', out:'A full service concept: care loop, blueprint, business model and a pilot plan.',
    role:'Research · Service Design · Strategy', team:'Team project', tags:['Research','Strategy','Systems','Design']},
   {k:'dpl', m:['Organisational Audit','Stakeholder Interviews','Strategic Roadmap'], bg:'#141414', size:'narrow', name:'A Third Eye View', t:'Auditing a 50-year-old loom maker', client:'Dynamic Looms', disc:'Organisational Design Audit · Business Case Study', dur:'8 wks',
    h:'An eight-week design and organisation audit of a 50-year-old loom maker, turned into a roadmap.', out:'Service for Loom: a loom-plus-service bundle and a four-phase, 24-month roadmap.',
@@ -11874,13 +11874,13 @@ async function go(id, fromEl, arg){
 const page = $('#page');
 
 /* ---------- one standard case-study header: crumb + clock, statement, intro, facts, skills ---------- */
-const STD_CRUMB={klockit:'Home management service',dpl:'Organisational design audit · Business case study',police:'Human behaviour study',kookie:'Pairing-led cookie brand',sparrow:'Chirpmonks brand illustration system',wellness:'Design research on wellness tourism',gpay:'Behavioural design · Product strategy'};
+const STD_CRUMB={klockit:'Home care and management service',dpl:'Organisational design audit · Business case study',police:'Human behaviour study',kookie:'Pairing-led cookie brand',sparrow:'Chirpmonks brand illustration system',wellness:'Design research on wellness tourism',gpay:'Behavioural design · Product strategy'};
 const STD_CTX={klockit:'Strategic Design & Management, NID'};
-const STD_H1={klockit:'Klockit: Managing the home before anything breaks'};
+const STD_H1={klockit:'Klockit: Putting the care in home care'};
 
 /* standard case intro: problem, product, outcome, 5-minute version */
 const GLANCE={
-  klockit:{p:'Managing a home falls on the household. They notice, find, trust and chase help alone, every time something breaks.',sl:'Product',s:'A home management service: book a verified expert now with <b>Instant</b>, or let a measured care plan handle it with <b>Longevity</b>.',ol:'Outcome',o:[['90%','CSAT'],['4.5/5','rating']],acc:'#253EAB',ok:'#F9DE4A'},
+  klockit:{p:'Home care falls on the household. They manage it alone: noticing, finding, trusting and chasing help, every time something breaks.',sl:'Product',s:'A home care service that manages the home: book a verified expert now with <b>Instant</b>, or let a measured care plan handle it with <b>Longevity</b>.',ol:'Outcome',o:[['90%','CSAT'],['4.5/5','rating']],acc:'#253EAB',ok:'#F9DE4A'},
   dpl:{p:'A 50-year-old loom maker has made a loss for six years, and its loom no longer fits what the market wants.',sl:'What we did',s:'An eight-week design and organisation audit, read as a whole before anything was redesigned.',ol:'Outcome',ot:'Service for Loom',od:'A loom-plus-service bundle and a four-phase roadmap over 24 months.',acc:'#3346A8',ok:'#C9F06A'},
   police:{p:'62 interruptions an hour at the police front desk: the wireless, the phone, and people asking what to write.',sl:'Solution',s:'A complaint-writing template and station signage that answer the questions before they reach the desk.',ol:'Outcome · two-week pilot',o:[['−21%','decrease in interruptions at the desk']],acc:'#ff6a1a',ok:'#1C1C1C',on:'#1C1C1C'},
   kookie:{p:'Every biscuit pack competes on taste and health, and nobody tells you which cookie goes with your cup.',sl:'Brand',s:'Koo &amp; Kie: a pairing-led cookie brand where the choice starts from the drink, and every pack states its pairing.',ol:'Concept · not launched',o:[['8','cookies'],['3','drink-led collections'],['B2B','café-first route to market']],acc:'#1c4d9a',ok:'#F9C440'},
@@ -12792,7 +12792,7 @@ const CS_TINT={
   wtlight:['#F6F5EB','#F3EEDF','#ECEFE2','#EEF2E8','#F5F0D9','#F3E9DF','#EAEFE1','#EDF2E6','#F6F5EB']
 };
 const CHNAME={gu:{context:'Context',research:'Behavioural analysis',insights:'Root cause',problem:'Persona & empathy',validation:'UX audit',solution:'Designing the feature',outcome:'Why GPay',learn:'Recommendation'},hb:{context:'Project overview',research:'Discovery phase',validation:'Validation phase'},kk:{context:'The opportunity',research:'Consumer research',insights:'Insight to strategy',problem:'The pairing system',solution:'Identity & packaging',validation:'The pairing ritual',outcome:'Strategic outcome',learn:'Learnings'}};
-const CHSUB={kl:{context:'Nobody manages the home until something breaks. Until then, the household carries all of it.',approach:'From reacting to breakdowns to managing the home ahead of them.',idea:'How each need shaped a part of Klockit.',klockit:'One service that notices, measures and manages the whole home.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
+const CHSUB={kl:{context:'Nobody cares for the home until something breaks. Until then, the household manages all of it.',approach:'From reacting to breakdowns to caring for the home ahead of them.',idea:'How each need shaped a part of Klockit.',klockit:'One service that notices, measures and manages care for the whole home.',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'A one-city pilot first, then more of the home and remote home managers, then B2B.',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
 function chapterize(root){
   const first=root.querySelector('.hb-side [data-jump]'); if(!first) return;
   root.querySelectorAll('.hb-side [data-jump]').forEach(b=>{ if(!document.getElementById(b.dataset.jump)) b.remove(); });
@@ -12960,7 +12960,7 @@ function cvHTML(){
     ['gpay','PocketPal','Savings App · Product Design','2025 – ongoing',['Audited existing savings and finance apps to identify experience gaps and opportunities for differentiation; explored the product’s business model and value proposition.','Designed an independent savings app that uses the unitary method to calculate daily spending capacity and help users manage their savings.','Developed the information architecture and user flows; wireframed screens in Figma and built an interactive prototype.','Conducted real-time usability testing across multiple rounds, analysed user feedback and iteratively refined the experience.','Used Claude as a development support tool, guiding outputs through structured prompts and evaluating and refining generated results.']],
     [null,'Civil Hospital, Ahmedabad','Healthcare Experience Research','Aug 2026',['Studied patient journeys and observed challenges related to hospital navigation and waiting periods.','Explored structural recommendations to improve wayfinding, movement through the hospital and the overall patient experience.']],
     ['police','Gujarat Police','Human Behaviour Study · Behavioural Design','2026',['Observed desk-officer workflows across nine police stations and used journey mapping to identify operational pain points.','Developed and piloted a complaint template, signage and a ‘wireless in progress’ panel, reducing desk interruptions by 21%.']],
-    ['klockit','Klock It','Service Design · Product Design · UX/UI','2024',['Co-designed a home management service concept, combining preventive maintenance with a subscription model.','Interviewed 15 people to understand home appliance care behaviours and identify trust barriers around preventive maintenance.','Mapped customer journeys and a service blueprint across customer, technician and operations touchpoints; validated the service through prototyping.','Designed the app experience from sitemap and user flows to Figma wireframes and interface screens; used Claude to support development, guiding and evaluating generated outputs.']],
+    ['klockit','Klock It','Service Design · Product Design · UX/UI','2024',['Co-designed a home care and management service concept, combining preventive maintenance with a subscription model.','Interviewed 15 people to understand home appliance care behaviours and identify trust barriers around preventive maintenance.','Mapped customer journeys and a service blueprint across customer, technician and operations touchpoints; validated the service through prototyping.','Designed the app experience from sitemap and user flows to Figma wireframes and interface screens; used Claude to support development, guiding and evaluating generated outputs.']],
     ['wellness','Wellness Tourism India','Design Research · Stakeholder Engagement','2025',['Built a global benchmarking framework across five countries to identify gaps in India’s accreditation and patient-journey standards.','Engaged Gujarat Tourism, QCI and NABH; interviewed 12 travellers, seven centres and six trip planners.','Conducted participatory audits at five centres and synthesised findings through thematic analysis and stakeholder mapping into six insights and a strategic direction.']],
     ['dpl','Dynamic Powerlooms','Organisational Design Audit · Business Strategy','2026 · ongoing',['Auditing a 50-year-old loom manufacturer as part of a three-person team, interviewing stakeholders from the CEO to weavers.','Applying PESTEL, SWOT, 5C and competitor analysis to develop a strategic roadmap for growth.']]];
   const COMP=[
@@ -13336,7 +13336,7 @@ function kxSpectrum(){
   const rows=[
     ['Urban Company','sells a visit',[[0,'Repair & gas refill'],[1,'AC servicing'],[3,'Native water purifier (one product)']],['Care plan across appliances']],
     ['Croma ZipCare','sells a contract',[[0,'Protect plans'],[2,'AMC'],['0-2','All-in-One (AMC + repair)']],['Automatic scheduling']],
-    ['Klockit','our concept',[[3,'Manages the whole home, any brand']],[]]
+    ['Klockit','our concept',[[3,'Manages care for the whole home, any brand']],[]]
   ];
   const item=([c,t],r)=>{ if(typeof c==='string'){ const [a,b]=c.split('-').map(Number); return `<div class="kz-sp-rg" style="grid-column:${a+2}/${b+3};grid-row:2"><i class="s${a}"></i><span data-n="0${a+1}–0${b+1}">${t}</span><i class="s${b}"></i></div>`; }
     return `<div class="kz-sp-i s${c}" style="grid-column:${c+2};grid-row:1"><i></i><span data-n="0${c+1}">${t}</span></div>`; };
@@ -13709,7 +13709,7 @@ function kxIntroducing(){
       ${N.map(([p,n,t,d,bg,fg])=>`<div class="kxc-n ${p}" style="--bg:${bg};--fg:${fg}"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}
       <div class="kxc-c"><span>Klockit</span><b>Service core</b></div>
     </div>
-    <div class="kxc-rings"><div class="c"><span>At the centre</span><b>An annual plan that manages the whole home, any brand, renewed by default</b></div><div><span>What makes it work</span><p>Appliance Passport · Health Report Card · Measured health checks · Verified experts · Proof-of-work report · Auto-scheduled visits · 90-day work warranty</p></div><div><span>What extends it</span><p>Repairs at a published rate card · Replacement filters</p></div></div></div>`;
+    <div class="kxc-rings"><div class="c"><span>At the centre</span><b>An annual care plan that manages the whole home, any brand, renewed by default</b></div><div><span>What makes it work</span><p>Appliance Passport · Health Report Card · Measured health checks · Verified experts · Proof-of-work report · Auto-scheduled visits · 90-day work warranty</p></div><div><span>What extends it</span><p>Repairs at a published rate card · Replacement filters</p></div></div></div>`;
 }
 function kxFlow(){
   const st=[['Open the app',''],['Register',''],['Choose a service','Reactive or preventive'],['Explore preventive care','A short intro'],['Add appliances','Model, age, known issues'],['Schedule','When it suits you'],['Get a report','After every visit']];
@@ -14078,7 +14078,7 @@ function kxOffer(){
   const S=[['Appliance Passport','Model, age, warranty and service history from one scan'],['Health Report Card','Health, risk, the next action and the next check'],['Measured health checks','Efficiency tools read the appliance, so every suggestion has evidence'],['Verified experts','Trained, with a Klockit ID and ratings, and accountable for their advice'],['Proof-of-work report','Before-and-after readings, photos and a checklist'],['Auto-scheduled visits','A slot is held; confirm it or do nothing'],['90-day work warranty','Three times the usual 30 days']];
   const P=[['Care Circle','Set up and pay for a parent’s home from afar'],['Repairs at a published rate card','Prices up front; extras need your approval'],['Replacement filters','Like the RO filter change the app schedules']];
   return `<div class="kx-offer"><figure class="kx-off-d kd-off" aria-hidden="true"><svg viewBox="0 0 320 320">${Array.from({length:90},(_,k)=>{const a=k*4*Math.PI/180;return `<path d="M${(160+148*Math.cos(a)).toFixed(1)} ${(160+148*Math.sin(a)).toFixed(1)}L${(160+156*Math.cos(a)).toFixed(1)} ${(160+156*Math.sin(a)).toFixed(1)}" class="kd-tk"/>`;}).join('')}<circle cx="160" cy="160" r="110" class="kd-sup"/><circle cx="160" cy="160" r="78" class="kd-core-h"/><circle cx="160" cy="160" r="62" class="kd-core"/><text x="160" y="156" text-anchor="middle" style="font:600 13px var(--sans);fill:#fff">Annual</text><text x="160" y="173" text-anchor="middle" style="font:600 13px var(--sans);fill:#fff">care plan</text><text x="160" y="80" text-anchor="middle" style="font:600 10px var(--sans);letter-spacing:.14em;fill:#253EAB">SUPPORTING</text><text x="160" y="22" text-anchor="middle" style="font:600 10px var(--sans);letter-spacing:.14em;fill:#8B867C">PERIPHERY</text></svg></figure>
-    <div class="kx-off-c"><div class="kx-ocore"><span class="eyebrow">Core</span><b>An annual plan that manages the whole home, any brand</b><p>Klockit notices what each part of the home needs, holds a slot, and sends a verified expert who measures before suggesting anything. Renewed by default.</p></div>
+    <div class="kx-off-c"><div class="kx-ocore"><span class="eyebrow">Core</span><b>An annual care plan that manages the whole home, any brand</b><p>Klockit notices what each part of the home needs, holds a slot, and sends a verified expert who measures before suggesting anything. Renewed by default.</p></div>
       <div><span class="eyebrow">Supporting: what makes the core work</span><ul>${S.map(([h,d])=>`<li><b>${h}</b><span>${d}</span></li>`).join('')}</ul></div>
       <div class="p"><span class="eyebrow">Periphery: what extends it</span><ul>${P.map(([h,d])=>`<li><b>${h}</b><span>${d}</span></li>`).join('')}</ul></div></div></div>`;
 }
@@ -14483,7 +14483,7 @@ function kxHeard(){
   <div class="ke-pair kh-pair kh-grid">${[...D,['For their parents','of interviewees would like it for their parents (8 of 15)',53,'k']].map(big).join('')}</div>
   <p class="kh-ss kh-ss2"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>
   <div class="kh-ins">${I.map(([e,h,q])=>`<article><span class="kn-k">${e}</span><h4>${h}</h4><blockquote>“${q}”</blockquote></article>`).join('')}</div>
-  <div class="kst-q"><span>The question</span><p>How might managing a home feel <u class="f">continuous</u>, <u class="t">trustworthy</u> and <u class="c">low-effort</u>?</p></div>`;
+  <div class="kst-q"><span>The question</span><p>How might home care feel <u class="f">continuous</u>, <u class="t">trustworthy</u> and <u class="c">low-effort</u>?</p></div>`;
 }
 
 function bindKst(){
@@ -14573,7 +14573,7 @@ function kxGrowth(){
 /* ===== Klockit · added evidence and depth ===== */
 
 function knRole(){
-  return `<p class="kn-lead">A service that turns a one-time repair into a managed home, and proves every suggestion with readings. Tested with a live pop-up service prototype.</p>
+  return `<p class="kn-lead">A service that turns a one-time repair into ongoing care for the home, and proves every suggestion with readings. Tested with a live pop-up service prototype.</p>
   <div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Service blueprint and the two plans','Pop-up service kit and the visit flow','Research synthesis: the three needs'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">I supported</span><ul>${['Interviews and the survey','App prototype','Business model'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">Team</span><p>Team project</p></div></div>`;
@@ -14653,7 +14653,7 @@ function klockitCaseHTML(){
   return `${kxContext()}<div class="hb-wrap">
   ${caseSide('kl')}
   <article class="hb2 kx">
-    ${chead('kl','Service design · Product design · Research · Strategy',`<img class="cs-logo" src="${IMG.kl_logo_kb}" alt="Klockit">`,'Klockit is a home management app. It takes on the job of looking after a home, so the household doesn’t have to. It notices what a home needs before something fails, verifies every visit, and keeps a health record of everything it looks after.',[
+    ${chead('kl','Service design · Product design · Research · Strategy',`<img class="cs-logo" src="${IMG.kl_logo_kb}" alt="Klockit">`,'Klockit is a home care app that manages the home for you. It takes on the job of looking after a home, so the household doesn’t have to. It notices what a home needs before something fails, verifies every visit, and keeps a health record of everything it looks after.',[
     ['Discipline','Service design &amp; strategy'],['Team','Team project'],['Timeline','Concept · pilot planned'],['Methods','Market sizing · Competitor teardown · Survey · Interviews · Worksheet &amp; pop-up prototypes']],'cs-head-logo')}
     
     <div class="kl-covrow"><div class="hb-cover kl-cov" style="background:${w.bg}">${coverMedia(w,'Klockit cover')}</div><figure class="kl-team"><img src="${IMG.kl_team}" alt="The Klockit team at the pop-up, arms crossed in front of the Klockit proactive laptop care banner"></figure></div>
@@ -14688,7 +14688,7 @@ function klockitCaseHTML(){
   <section class="kxs kl-f" id="kl-idea">${kvNeedFlow()}
     <h3 class="kx-h3">From finding to design decision</h3>
     <div class="kl-f2d"><div class="h"><span>What we found</span><span>What Klockit does</span></div>${[
-      ['68%','manage the home themselves: they decide, find a technician and remember servicing','Klockit holds the reminder and the slot: visits are auto-scheduled'],
+      ['68%','manage home care themselves: they decide, find a technician and remember servicing','Klockit holds the reminder and the slot: visits are auto-scheduled'],
       ['48%','say finding a trusted technician is the hardest step','Verified experts with a Klockit ID, who take readings before recommending work'],
       ['52%','look after the home through two or more channels','One record and one plan, in one app'],
       ['53%','of interviewees would like it for their parents','Proof of service and updates for family who aren’t there']
@@ -14698,7 +14698,7 @@ function klockitCaseHTML(){
   <section class="kxs kl-f" id="kl-klockit">
     
     <div class="kl-what-logo"><img src="${IMG.kl_logo_k}" alt="Klockit"></div>
-    <h3 class="kl-what-h">A home management app.</h3>
+    <h3 class="kl-what-h">Putting the care in home care.</h3>
     ${kxIntroducing()}
     <h3 class="kx-h3" id="kxProdH"><i class="kx-step">01</i>The product, step by step</h3>
     ${kxProduct()}
