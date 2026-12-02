@@ -1944,6 +1944,39 @@ html body #page#page#page#page.kllight .kh-grid{row-gap:44px}
 @media (max-width:760px){#page.kllight .kmx-w{overflow-x:auto;-webkit-overflow-scrolling:touch}#page.kllight .kmx,#page.kllight .kmx-x{min-width:780px}}
 
 #page#page#page#page.kllight .hb2 .kl-what-s{margin:10px 0 0!important;font-size:17px!important;line-height:1.5!important;color:#3A3A3A!important;max-width:44em}
+
+/* Klockit: white space, two ways in, horizons, pilot measures */
+#page#page#page#page.kllight .hb2 .kw-l{margin:36px 0 12px!important;font:700 11px/1.3 'Hanken Grotesk',sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#1C1C1C!important}
+#page.kllight .kw-g,#page.kllight .kw-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page.kllight .kw-g>div,#page.kllight .kw-m>div{padding:18px;border:1px solid #E6DED2;background:#fff}
+#page.kllight .kw-g>div.on{background:#253EAB;border-color:#253EAB}
+#page.kllight .kw-g b,#page.kllight .kw-m b{display:block;font:700 16px/1.3 'Hanken Grotesk',sans-serif;color:#1C1C1C}
+#page#page#page#page.kllight .hb2 .kw-g p,#page#page#page#page.kllight .hb2 .kw-m p{margin:6px 0 0!important;font-size:14px!important;line-height:1.5!important;color:#3A3A3A!important}
+#page.kllight .kw-g>div.on b{color:#F9DE4A}
+#page#page#page#page.kllight .hb2 .kw-g>div.on p{color:#fff!important}
+#page.kllight .kw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page.kllight .kw-two>div{padding:22px;border:1px solid #E6DED2;background:#F3F4FB}
+#page.kllight .kw-two>div.on{background:#253EAB;border-color:#253EAB}
+#page.kllight .kw-two span{display:block;font:700 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#253EAB}
+#page.kllight .kw-two b{display:block;margin-top:6px;font:600 22px/1.25 'Hanken Grotesk',sans-serif;color:#1C1C1C}
+#page#page#page#page.kllight .hb2 .kw-two ul{margin:12px 0 0!important;padding:0 0 0 18px!important;display:grid;gap:6px}
+#page#page#page#page.kllight .hb2 .kw-two li{font-size:15px!important;line-height:1.45!important;color:#1C1C1C!important}
+#page.kllight .kw-two .on span{color:#F9DE4A}#page.kllight .kw-two .on b{color:#fff}
+#page#page#page#page.kllight .hb2 .kw-two .on li{color:#fff!important}
+#page.kllight .kw-hz{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#page.kllight .kw-hz li{position:relative;padding:22px;border:1px solid #E6DED2;background:#F3F4FB}
+#page.kllight .kw-hz li:nth-child(2){background:#E6EAF8}
+#page.kllight .kw-hz li.on{background:#253EAB;border-color:#253EAB}
+#page.kllight .kw-hz li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translate(50%,-50%);width:26px;height:26px;border-radius:50%;background:#F9DE4A;color:#1C1C1C;font:700 14px/26px 'Hanken Grotesk',sans-serif;text-align:center;z-index:2}
+#page.kllight .kw-hz span{display:block;font:700 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#253EAB}
+#page.kllight .kw-hz b{display:block;margin-top:8px;font:600 21px/1.25 'Hanken Grotesk',sans-serif;color:#1C1C1C}
+#page#page#page#page.kllight .hb2 .kw-hz p{margin:8px 0 0!important;font-size:14.5px!important;line-height:1.5!important;color:#3A3A3A!important}
+#page.kllight .kw-hz em{display:block;margin-top:10px;font:700 11px/1.3 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#253EAB}
+#page.kllight .kw-hz li.on span,#page.kllight .kw-hz li.on em{color:#F9DE4A}#page.kllight .kw-hz li.on b{color:#fff}
+#page#page#page#page.kllight .hb2 .kw-hz li.on p{color:#fff!important}
+@media (max-width:1000px){#page.kllight .kw-g,#page.kllight .kw-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){#page.kllight .kw-two,#page.kllight .kw-hz{grid-template-columns:minmax(0,1fr);gap:22px}#page.kllight .kw-hz li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-11px;transform:translate(50%,50%)}}
+@media (max-width:520px){#page.kllight .kw-g,#page.kllight .kw-m{grid-template-columns:minmax(0,1fr)}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14773,6 +14806,9 @@ function klockitCaseHTML(){
     ${kxSpectrum()}
     <h3 class="kx-h3"><i class="kx-step">05</i>The home care market, and where Klockit starts</h3>
     ${kxMatrix()}
+    <p class="kx-p kw-l">Where the white space is</p>
+    <div class="kw-g">${[['Gig apps','A skilled visit, but a different stranger every time, with no memory of past work.'],['Maid agencies','Daily help at home, but no technical or preventive care.'],['Property managers','Built for empty or rented flats, not homes people live in.'],['Klockit','Proof before any work, and continuity for homes people live in.']].map(([h,t],i)=>`<div class="${i===3?'on':''}"><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+    <p class="kx-src">Categories, not specific companies: the team’s reading of where each one stops.</p>
     <h3 class="kx-h3"><i class="kx-step">06</i>What the research told us</h3>
     ${kxSynth()}
     <h3 class="kx-h3"><i class="kx-step">07</i>Core need identification and need validation</h3>
@@ -14790,13 +14826,18 @@ function klockitCaseHTML(){
     <h3 class="kl-what-h">Putting the care in home care.</h3>
     <p class="kl-what-s">Klockit starts with appliances, where care can be measured, and is built to extend to the rest of the home.</p>
     ${kxIntroducing()}
-    <h3 class="kx-h3" id="kxProdH"><i class="kx-step">01</i>The product, step by step</h3>
+    <h3 class="kx-h3"><i class="kx-step">01</i>Two people, two ways in <small class="kx-lab">For the remote caretaker’s home</small></h3>
+    <div class="kw-two">
+      <div><span>Parents at home</span><b>No app needed</b><ul><li>A phone call or a WhatsApp voice note to reach Klockit</li><li>The expert’s name and photo ahead of time, and a code at the door</li><li>No cash and no haggling at the door</li></ul></div>
+      <div class="on"><span>The child, from afar</span><b>Full control in the app</b><ul><li>Approves any part or extra work before it’s done</li><li>Before-and-after readings and a proof report after every visit</li><li>Every visit and record for the home in one place</li></ul></div>
+    </div>
+    <h3 class="kx-h3" id="kxProdH"><i class="kx-step">02</i>The product, step by step</h3>
     ${kxProduct()}
-    <h3 class="kx-h3"><i class="kx-step">02</i>The free home audit <small class="kx-lab">The turning point</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">03</i>The free home audit <small class="kx-lab">The turning point</small></h3>
     ${knAudit()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>App sitemap <small class="kx-lab">From the service blueprint</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">04</i>App sitemap <small class="kx-lab">From the service blueprint</small></h3>
     ${kxSitemap()}
-    <h3 class="kx-h3"><i class="kx-step">04</i>Try the app</h3>
+    <h3 class="kx-h3"><i class="kx-step">05</i>Try the app</h3>
     <div class="kx-try" id="kxTry">
       <div class="kx-try-h"><span class="eyebrow">Interactive prototype</span><h3 class="kx-try-t">Try Klockit yourself</h3><p>A working build of the app: set up a home, book a visit, track it and take the free audit.</p></div>
       <div class="kx-try-f"><iframe class="kx-try-if" title="Klockit interactive prototype" loading="lazy"></iframe><span class="kx-try-ld">Loading the prototype…</span></div>
@@ -14842,8 +14883,17 @@ function klockitCaseHTML(){
   </section>
 
   <section class="kxs kl-f" id="kl-next">
-    <h3 class="kx-h3"><i class="kx-step">01</i>From one city of homes to industries <small class="kx-lab">Growth path</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">01</i>Three horizons, from trust to stewardship <small class="kx-lab">Proposed direction</small></h3>
+    <p class="kx-p">Klockit doesn’t launch everything at once. It earns trust where care can be measured, then widens to the home.</p>
+    <ol class="kw-hz">
+      <li><span>Horizon 1 · The trust wedge</span><b>A diagnostic home audit</b><p>Readings before any work, saved to the Appliance Passport. Instant repairs bring people in. <em>Designed and prototyped</em></p></li>
+      <li><span>Horizon 2 · The continuity layer</span><b>A preventive care plan</b><p>Audited homes move onto Longevity, and the plan widens from appliances to more of the home. <em>Designed; next to test</em></p></li>
+      <li class="on"><span>Horizon 3 · Home stewardship</span><b>A dedicated home manager</b><p>One familiar person who looks after the home and supervises every visit, for families and remote caretakers. <em>Proposed</em></p></li>
+    </ol>
+    <h3 class="kx-h3"><i class="kx-step">02</i>From one city of homes to industries <small class="kx-lab">Growth path</small></h3>
     ${kxGrowth()}
+    <h3 class="kx-h3"><i class="kx-step">03</i>What we’d measure in a pilot <small class="kx-lab">Goals to test, not results</small></h3>
+    <div class="kw-m">${[['Trust','Share of repairs approved remotely with no dispute over price'],['Retention','Share of care plans renewed after a year'],['Continuity','How quickly help reaches the home when something breaks'],['Price','What households will pay for a plan, and for how much of the home']].map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
   </section>
 
   <section class="kxs kl-f" id="kl-learn">
