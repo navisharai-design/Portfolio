@@ -2251,6 +2251,13 @@ html body #page .cs-rt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 1
 html body #page .cs-rt>span{font:600 11px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B6B6B}
 html body #page .cs-rt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 html body #page .cs-rt li{padding:5px 12px;border:1px solid rgba(0,0,0,.14);border-radius:999px;font:500 13px/1.3 'Hanken Grotesk',system-ui,sans-serif;color:inherit;background:rgba(255,255,255,.6)}
+
+/* case studies: research question, measured line, because-which-means */
+html body #page .cs-rq{margin:22px 0 0;max-width:46em;font:500 clamp(17px,1.5vw,20px)/1.4 'Hanken Grotesk',system-ui,sans-serif;color:inherit}
+html body #page .cs-rq span,html body #page .cs-rm span{display:block;margin-bottom:6px;font:600 11px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B6B6B}
+html body #page .cs-rm{margin:18px 0 0;max-width:52em;font:400 14.5px/1.5 'Hanken Grotesk',system-ui,sans-serif;color:inherit}
+html body #page .cs-bw{margin:clamp(56px,6vw,88px) 0 0;padding:22px 26px;max-width:52em;border-left:4px solid var(--std-acc,#141414);background:rgba(0,0,0,.04);font:400 clamp(16px,1.4vw,19px)/1.5 'Hanken Grotesk',system-ui,sans-serif;color:inherit}
+html body #page .cs-bw b{font-weight:700}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13160,6 +13167,14 @@ const CS_TINT={
 };
 const CHNAME={gu:{context:'Context',research:'Behavioural analysis',insights:'Root cause',problem:'Persona & empathy',validation:'UX audit',solution:'Designing the feature',outcome:'Why GPay',learn:'Recommendation'},hb:{context:'Project overview',research:'Discovery phase',validation:'Validation phase'},kk:{context:'The opportunity',research:'Consumer research',insights:'Insight to strategy',problem:'The pairing system',solution:'Identity & packaging',validation:'The pairing ritual',outcome:'Strategic outcome',learn:'Learnings'}};
 const CHSUB={kl:{context:'',approach:'',idea:'',klockit:'',runs:'What happens behind every visit, and who it works for.',test:'First we tested the needs on paper, then the service for one real evening.',next:'',learn:'The need nobody named was the one that mattered.'},kk:{context:'Positioning a cookie in a crowded aisle.',research:'What the evidence says about drinks and dunking.',insights:'How the research became a proposition.',problem:'Drink → taste → texture → mood → cookie.',solution:'Where the strategy meets the shelf.',validation:'From a first pairing to a habit.',outcome:'What changed, and what still needs proof.'}};
+const RQ={
+  'kl-research':['How do households look after their home today, and where does it break down?','68% manage it themselves · 48% say trust is the hardest step · 52% use 2+ channels · 53% want it for their parents','households notice problems late, can’t check a diagnosis and carry the follow-up alone','a repair alone won’t help: the service has to measure, prove and remember'],
+  'dp-research':['Is Dynamic Looms in the right market, with the right products, and organised to deliver them?','','the organisation, its customers and the market all point to reliability over speed or price','Dynamic should sell certainty: care that keeps the loom running'],
+  'hb-research':['Why can’t the front desk officer take wireless messages and attend to a complainant at the same time?','51 broadcasts, 4 for the station · desk officer stress 86/100 · 85–90 dB at the desk · 7 simulations','only 4 of 51 broadcasts were for the station, yet every one reached the desk','the fix is filtering what reaches the officer, not asking him to listen harder'],
+  'px-research':['What should SurveySparrow’s illustrations say, to users and to its own team?','34 G2 and 38 Capterra keywords · 20 from stakeholders · 12 shared · 6 chosen by a company vote','users and staff agreed on only 12 keywords','the system has to turn a few traits into rules anyone can reproduce, not one illustrator’s style'],
+  'wt-research':['What are the problems people face during their wellness journey?','Interviews with 3 government bodies · 7 wellness centres and 6 trip planners visited as clients','the gaps cluster at discovery and trust, not at availability','the design has to help people find, compare and trust care before they book'],
+  'gp-c-empathise':['Why do salaried people who pay by UPI end up with nothing saved?','76.7% surprised by a low balance · 66.7% can’t see spending by category · 83.3% log payments by hand · n = 30','spending is invisible in the moment and only felt later, as a shock','saving has to start by making today’s spending visible, not with a savings goal']
+};
 const RTOOLS={
   'kl-research':['Survey · n = 25','1:1 interviews · 15','Desk research','Competitor teardown','Personas','Journey mapping','Pop-up testing'],
   'dp-research':['Field visits','Stakeholder interviews','Primary and secondary research','Organisational audit','PESTEL','Competitor matrix','Business model canvas'],
@@ -13255,9 +13270,12 @@ function stdShell(root,p){
     head.className='cs-chap std';
     head.innerHTML=`<div class="cs-chap-top"><span class="cs-chap-n">${pad(i+1)}<em> / ${pad(N)}</em></span><ol class="cs-chap-t" aria-hidden="true">${chaps.map((_,j)=>`<li class="${j<i?'d':j===i?'c':''}"></li>`).join('')}</ol></div><h2 class="cs-chap-h">${c.name}</h2>${sub?`<p class="cs-chap-s">${sub}</p>`:''}`;
     c.head=head;
-    if(typeof RTOOLS!=='undefined'&&RTOOLS[head.id]&&!head.querySelector('.cs-rt')) head.insertAdjacentHTML('beforeend',`<div class="cs-rt"><span>Research methods</span><ul>${RTOOLS[head.id].map(t=>`<li>${t}</li>`).join('')}</ul></div>`);
+    if(typeof RTOOLS!=='undefined'&&RTOOLS[head.id]&&!head.querySelector('.cs-rt')){ const q=RQ[head.id]||[]; head.insertAdjacentHTML('beforeend',`${q[0]?`<p class="cs-rq"><span>Research question</span>${q[0]}</p>`:''}<div class="cs-rt"><span>Research methods</span><ul>${RTOOLS[head.id].map(t=>`<li>${t}</li>`).join('')}</ul></div>${q[1]?`<p class="cs-rm"><span>What it measured</span>${q[1]}</p>`:''}`); }
     if(p!=='gp') c.mem.slice(1).forEach(({el})=>{ const nm=nameOf(el), s=subOf(el); el.className='cs-subchap'; el.innerHTML=`<span class="cs-subchap-k">${nm}</span>${s?`<p class="cs-subchap-s">${s}</p>`:''}`; });
   });
+  chaps.forEach(c=>{ const h=c.head, q=h&&RQ[h.id]; if(!q||!q[2]||h.dataset.bw) return; h.dataset.bw='1';
+    let e=h.nextElementSibling, last=h; while(e && !(e.classList.contains('cs-chap'))){ last=e; e=e.nextElementSibling; }
+    last.insertAdjacentHTML('afterend',`<p class="cs-bw"><b>Because</b> ${q[2]}, <b>which means</b> ${q[3]}.</p>`); });
   // section labels that only repeat a chapter name (Chirpmonks' "Research ↘") are now redundant
   const nm=t=>t.toLowerCase().replace(/[↘↓→]/g,'').trim().replace(/^the\s+/,'').replace(/s$/,'').trim();
   const names=new Set(); chaps.forEach(c=>{ names.add(nm(c.name)); c.mem.forEach(({el})=>{ const k=el.querySelector('.cs-subchap-k'); if(k) names.add(nm(k.textContent)); }); });
