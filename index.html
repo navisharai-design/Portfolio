@@ -1917,6 +1917,31 @@ html body #page#page#page#page.kllight .kh-grid{row-gap:44px}
 
 #page.kllight .kst-q u.d{--u:#F6D7C3}
 #page#page#page#page.kllight .kst-q p{font-size:clamp(24px,2.8vw,36px)!important;line-height:1.25!important}
+
+/* Klockit: home care competitive matrix */
+#page.kllight .kmx-w{position:relative;padding:0 0 0 30px;margin-top:8px}
+#page.kllight .kmx{position:relative;aspect-ratio:16/9;max-width:100%;border:1px solid #1C1C1C;background:linear-gradient(#DDD6CC,#DDD6CC) 50% 0/1px 100% no-repeat,linear-gradient(#DDD6CC,#DDD6CC) 0 50%/100% 1px no-repeat,#fff}
+#page#page#page#page.kllight .kmx-q{position:absolute;width:50%;height:50%;padding:14px 16px;border:0!important;margin:0!important}
+#page#page#page#page.kllight .kmx-p i{border-radius:50%!important}
+#page.kllight .kmx-q span{font:700 10.5px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8B867C}
+#page.kllight .kmx-q.tr{right:0;top:0;background:#EEF1FB;text-align:right}
+#page.kllight .kmx-q.tr span{color:#253EAB}
+#page.kllight .kmx-q.tr b{display:block;margin-top:4px;font:600 15px/1.3 'Hanken Grotesk',sans-serif;color:#253EAB}
+#page.kllight .kmx-q.tl{left:0;top:0}#page.kllight .kmx-q.bl{left:0;bottom:0;display:flex;align-items:flex-end}#page.kllight .kmx-q.br{right:0;bottom:0;display:flex;align-items:flex-end;justify-content:flex-end}
+#page.kllight .kmx-ar{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#page.kllight .kmx-ar path{stroke:#253EAB;stroke-width:2;stroke-dasharray:5 5;fill:none;vector-effect:non-scaling-stroke}
+#page.kllight .kmx-p{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:max-content;max-width:190px}
+#page.kllight .kmx-p i{width:14px;height:14px;border-radius:50%;background:#8B867C;border:2px solid #fff;box-shadow:0 0 0 1px #8B867C}
+#page.kllight .kmx-p b{margin-top:6px;font:600 13.5px/1.25 'Hanken Grotesk',sans-serif;color:#1C1C1C}
+#page.kllight .kmx-p small{margin-top:2px;font-size:12px;line-height:1.35;color:#6B6B6B}
+#page.kllight .kmx-p.kl i{width:20px;height:20px;background:#253EAB;box-shadow:0 0 0 6px rgba(37,62,171,.18)}
+#page.kllight .kmx-p.kl b{color:#253EAB;font-size:15px}
+#page.kllight .kmx-p.kl2 i{background:#fff;border:2px dashed #253EAB;box-shadow:none}
+#page.kllight .kmx-p.kl2 b{color:#253EAB}
+#page.kllight .kmx-x{display:flex;justify-content:space-between;margin-top:8px;font:600 11.5px/1.3 'Hanken Grotesk',sans-serif;color:#3A3A3A}
+#page.kllight .kmx-y{position:absolute;left:0;top:0;bottom:28px;width:22px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+#page.kllight .kmx-y span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 11.5px/1 'Hanken Grotesk',sans-serif;color:#3A3A3A;white-space:nowrap}
+@media (max-width:760px){#page.kllight .kmx-w{overflow-x:auto;-webkit-overflow-scrolling:touch}#page.kllight .kmx,#page.kllight .kmx-x{min-width:780px}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13363,6 +13388,20 @@ function kxRipple(){
   </svg>`;
 }
 
+function kxMatrix(){
+  const D=[['Local technicians','A fix when called, one trade at a time',12,84,'g'],['Urban Company','Sells a visit, across many home services',22,24,'g'],['Croma ZipCare','Sells a contract across appliances',46,62,'g'],['Brand AMCs and extended warranties','A plan for one brand or one product',64,84,'g']];
+  return `<div class="kmx-w"><div class="kmx" role="img" aria-label="Competitive matrix of home care. Horizontal axis: how care starts, from reactive, after something breaks, to preventive, before it breaks. Vertical axis: what it covers, from one product or trade to the whole home. Local technicians are reactive and cover one trade. Urban Company is mostly reactive and covers many home services. Croma ZipCare sells contracts across appliances. Brand AMCs and extended warranties are plans for one brand or product. Klockit starts as preventive care across appliances of any brand, and grows towards preventive care for the whole home, the open space.">
+    <div class="kmx-q tr"><span>Open space</span><b>Preventive care for the whole home</b></div>
+    <div class="kmx-q tl"><span>Wide, but reactive</span></div><div class="kmx-q bl"><span>One fix at a time</span></div><div class="kmx-q br"><span>Plans, product by product</span></div>
+    <svg class="kmx-ar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M84 52 L84 34" /></svg>
+    ${D.map(([n,t,x,y])=>`<div class="kmx-p" style="left:${x}%;top:${y}%"><i></i><b>${n}</b><small>${t}</small></div>`).join('')}
+    <div class="kmx-p kl" style="left:84%;top:58%"><i></i><b>Klockit starts here</b><small>Preventive by design, across appliances, any brand</small></div>
+    <div class="kmx-p kl2" style="left:84%;top:28%"><i></i><b>Where it grows</b><small>The rest of the home</small></div>
+  </div>
+  <div class="kmx-x"><span>← Reactive: care starts after something breaks</span><span>Preventive: care starts before →</span></div>
+  <div class="kmx-y"><span>↑ The whole home</span><span>One product or trade ↓</span></div></div>
+  <p class="kx-src">Placement is the team’s reading of what each offers, not measured data.</p>`;
+}
 function kxSpectrum(){
   const st=[['01','Reactive','Something has already broken'],['02','Customer-scheduled','A routine visit the customer books'],['03','Preventive, customer-triggered','A plan exists; the customer still asks'],['04','Preventive by design','Triggered by the appliance’s condition']];
   const rows=[
@@ -14520,7 +14559,7 @@ function kxHeard(){
   <div class="ke-pair kh-pair kh-grid">${[...D,['For their parents','of interviewees would like it for their parents (8 of 15)',53,'k']].map(big).join('')}</div>
   <p class="kh-ss kh-ss2"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>
   <p class="kh-ins-l">Key research insights</p>
-  <div class="kh-ins kh-ins2">${I.map(([h,t,b,x],n)=>`<article><span class="kn-k">0${n+1}</span><h4>${h}</h4><small class="kh-tags">${t}</small><p>${b}</p><div class="kh-ten"><span>Underlying tension</span>${x}</div></article>`).join('')}</div>
+  <div class="kh-ins kh-ins2">${I.map(([h,t,b,x],n)=>`<article><span class="kn-k">0${n+1}</span><h4>${h}</h4><div class="kh-ten"><span>Underlying tension</span>${x}</div></article>`).join('')}</div>
   <p class="kh-ins-l">Design directions</p>
   <p class="kh-dir-l">Six insights, consolidated into four design opportunities.</p>
   <div class="kh-dir">${[['Anticipate','Help homeowners move from reactive to preventive care.','1 and 5',['Personalised maintenance schedules','Preventive reminders','Prioritising what matters most']],
@@ -14725,7 +14764,9 @@ function klockitCaseHTML(){
     ${kxProto()}
     <h3 class="kx-h3"><i class="kx-step">04</i>Mapping against our two closest competitors</h3>
     ${kxSpectrum()}
-    <h3 class="kx-h3"><i class="kx-step">05</i>Core need identification and need validation</h3>
+    <h3 class="kx-h3"><i class="kx-step">05</i>The home care market, and where Klockit starts</h3>
+    ${kxMatrix()}
+    <h3 class="kx-h3"><i class="kx-step">06</i>Core need identification and need validation</h3>
     ${kxNeeds()}
   </section>
 
