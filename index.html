@@ -14644,27 +14644,28 @@ function kxFunnel(){
     <div class="kfn-g">${F.map(([k,t,sub,why,fix],i)=>`<div class="kfn-c${i===3?' on':''}"><p class="kfn-h"><span>0${i+1}</span>${t}<small>${sub}</small></p><p class="kfn-w"><b>Why it works</b> ${why}</p></div>`).join('')}</div></div>`;
 }
 function kxScope(){
-  const I={s1:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',s2:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 16c0 1.5 1 2 1 3M12 16c0 1.5 1 2 1 3M17 16c0 1.5-1 2-1 3"/>',s3:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/>'};
+  const I={
+    ac:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M6 10h12M7 16c0 1.5 1 2 1 3M12 16c0 1.5 1 2 1 3M17 16c0 1.5-1 2-1 3"/>',
+    ro:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+    gy:'<rect x="6" y="3" width="12" height="15" rx="3"/><path d="M10 21v-3M14 21v-3M9 8h6"/><circle cx="12" cy="12.5" r="1.8"/>',
+    bt:'<rect x="3" y="7" width="16" height="11" rx="2"/><path d="M19 11h2v3h-2M7 12.5h3M8.5 11v3M13 12.5h3"/>',
+    wt:'<path d="M4 9h7a3 3 0 0 1 3 3v1"/><path d="M4 6v6M14 13h4v2h-4z"/><path d="M16 18c0 1-1 1.5-1 2.5a1 1 0 0 0 2 0c0-1-1-1.5-1-2.5z"/>',
+    el:'<path d="M13 3 6 13h5l-1 8 7-10h-5l1-8z"/>',
+    st:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/><path d="M17 3c0 2-2 2-2 4"/>',
+    cl:'<path d="M12 3v3M5 21h14M7 21l1-8h8l1 8"/><path d="M8 13l-2-4M16 13l2-4"/><circle cx="12" cy="9" r="2"/>',
+    bl:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    s1:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',
+    s2:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    s3:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'};
+  const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
   const S=[
-    ['01','Core wedge','Home infrastructure','core-wedge',330,380,'s1',['Plumbing','Electrical DBs','Dampness and seepage','Overhead and underground tanks','Doors and locks'],'High anxiety, messy repairs, no brand accountability; seepage can ruin ₹3L of woodwork.','Diagnose and fix','with moisture meters and pressure gauges',[1.5,6,25]],
-    ['02','Secondary','Daily utility systems','utilities',560,280,'s2',['ACs','Geysers','RO purifiers','Inverters'],'Seasonal panic: ACs fail in April, geysers in December. Fake gas-refill and filter scams.','Preventive care, honest triage','filters, TDS and battery water; no fake upsells',[39,68.5,29.5]],
-    ['03','Tertiary','Complex appliances','brand-appliances',790,180,'s3',['Smart TVs','Front-load washers','Refrigerators'],'Circuit boards and software only brand engineers should touch under warranty.','Coordinate only','books the brand technician, supervises, verifies the bill',[79,40,20.5]]];
-  const cube=(cx,cy,on,ik)=>{const z=74,w=z*.87;const st=on?'#253EAB':'#1C1C1C',ft=on?['#4A63D8','#2E47B8','#253EAB']:['#fff','#F7F6F2','#EFEDE7'];
-    return `<g stroke="${st}" stroke-width="1.6" stroke-linejoin="round"><path d="M${cx} ${cy-z}L${cx+w} ${cy-z/2}L${cx} ${cy}L${cx-w} ${cy-z/2}Z" fill="${ft[0]}"/><path d="M${cx-w} ${cy-z/2}L${cx} ${cy}L${cx} ${cy+z}L${cx-w} ${cy+z/2}Z" fill="${ft[1]}"/><path d="M${cx} ${cy}L${cx+w} ${cy-z/2}L${cx+w} ${cy+z/2}L${cx} ${cy+z}Z" fill="${ft[2]}"/></g>
-    <g transform="translate(${cx} ${cy-z/2}) matrix(1.35 .78 -1.35 .78 0 0) translate(-12 -12)" fill="none" stroke="${on?'#fff':'#8B867C'}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${I[ik]}</g>`;};
-  const link=(x1,y1,x2,y2)=>{const an=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#1C1C1C" stroke-width="1.4"/><circle cx="${x1}" cy="${y1}" r="4.5" fill="#1C1C1C"/><path d="M0 0L-12 -5L-12 5Z" fill="#253EAB" transform="translate(${x2} ${y2}) rotate(${an.toFixed(1)})"/>`;};
-  let svg=`<svg class="ksx-s" viewBox="0 0 1100 560" aria-hidden="true">`;
-  S.forEach(([n,k,t,sl,cx,cy,ik],i)=>{svg+=(i?`<path d="M${cx} ${cy-84}V${cy-104}" stroke="#C9C5BC" stroke-width="1.2"/>`:'')+cube(cx,cy,i===0,ik)});
-  svg+=`<path d="M150 250V418Q150 430 162 427L292 398" fill="none" stroke="#1C1C1C" stroke-width="1.3"/><circle cx="292" cy="398" r="5" fill="#1C1C1C"/>`;
-  svg+=`<path d="M560 354V384" stroke="#1C1C1C" stroke-width="1.3"/><circle cx="560" cy="354" r="4" fill="#1C1C1C"/>`;
-  svg+=`<path d="M854 180H905Q917 180 917 192V224" fill="none" stroke="#253EAB" stroke-width="1.3"/>`;
-  svg+=link(366,397,522,307)+link(596,297,752,207);
-  svg+=`</svg>`;
-  const lab=S.map(([n,k,t,sl,cx,cy],i)=>`<p class="ksx-lb${i?'':' dn'}" style="left:${(cx/11).toFixed(2)}%;top:${((i?cy-122:cy+92)/5.6).toFixed(2)}%"><small>${k}</small>${t}</p>`).join('');
-  const cards=S.map(([n,k,t,sl,cx,cy,ik,items,why,role,rd,pos],i)=>`<div class="ksx-c${i===0?' on':''}" style="left:${pos[0]}%;top:${pos[1]}%;width:${pos[2]}%"><p class="ksx-h"><span>LAYER ${n}</span> /${sl}</p><b class="ksx-t">${k} · ${t}</b><p class="ksx-i">${items.join(' · ')}</p><p class="ksx-w">${why}</p><p class="ksx-r"><b>${role}</b> ${rd}</p></div>`).join('');
-  return `<div class="ksc ksx"><p class="ksc-l">What Klockit covers, and its role in each <small>Proposed</small></p>
-    <div class="ksx-v" role="img" aria-label="Three layers of home care. Core wedge, home infrastructure: plumbing, electrical DBs, dampness and seepage, tanks, doors and locks; Klockit diagnoses and fixes. Secondary, daily utility systems: ACs, geysers, RO purifiers, inverters; preventive care and honest triage. Tertiary, complex appliances: smart TVs, front-load washers, refrigerators; Klockit only coordinates the brand technician.">${cards}</div>
-    <p class="ksc-n">Home care first: the infrastructure no single brand owns. Appliances under warranty stay with their brand, and Klockit coordinates.</p></div>`;
+    ['Pilot','Appliances','','s1',[['ac','Air conditioner','Pre-summer service and gas check','First'],['ro','RO purifier','Filters and membrane every 6–12 months, by local TDS','First'],['gy','Geyser','Descaling in hard-water areas','Then'],['bt','Inverter and battery','Water level and terminals every 2–3 months','Then']]],
+    ['Next','Home systems','','s2',[['wt','Water and plumbing','Tank cleaning every 3–6 months · leak checks · drains cleared before the monsoon'],['el','Electrical and backup','MCBs, earthing and load checks, especially for vacant homes']]],
+    ['Later','The whole home','on','s3',[['st','Structure and weatherproofing','Pre-monsoon sealing · pest and termite control · woodwork and hardware'],['cl','Cleaning, grounds and security','Deep cleans · garden and terrace · CCTV and smart-lock checks'],['bl','Bills, taxes and society','Utility bills · property tax and RWA dues · tenant paperwork']]]];
+  return `<div class="ksc"><p class="ksc-l">Where it starts, and where it grows <small>Proposed</small></p>
+    <div class="ksc-band">${S.map(([k,n,c,si])=>`<span><i class="ksc-si">${ic(si)}</i><em><b>${k}</b>${n}</em></span>`).join('')}</div>
+    <div class="ksc-g">${S.map(([k,n,c,si,items])=>`<div class="ksc-c ${c}" data-k="${k} · ${n}">${items.map(([ik,t,d,g])=>`<div class="ksc-i"><i class="ksc-ic">${ic(ik)}</i><div><b>${t}${g?`<em>${g}</em>`:''}</b><p>${d}</p></div></div>`).join('')}</div>`).join('')}</div>
+    <p class="ksc-n">Appliances first, where care can be measured. Each step is added only once the one before it works.</p></div>`;
 }
 function kxIntroducing(){
   const N=[['t','01','Consultation','Entry: a free audit or a booking','#F9DE4A','#1C1C1C'],['r','02','Diagnosis','Trust gate: a verified expert measures before anything is touched','#C9C2F0','#1C1C1C'],['b','03','Care','Proof: approved work and readings, saved to memory','#5E8C61','#fff'],['l','04','Sustain','Recurring care, booked for you','#E3E8F8','#1C1C1C']];
@@ -15707,6 +15708,7 @@ function klockitCaseHTML(){
     <h3 class="kl-what-h">Putting the care in home care.</h3>
     ${kvPlans()}
     ${kxIntroducing()}
+    ${kxScope()}
     ${kxFunnel()}
     <h3 class="kx-h3"><i class="kx-step">01</i>How Klockit answers each need</h3>
     ${kvNeedTable()}
