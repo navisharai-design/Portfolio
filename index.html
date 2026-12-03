@@ -14407,7 +14407,7 @@ function kxPersonas(){
   const P=[
     ['assets/kl-p-homeowner.webp','The time-poor homeowner','Care without the interruptions',[['b','Behaviour','Delegates tasks, and forgets schedules'],['v','Values','Convenience']],
       'Wants home maintenance to happen without interrupting daily routines.',['Takes time off to wait for a visit','Agrees to a repair without knowing if it was needed'],['Visits scheduled for them','Nothing to remember','One app for the home']],
-    ['assets/kl-p-caretaker.webp','The remote caretaker','Care from a distance',[['b','Behaviour','Coordinates remotely, and needs proof of service'],['v','Values','Trust and reassurance']],
+    [IMG.kl_p_aditi,'The remote caretaker','Care from a distance',[['b','Behaviour','Coordinates remotely, and needs proof of service'],['v','Values','Trust and reassurance']],
       'Wants visibility and control over a home they cannot physically supervise.',['Can’t see how bad a problem is','Can’t be there when a stranger visits the parents'],['Proof of every visit','Updates from afar','One trusted provider']]];
   const ul=a=>`<ul class="kp2-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<div class="kp2">${P.map(([img,n,tag,facts,bio,pain,need],i)=>`<article class="kp2-c${i?' a':''}">
@@ -15283,7 +15283,7 @@ function kvTriSol(){
   const F="font-family:'Hanken Grotesk',Helvetica Neue,Arial,sans-serif";
   const I=[sc(A,.46),sc(B,.46),sc(C,.46)];
   const box=(cx,y,n,need,sol,c,tc,sub)=>`<g><rect x="${cx-170}" y="${y}" width="340" height="74" fill="#fff" stroke="${c==='#F9DE4A'?'#C9A80A':c}" stroke-width="1.4"/><rect x="${cx-170}" y="${y}" width="44" height="74" fill="${c}"/><text x="${cx-148}" y="${y+42}" text-anchor="middle" style="${F};font-size:14px;font-weight:700;fill:${tc}">${n}</text><text x="${cx-112}" y="${y+24}" style="${F};font-size:11px;font-weight:700;letter-spacing:.12em;fill:#8B867C">${need.toUpperCase()}</text><text x="${cx-112}" y="${y+45}" style="${F};font-size:15px;font-weight:700;fill:#1C1C1C">${sol}</text><text x="${cx-112}" y="${y+63}" style="${F};font-size:12px;fill:#55524B">${sub}</text></g>`;
-  return `<div class="kvt kvt-sol"><svg class="kvt-svg" viewBox="0 0 1000 700" role="img" aria-label="How Klockit answers each need. Foresight: Home Passport and Health Report, care that is ahead of time. Trust: measured checks and verified experts, care that is trusted. Convenience: auto-booked visits and family updates, care that is handled. Together they deliver peace of mind.">
+  return `<div class="kvt kvt-sol"><svg class="kvt-svg" viewBox="0 0 1000 700" role="img" aria-label="How Klockit answers each need. Foresight: measured efficiency and a performance report, care that is ahead of time. Trust: measured checks and verified experts, care that is trusted. Convenience: one look at everything, care that is handled. Together they deliver peace of mind.">
     <defs><radialGradient id="kvsG" cx="50%" cy="60%" r="42%"><stop offset="0" stop-color="#253EAB" stop-opacity=".2"/><stop offset=".6" stop-color="#253EAB" stop-opacity=".06"/><stop offset="1" stop-color="#253EAB" stop-opacity="0"/></radialGradient>
       <marker id="kvsAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#253EAB"/></marker></defs>
     <path d="M${pt(A)}L${pt(B)}L${pt(C)}Z" fill="url(#kvsG)" stroke="#253EAB" stroke-width="1.2" stroke-dasharray="3 4"/>
@@ -15291,8 +15291,8 @@ function kvTriSol(){
     <path d="M${pt(I[0])}L${pt(I[1])}L${pt(I[2])}Z" fill="#253EAB"/>
     <text x="${G[0]}" y="${f(G[1]+4)}" text-anchor="middle" style="${F};font-size:10.5px;font-weight:700;letter-spacing:.16em;fill:#F9DE4A">KLOCKIT DELIVERS</text>
     <text x="${G[0]}" y="${f(G[1]+30)}" text-anchor="middle" style="${F};font-size:21px;font-weight:700;fill:#fff">Peace of mind</text>
-    ${box(500,40,'01','Foresight','Home Passport + Health Report','#253EAB','#fff','Care that’s ahead of time')}
-    ${box(170,590,'03','Convenience','Auto-booked visits + updates','#F9DE4A','#1C1C1C','Care that’s handled')}
+    ${box(500,40,'01','Foresight','Measured efficiency, performance report','#253EAB','#fff','Care that’s ahead of time')}
+    ${box(170,590,'03','Convenience','One look at everything','#F9DE4A','#1C1C1C','Care that’s handled')}
     ${box(830,590,'02','Trust','Measured checks + verified experts','#528B60','#fff','Care that’s trusted')}
   </svg></div>`;
 }
@@ -15318,7 +15318,6 @@ function kvTriSvg(){
     </defs>
     <path d="M${pt(A)}L${pt(B)}L${pt(C)}Z" fill="url(#kvtG)" class="kvt-o"/>
     ${tip(A,0,-30)}${tip(B,-26,18)}${tip(C,26,18)}
-    ${seg(R[0],R[2])}${seg(R[2],R[1])}${seg(R[1],R[0])}
     ${[A,B,C].map(P=>`<path d="M${pt(sc(P,.9))}L${pt(sc(P,.53))}" class="kvt-flow" marker-end="url(#kvtAr)"/>`).join('')}
     <path d="M${pt(I[0])}L${pt(I[1])}L${pt(I[2])}Z" fill="#253EAB"/>
     <text x="${G[0]}" y="${f(G[1]+2)}" text-anchor="middle" style="${F};font-size:10.5px;font-weight:700;letter-spacing:.16em;fill:#F9DE4A">CORE NEED</text>
