@@ -2896,6 +2896,41 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc-b.kbc-co ul,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc-b.kbc-rv ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 @media (max-width:860px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc{grid-template-columns:minmax(0,1fr)}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc-b{grid-column:auto!important;grid-row:auto!important;border-right:0!important;border-bottom:1px solid #D9D5CB!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc-b.kbc-co ul,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc-b.kbc-rv ul{grid-template-columns:minmax(0,1fr)}}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc-b{display:block!important;align-self:stretch}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbc-b ul{align-content:start}
+
+/* Klockit journeys: before / with Klockit compare slider */
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc{position:relative;margin-top:16px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-tags{display:flex;justify-content:space-between;margin-bottom:10px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-tags span{padding:4px 10px;border-radius:999px!important;font:700 10.5px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-tags .b{background:#FBEDEA;color:#B23B2E}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-tags .a{background:#253EAB;color:#fff}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-v{position:relative;border:1px solid #E6E1D6;border-radius:12px!important;overflow:hidden;background:#FCFBF8}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-ac{position:absolute;inset:0;background:#F4F6FD;clip-path:inset(0 0 0 var(--p));}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l{list-style:none;margin:0!important;padding:14px 16px!important;display:grid;gap:0}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li{display:flex;gap:12px;height:86px;margin:0!important;opacity:0;transform:translateY(6px)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj[open] .kpc-l li{animation:kpjIn .45s ease forwards;animation-delay:var(--d)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li b{display:block;font:700 13.5px/1.3 'Hanken Grotesk',sans-serif!important;color:#1C1C1C!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li p{margin:2px 0 0!important;font-size:12.5px!important;line-height:1.35!important;color:#3A3A3A!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li em{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px!important;font:600 11px/1.5 'Hanken Grotesk',sans-serif;font-style:normal;background:#FBEDEA;color:#B23B2E}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li em.y{background:#FDF5D6;color:#8A6D00}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li em.g{background:#E3F1E8;color:#22784A}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-a .kpj-n{background:#253EAB;color:#fff;border-color:#253EAB}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-b .kpj-n{border-color:#C9897F;color:#B23B2E}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#253EAB;pointer-events:none}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-h span{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%!important;background:#253EAB;color:#fff;font-size:15px;box-shadow:0 4px 12px rgba(37,62,171,.3)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-r{position:absolute;left:0;right:0;top:34px;bottom:0;width:100%;height:calc(100% - 34px);margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+@media (prefers-reduced-motion:reduce){html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li{opacity:1;transform:none;animation:none!important}}
+@media (max-width:520px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l li{height:104px}}
+@property --p{syntax:'<percentage>';inherits:true;initial-value:100%}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc{transition:--p .7s cubic-bezier(.6,0,.2,1)}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc.drag{transition:none}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-h{left:clamp(18px,var(--p),calc(100% - 18px))!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-tags span{transition:opacity .3s}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc:not(.on) .kpc-tags .a{opacity:.45}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc.on .kpc-tags .b{opacity:.45}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-h{top:34px!important;left:var(--p)!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc-l{padding-left:26px!important;padding-right:26px!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpc:not(.drag) .kpc-h{background:transparent}
+
+/* Klockit journey: before / with Klockit under the map */
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-cw{max-width:620px;margin:40px auto 0}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kx-pj[data-p="r"] .kpj-c[data-k="a"],html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kx-pj[data-p="a"] .kpj-c[data-k="r"]{display:none}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-h{margin:0 0 4px!important;font:700 15px/1.3 'Hanken Grotesk',sans-serif!important;color:#1C1C1C!important;text-align:center}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-c .kpc-l li{opacity:1;transform:none;animation:none!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14413,12 +14448,12 @@ function kxStats(items){
 }
 // proto journey: how a breakdown feels today, one face per moment
 const KX_PJ={
-  r:{n:'The time-poor homeowner',who:'the AC breaks in a busy week',d:'Acts when something fails, and trusts known technicians.',s:[
+  r:{n:'The time-poor homeowner',who:'handles appliance care on their own',d:'Acts when something fails, and trusts known technicians.',s:[
     ['Notice',[[4,'neutral'],[3,'worried']],'Unaware, then uneasy','It still works and the water tastes fine, so why service it?','Uses it until performance drops. Notices odd sounds or smells.','The appliance itself: sounds, smells, slow cooling.','RO filter never changed for 1 to 2 years.','A signal that says when to call.'],
     ['Decide',[[3,'unsure']],'Unsure, tolerating it','A workaround exists, so I can delay. Will they upsell me?','Tries a DIY fix or asks family. Then calls a known technician.','Known local technician by phone, or the Urban Company app.','Skipped descaling for 6 years, then paid about ₹6,000 for a motor.','Vetted technicians with upfront prices.'],
     ['Fix',[[2.5,'annoyed']],'Suspicious, annoyed','Is the diagnosis honest?','Books by app, portal or phone. Stays to watch the work.','Brand portal, Urban Company, technician visit.','Reschedules and no-shows. ₹300 for 15 minutes of work.','Transparent diagnosis and work done in view.','2 to 3'],
     ['Aftercare',[[4,'relief']],'Relieved, then forgets','An AMC only if it costs less than repairs.','Pays, then forgets until the next failure.','Payment, plus yearly service prompts from some brands.','Nobody tracks warranties or when it was last serviced.','Bundled yearly service reminders.']]},
-  a:{n:'The remote caretaker',who:'a flat in Chennai, from Bengaluru',d:'Looks after a home, parents or a rental from afar, through proxies and referrals.',s:[
+  a:{n:'The remote caretaker',who:'manages a home from another city',d:'Looks after a home, parents or a rental from afar, through proxies and referrals.',s:[
     ['Sense',[[2,'worried']],'Worried from afar','Elderly parents will postpone repairs. It is not a nice feeling.','Parent or tenant reports an issue. Searches online for numbers.','Phone, WhatsApp, online search.','No central place to find vetted vendors.','One trusted service to call.'],
     ['Delegate',[[3,'relief']],'Relieved to hand it off','Trust comes from referrals. I just want to give instructions and get it done.','Calls a caretaker or property manager. Negotiates the price.','Email or phone with an assigned employee.','Cannot tell if a quote is fair.','Vetted vendors with clear quotes.'],
     ['Oversee',[[2,'unsure']],'Dependent, little control','I depend on what they tell me.','Waits for a video or update from the proxy.','Videos and updates from the caretaker.','Technicians ignore an elderly parent. A manager gave the tenant my number.','Photo and video proof of the work.'],
@@ -14462,9 +14497,6 @@ function kxPersonas(){
       'Wants home maintenance to happen without interrupting daily routines.',['Takes time off to wait for a visit','Agrees to a repair without knowing if it was needed'],['Visits scheduled for them','Nothing to remember','One app for the home']],
     [IMG.kl_p_aditi,'The remote caretaker','Care from a distance',[['b','Behaviour','Coordinates remotely, and needs proof of service'],['v','Values','Trust and reassurance']],
       'Wants visibility and control over a home they cannot physically supervise.',['Can’t see how bad a problem is','Can’t be there when a stranger visits the parents'],['Proof of every visit','Updates from afar','One trusted provider']]];
-  const J=[[['Notice','The AC breaks in a busy week','Stressed','r'],['Book','Books a slot on an app between meetings','Hopeful','y'],['Wait','The technician cancels; half a day is lost','Frustrated','r'],['Visit','A new technician wants to replace a part he can’t check','Unsure','y'],['Pay','The bill is far higher than expected','Angry','r'],['After','Nothing is recorded; he wishes he’d known sooner','Regret','y']],
-    [['Notice','Her mother mentions the RO water tastes off','Worried','r'],['Choose help','Weighs her parents’ usual technician against an app','Relieved to hand it off','y'],['The visit','A stranger arrives; her parents let him in','Dependent, little control','r'],['Afterwards','She pays remotely; nothing is recorded','Calmer, but nothing changes','y']]];
-  const jr=(i)=>`<details class="kpj"><summary>See their journey</summary><ol>${J[i].map(([t,d,m,c],k)=>`<li style="--d:${k*0.12}s"><span class="kpj-n">${k+1}</span><div><b>${t}</b><p>${d}</p><em class="${c}">${m}</em></div></li>`).join('')}</ol><p class="kpj-src">Illustrative, built from our interviews and journey boards.</p></details>`;
   const ul=a=>`<ul class="kp2-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<div class="kp2">${P.map(([img,n,tag,facts,bio,pain,need],i)=>`<article class="kp2-c${i?' a':''}">
     <p class="kp2-q">${tag}</p>
@@ -14472,21 +14504,57 @@ function kxPersonas(){
       <div class="kp2-av"><img src="${img}" alt="Portrait for ${n.toLowerCase()} persona"></div>
       <dl class="kp2-f"><div><dt>${ic('p')}Persona</dt><dd>${n}</dd></div>${facts.map(([k,l,v])=>`<div><dt>${ic(k)}${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <dl class="kp2-d"><div><dt>${ic('bio')}Bio</dt><dd>${bio}</dd></div><div><dt>${ic('pain')}Pain points</dt><dd>${ul(pain)}</dd></div><div><dt>${ic('need')}Needs</dt><dd>${ul(need)}</dd></div></dl>
-    </div></article>`).join('')}${P.map((_,i)=>`<div class="kpj-w${i?' a':''}">${jr(i)}</div>`).join('')}</div>`;
+    </div></article>`).join('')}</div>`;
 }
 const KX_FIG={r:`<figure><a href="assets/kl-j-timepoor.webp" target="_blank" rel="noopener"><img src="assets/kl-j-timepoor.webp" alt="Illustrative scenario: the AC breaks in a busy week. The time-poor homeowner books a slot, the technician cancels, a different technician asks to replace a part he cannot check, and the bill is far more than expected. Each stage shows where local technicians, gig apps and brand AMCs fail, what he needs, and how Klockit answers." loading="lazy"></a><figcaption>The time-poor homeowner: the AC breaks in a busy week</figcaption></figure>`,a:`<figure><a href="assets/kl-j-remote.webp" target="_blank" rel="noopener"><img src="assets/kl-j-remote.webp" alt="Illustrative scenario: a daughter in Bengaluru looks after her parents' flat in Chennai. Across notice, choose help, the visit and afterwards, it shows her thoughts and feelings, where local technicians, gig apps and brand AMCs fail, what she needs, and how Klockit answers." loading="lazy"></a><figcaption>The remote caretaker: looking after a flat in Chennai from Bengaluru</figcaption></figure>`};
-function kxProtoSVG(k){ return `<div class="kjs">${KX_FIG[k]}</div>`; }
+function kxProtoSVG(k){
+  const J=KX_PJ[k], n=J.s.length, W=1000, H=220, cw=W/n, Y=v=>H-18-((v-1)/4)*(H-44);
+  const tone=v=>v>=3.5?'g':v>=2.5?'m':'l';
+  const pts=[]; J.s.forEach(([,vs],i)=>vs.forEach(([v,f],j)=>pts.push([(i+(j+1)/(vs.length+1))*cw,Y(v),v,f])));
+  const d=`M0 ${pts[0][1].toFixed(1)} L${pts.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join(' L')} L${W} ${pts[pts.length-1][1].toFixed(1)}`;
+  const gid='kj2G'+k, cols=`grid-template-columns:120px repeat(${n},minmax(0,1fr))`;
+  const row=(lab,idx,cls)=>`<div class="kj2-row ${cls}" style="${cols}"><b>${lab}</b>${J.s.map(x=>`<p>${x[idx]}</p>`).join('')}</div>`;
+  return `<div class="kj2"><div class="kj2-in">
+    <p class="kj2-d">${J.d}</p>
+    <div class="kj2-row kj2-hd" style="${cols}"><b></b><div class="kj2-band" style="grid-column:2/-1;grid-template-columns:repeat(${n},minmax(0,1fr))">${J.s.map((x,i)=>`<span>${i+1}. ${x[0]}</span>`).join('')}</div></div>
+    <div class="kj2-row kj2-bubs" style="${cols}"><b>Thoughts</b>${J.s.map(x=>`<p class="${tone(Math.min(...x[1].map(v=>v[0])))}">“${x[3]}”</p>`).join('')}</div>
+    <div class="kj2-row" style="${cols}"><b>Feeling<small>1 to 5</small></b><div class="kj2-ch" style="grid-column:2/-1">
+      <div class="kj2-y">${[5,4,3,2,1].map(v=>`<span style="top:${(Y(v)/H*100).toFixed(1)}%">${v}</span>`).join('')}</div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${J.n}: feeling at each stage, 1 to 5. ${J.s.map(x=>x[0]+': '+x[1].map(v=>v[0]).join(' then ')+', '+x[2]).join('. ')}.">
+        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253EAB" stop-opacity=".28"/><stop offset="1" stop-color="#253EAB" stop-opacity=".02"/></linearGradient></defs>
+        ${[5,4,3,2,1].map(v=>`<path d="M0 ${Y(v).toFixed(1)}H${W}" class="kj2-gl"/>`).join('')}
+        ${J.s.slice(1).map((_,i)=>`<path d="M${((i+1)*cw).toFixed(1)} 0V${H}" class="kj2-vl"/>`).join('')}
+        <path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#${gid})"/>
+        <path d="${d}" class="kj2-ln"/>
+        <path d="M0 ${H-.5}H${W}" class="kj2-ax"/>
+      </svg>
+      ${pts.map(([x,y,v,f])=>`<svg class="kj2-face ${tone(v)}" viewBox="-24 -24 48 48" style="left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(1)}%" aria-hidden="true">${kxFace(f)}</svg>`).join('')}
+    </div></div>
+    <div class="kj2-row kj2-fl" style="${cols}"><b></b>${J.s.map(x=>`<p>${x[8]||x[1].map(v=>v[0]).join(' → ')} · ${x[2]}</p>`).join('')}</div>
+    ${row('Actions',4,'kj2-t')}${row('Touchpoints',5,'kj2-t')}${row('Pain points',6,'kj2-p')}${row('Opportunities',7,'kj2-o')}
+  </div></div>`;
+}
+function kxCompare(){
+  const J=[[['Notice','It still works, so nobody calls anyone','Unaware','y'],['Decide','A DIY fix, then a known technician by phone','Unsure','y'],['Fix','Reschedules, no-shows, and a diagnosis he can’t check','Suspicious','r'],['Aftercare','Nothing is tracked until the next failure','Forgets','y']],
+    [['Sense','Hears about a problem late, on a call home','Worried','r'],['Delegate','Searches numbers; weighs a local technician against an app','Stretched','y'],['Oversee','A stranger visits her parents; no proof of the work','Little control','r'],['Aftercare','Pays remotely; nothing is recorded','Uneasy','y']]];
+  const K=[[['Notice','The Health Report flags the slow AC before it fails','Calm','g'],['Decide','A verified expert, with the rate card upfront','Confident','g'],['Fix','Readings before and after; he approves the work','Assured','g'],['Aftercare','Saved to the Home Passport; the next check books itself','Peace of mind','g']],
+    [['Sense','The app alerts her when a reading drops','Informed','g'],['Delegate','One tap books a verified expert','Relieved','g'],['Oversee','Name, photo and a visit code; proof sent to her phone','In control','g'],['Aftercare','Every visit on record, renewed by auto-debit','Reassured','g']]];
+  const col=(arr,cls)=>`<ol class="kpc-l ${cls}">${arr.map(([t,d,m,c],k)=>`<li style="--d:${k*0.1}s"><span class="kpj-n">${k+1}</span><div><b>${t}</b><p>${d}</p><em class="${c}">${m}</em></div></li>`).join('')}</ol>`;
+  const jr=(i)=>`<div class="kpj kpj-c" data-k="${i?'a':'r'}"><p class="kpj-h">Before and with Klockit</p><div class="kpc" style="--p:100%"><div class="kpc-tags"><span class="b">Before Klockit</span><span class="a">With Klockit</span></div><div class="kpc-v">${col(J[i],'kpc-b')}<div class="kpc-ac">${col(K[i],'kpc-a')}</div></div><i class="kpc-h" aria-hidden="true"><span>⟷</span></i><input class="kpc-r" type="range" min="0" max="100" value="100" aria-label="Slide left to see the journey with Klockit" oninput="var k=this.parentElement;k.classList.add('drag');k.style.setProperty('--p',this.value+'%')" onchange="var k=this.parentElement,v=+this.value<50?0:100;k.classList.remove('drag');this.value=v;k.style.setProperty('--p',v+'%');k.classList.toggle('on',v===0)"></div><p class="kpj-src">Drag the handle left to see the journey with Klockit. Illustrative, built from our interviews and journey boards.</p></div>`;
+  return `<div class="kpj-cw">${jr(0)}${jr(1)}</div>`;
+}
 function kxProto(){
   return `<div class="kx-pj" data-p="r">
     <div class="kx-pj-t" role="tablist">${Object.entries(KX_PJ).map(([k,J],i)=>`<button role="tab" data-pj="${k}" aria-selected="${!i}">${J.n}, <em>${J.who}</em></button>`).join('')}</div>
     <div class="kx-pj-w"><div class="kx-pj-c kj" id="kxPj">${kxProtoSVG('r')}</div></div>
+    ${kxCompare()}
   </div>`;
 }
 function bindPj(){
   const w=document.querySelector('.kx-pj'); if(!w) return;
   const c=document.getElementById('kxPj'), h=document.getElementById('kxPjH');
   w.querySelectorAll('[data-pj]').forEach(b=>b.addEventListener('click',()=>{
-    w.querySelectorAll('[data-pj]').forEach(x=>x.setAttribute('aria-selected',x===b));
+    w.querySelectorAll('[data-pj]').forEach(x=>x.setAttribute('aria-selected',x===b));w.dataset.p=b.dataset.pj;
     c.classList.remove('in'); c.innerHTML=kxProtoSVG(b.dataset.pj); if(h) h.textContent=KX_PJ[b.dataset.pj].hmw;
     requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')));
   }));
@@ -15955,7 +16023,9 @@ function klockitCaseHTML(){
     ${kxHeard()}
     <h3 class="kx-h3"><i class="kx-step">02</i>Who we designed for</h3>
     ${kxPersonas()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>The home care market, and where Klockit starts</h3>
+    <h3 class="kx-h3"><i class="kx-step">03</i>User journey when something breaks</h3>
+    ${kxProto()}
+    <h3 class="kx-h3"><i class="kx-step">04</i>The home care market, and where Klockit starts</h3>
     ${kxMatrix()}
   </section>
 
