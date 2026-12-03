@@ -14340,12 +14340,10 @@ function kxFleetStd(){
     <div class="kfl-a"><p class="kfl-k">Standardising the audit</p>
       <div class="kfl-dd">${A.map(([a,t,items],i)=>`<details${i===0?' open':''}><summary><span>${a}</span><b>${t}</b><small>${items.length} checks</small></summary><ul>${items.map(x=>`<li><i aria-hidden="true">✓</i>${x}</li>`).join('')}</ul></details>`).join('')}</div></div>
     <div class="kfl-t"><p class="kfl-k">Trust at the door</p>
-      <div class="kfl-card" role="img" aria-label="Illustrative verified expert card: photo, full name Arjun K., Klockit ID KLK-0418; Aadhaar e-KYC verified, police clearance valid till March 2027, skill-tested by a Klockit lead engineer; 140 plus jobs completed with a 4.9 internal quality score; supervised remotely by the Klockit care desk.">
+      <div class="kfl-card" role="img" aria-label="Illustrative verified expert card: Arjun K., Klockit ID KLK-0418; Aadhaar e-KYC verified, police clearance valid till March 2027, skill-tested by a Klockit lead engineer.">
         <div class="kfl-id"><span class="kfl-av" aria-hidden="true">AK</span><div><b>Arjun K.</b><small>Klockit ID · KLK-0418</small></div><em>Verified expert</em></div>
         <ul>${V.map(([v,d])=>`<li><i aria-hidden="true">✓</i><span><b>${v}</b>${d}</span></li>`).join('')}</ul>
-        <div class="kfl-rec"><div><b>140+</b><span>jobs with Klockit</span></div><div><b>4.9★</b><span>internal quality score</span></div></div>
-        <p class="kfl-co">Supervised remotely by the Klockit care desk</p>
-      </div><p class="kfl-n">Illustrative card and figures.</p></div>
+      </div><p class="kfl-n">Illustrative card.</p></div>
   </div>`;
 }
 function kxScope(){
@@ -14386,7 +14384,7 @@ function kxIntroducing(){
       ${N.map(([p,n,t,d,bg,fg])=>`<div class="kxc-n ${p}" style="--bg:${bg};--fg:${fg}"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}
       <div class="kxc-c"><span>Klockit</span><b>Service core</b></div>
     </div>
-    <div class="kxc-rings"><div class="c"><span>At the centre</span><b>An annual care plan, starting with appliances, any brand, renewed by default</b></div><div><span>What makes it work</span><p>Appliance Passport · Health Report Card · Measured health checks · Verified experts · Proof-of-work report · Auto-scheduled visits · 90-day work warranty</p></div><div><span>What extends it</span><p>Repairs at a published rate card · Replacement filters</p></div></div></div>`;
+    </div>`;
 }
 function kxFlow(){
   const st=[['Open the app',''],['Register',''],['Choose a service','Reactive or preventive'],['Explore preventive care','A short intro'],['Add appliances','Model, age, known issues'],['Schedule','When it suits you'],['Get a report','After every visit']];
@@ -14878,8 +14876,8 @@ function kvNeedFlow(){
 function kvNeedTable(){
   const R=[
     ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Trust deficit · Mental load · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check, plus one record of every fix, filter and warranty, in place of scattered WhatsApp updates'],
-    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Payer isn’t the resident · Trust deficit · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix, and proof of the work for owners who aren’t there to let the expert in'],
-    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Payer isn’t the resident · Mental load · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing. One accountable care desk, so no vendors to coordinate']];
+    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Payer isn’t the resident · Trust deficit · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix. Owners away from home approve extra work and get proof from afar'],
+    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Payer isn’t the resident · Mental load · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing. Parents need no app: a call or WhatsApp, and a code at the door. One care desk, no vendors to chase']];
   return `<div class="kv-nf">
     <div class="kv-nf-h"><span>Need</span><span>They want</span><span>Klockit’s answer</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
@@ -15416,19 +15414,11 @@ function klockitCaseHTML(){
     ${kxScope()}
     <h3 class="kx-h3"><i class="kx-step">01</i>How Klockit answers each need</h3>
     ${kvNeedTable()}
-    <p class="kv-stk"><b>Care follows the stakes</b> is why Klockit starts with appliances, where upkeep already happens.</p>
-    <h3 class="kx-h3" id="kxProdH"><i class="kx-step">02</i>The product, step by step</h3>
-    ${kxProduct()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>The free home audit <small class="kx-lab">The turning point</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">02</i>The free home audit <small class="kx-lab">The turning point</small></h3>
     ${knAudit()}
-    <h3 class="kx-h3"><i class="kx-step">04</i>Fleet management <small class="kx-lab">Proposed</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">03</i>Fleet management <small class="kx-lab">Proposed</small></h3>
     ${kxFleetStd()}
-    <h3 class="kx-h3"><i class="kx-step">05</i>Easy for both: at home or from afar</h3>
-    <div class="kw-two">
-      <div><span>Parents at home</span><b>No app needed</b><ul><li>A phone call or a WhatsApp voice note to reach Klockit</li><li>The expert’s name and photo ahead of time, and a code at the door</li><li>No cash and no haggling at the door</li></ul></div>
-      <div class="on"><span>The child, from afar</span><b>Full control in the app</b><ul><li>Approves any part or extra work before it’s done</li><li>Before-and-after readings and a proof report after every visit</li><li>A quarterly Steward plan, paid by auto-debit</li><li>Every visit and record for the home in one place</li></ul></div>
-    </div>
-    <h3 class="kx-h3"><i class="kx-step">06</i>Try the app</h3>
+    <h3 class="kx-h3"><i class="kx-step">04</i>Try the app</h3>
     <div class="kx-try" id="kxTry">
       <div class="kx-try-h"><span class="eyebrow">Interactive prototype</span><h3 class="kx-try-t">Try Klockit yourself</h3><p>A working build of the app: set up a home, book a visit, track it and take the free audit.</p></div>
       <div class="kx-try-f"><iframe class="kx-try-if" title="Klockit interactive prototype" loading="lazy"></iframe><span class="kx-try-ld">Loading the prototype…</span></div>
