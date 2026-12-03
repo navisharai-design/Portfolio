@@ -2931,6 +2931,25 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-c
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kx-pj[data-p="r"] .kpj-c[data-k="a"],html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kx-pj[data-p="a"] .kpj-c[data-k="r"]{display:none}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-h{margin:0 0 4px!important;font:700 15px/1.3 'Hanken Grotesk',sans-serif!important;color:#1C1C1C!important;text-align:center}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-c .kpc-l li{opacity:1;transform:none;animation:none!important}
+
+/* Klockit: journey map pop-up, compare in Solution */
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kjm-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kjm-open{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:0;border-radius:999px!important;background:#253EAB;color:#fff;font:600 14px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kjm-open:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,62,171,.25)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kjm-cta > span{font-size:13.5px;color:#6F6B63}
+dialog.kjm{width:min(1180px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:0;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(20,25,60,.3);overflow:auto}
+dialog.kjm::backdrop{background:rgba(20,25,50,.55);backdrop-filter:blur(2px)}
+dialog.kjm[open]{animation:kjmIn .3s ease}
+@keyframes kjmIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.kjm-in{padding:20px clamp(16px,3vw,32px) 28px}
+.kjm-hd{position:sticky;top:-20px;z-index:3;display:flex;justify-content:space-between;align-items:center;margin:-20px calc(-1*clamp(16px,3vw,32px)) 16px;padding:16px clamp(16px,3vw,32px);background:#fff;border-bottom:1px solid #EEEAE1}
+.kjm-hd p{margin:0;font:700 18px/1.2 'Hanken Grotesk',sans-serif;color:#1C1C1C}
+.kjm-x{width:36px;height:36px;border:1px solid #DDD8CC;border-radius:50%;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#1C1C1C}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kpj-cw{max-width:1080px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:8px auto 0!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kpj-cw .kpj-c{display:block!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-h{text-align:left!important;margin-bottom:8px!important}
+@media (max-width:860px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kpj-cw{grid-template-columns:minmax(0,1fr)}}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kpj-cw{padding:0 18px}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kpj-cw .kpj-src{display:none}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kpj-src2{max-width:1080px;margin:14px auto 0!important;padding:0 18px;text-align:center}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14540,14 +14559,13 @@ function kxCompare(){
   const K=[[['Notice','The Health Report flags the slow AC before it fails','Calm','g'],['Decide','A verified expert, with the rate card upfront','Confident','g'],['Fix','Readings before and after; he approves the work','Assured','g'],['Aftercare','Saved to the Home Passport; the next check books itself','Peace of mind','g']],
     [['Sense','The app alerts her when a reading drops','Informed','g'],['Delegate','One tap books a verified expert','Relieved','g'],['Oversee','Name, photo and a visit code; proof sent to her phone','In control','g'],['Aftercare','Every visit on record, renewed by auto-debit','Reassured','g']]];
   const col=(arr,cls)=>`<ol class="kpc-l ${cls}">${arr.map(([t,d,m,c],k)=>`<li style="--d:${k*0.1}s"><span class="kpj-n">${k+1}</span><div><b>${t}</b><p>${d}</p><em class="${c}">${m}</em></div></li>`).join('')}</ol>`;
-  const jr=(i)=>`<div class="kpj kpj-c" data-k="${i?'a':'r'}"><p class="kpj-h">Before and with Klockit</p><div class="kpc" style="--p:100%"><div class="kpc-tags"><span class="b">Before Klockit</span><span class="a">With Klockit</span></div><div class="kpc-v">${col(J[i],'kpc-b')}<div class="kpc-ac">${col(K[i],'kpc-a')}</div></div><i class="kpc-h" aria-hidden="true"><span>⟷</span></i><input class="kpc-r" type="range" min="0" max="100" value="100" aria-label="Slide left to see the journey with Klockit" oninput="var k=this.parentElement;k.classList.add('drag');k.style.setProperty('--p',this.value+'%')" onchange="var k=this.parentElement,v=+this.value<50?0:100;k.classList.remove('drag');this.value=v;k.style.setProperty('--p',v+'%');k.classList.toggle('on',v===0)"></div><p class="kpj-src">Drag the handle left to see the journey with Klockit. Illustrative, built from our interviews and journey boards.</p></div>`;
-  return `<div class="kpj-cw">${jr(0)}${jr(1)}</div>`;
+  const jr=(i)=>`<div class="kpj kpj-c" data-k="${i?'a':'r'}"><p class="kpj-h">${i?'The remote caretaker':'The time-poor homeowner'}</p><div class="kpc" style="--p:100%"><div class="kpc-tags"><span class="b">Before Klockit</span><span class="a">With Klockit</span></div><div class="kpc-v">${col(J[i],'kpc-b')}<div class="kpc-ac">${col(K[i],'kpc-a')}</div></div><i class="kpc-h" aria-hidden="true"><span>⟷</span></i><input class="kpc-r" type="range" min="0" max="100" value="100" aria-label="Slide left to see the journey with Klockit" oninput="var k=this.parentElement;k.classList.add('drag');k.style.setProperty('--p',this.value+'%')" onchange="var k=this.parentElement,v=+this.value<50?0:100;k.classList.remove('drag');this.value=v;k.style.setProperty('--p',v+'%');k.classList.toggle('on',v===0)"></div><p class="kpj-src">Drag the handle left to see the journey with Klockit. Illustrative, built from our interviews and journey boards.</p></div>`;
+  return `<div class="kpj-cw">${jr(0)}${jr(1)}</div><p class="kpj-src kpj-src2">Drag a handle left to see the journey with Klockit. Illustrative, built from our interviews and journey boards.</p>`;
 }
 function kxProto(){
   return `<div class="kx-pj" data-p="r">
     <div class="kx-pj-t" role="tablist">${Object.entries(KX_PJ).map(([k,J],i)=>`<button role="tab" data-pj="${k}" aria-selected="${!i}">${J.n}, <em>${J.who}</em></button>`).join('')}</div>
     <div class="kx-pj-w"><div class="kx-pj-c kj" id="kxPj">${kxProtoSVG('r')}</div></div>
-    ${kxCompare()}
   </div>`;
 }
 function bindPj(){
@@ -14691,15 +14709,15 @@ function kxBlueprint(){
   const I=t=>`<b class="kbp-ei">Instant:</b> ${t}`, L=t=>`<b class="kbp-el">Longevity:</b> ${t}`;
   const ST=[['Consultation',0,3,'Entry'],['Diagnosis',3,2,'Trust gate'],['Care',5,2,'Proof and memory'],['Sustain',7,2,'Recurring care']];
   const S=[
-    ['Get started','','Invite or referral; OTP; “Your home is all set”',I('AC breaks mid-summer; a friend suggests Klockit. Adds just that AC')+'<br>'+L('a promoter or neighbour offers a free audit. Adds the home: plumbing, wiring, appliances and warranties'),'Added by phone number; nothing to install','OTP sign-up; one task per screen','Growth team + system','Referral tracking; home profile with local conditions','Referral codes, OTP login, home profiles','Society promoters, support chat'],
+    ['Get started','','Invite or referral; OTP; “Your home is all set”',I('a leak, a tripping switch or a slow AC; a friend suggests Klockit. Adds just that problem')+'<br>'+L('a promoter or neighbour offers a free audit. Adds the home: plumbing, wiring, appliances and warranties'),'Added by phone number; nothing to install','OTP sign-up; one task per screen','Growth team + system','Referral tracking; home profile with local conditions','Referral codes, OTP login, home profiles','Society promoters, support chat'],
     ['Choose a path','Paths split here: fix the problem you have now (Instant), or start with a free audit and a plan (Longevity).','Home screen: Instant and Longevity tabs',I('“What can we help you with today?”')+'<br>'+L('picks a plan or the free audit'),'Can ask on WhatsApp or a call, in their own language','Plain words, your language, voice help','System','Routes to Instant or the audit. No plan before readings','Path rules, voice help','Multilingual desk'],
-    ['Book','','“Care has been klocked in!” on WhatsApp<br>'+I('price before paying'),I('picks the issue and a slot; visit within 24 h')+'<br>'+L('books the free audit, or a ₹999 first month'),'Gets the visit time on WhatsApp','Price before booking','Care desk + system','Triages; matches an expert by skill and area','Rate card, pricing, payments','Care desk'],
+    ['Book','','“Care has been klocked in!” on WhatsApp<br>'+I('price before paying'),I('picks the issue and a slot; visit within 24 h')+'<br>'+L('books the free audit, or a paid first month'),'Gets the visit time on WhatsApp','Price before booking','Care desk + system','Triages; matches an expert by skill and area','Rate card, pricing, payments','Care desk'],
     ['Arrive','The parents never vouch for a stranger: the expert’s ID and the OTP reach both people before the visit.','Expert’s name, photo, Klockit ID and OTP, sent to both people; live tracking','Sees who is coming and tracks the visit from wherever they are','Checks the ID, shares the OTP and lets the expert in','Expert details ahead; arrives in the window','Dispatch','Routing, live tracking, society gate pass','Matching, routing, visitor pass','Verified experts with a Klockit ID'],
-    ['Check &amp; measure','','Readings logged on the spot','Sees the readings as they are logged','Watches the expert measure '+'before anything is touched','Nothing suggested without a reading','Expert','Logs readings in the technician app','Efficiency tools, checklists','Trained experts'],
+    ['Check &amp; measure','','Readings logged on the spot','Sees the readings as they are logged','Watches the expert measure '+'before anything is touched, on the standard checklist','Nothing suggested without a reading','Expert','Logs readings in the technician app','The 20-point audit checklist; TDS, moisture and thermal tools','Trained experts'],
     ['Approve &amp; fix','Trust is won or lost here: no part or extra work happens without the manager’s approval, given from their phone, and the readings prove why.','Itemised rate-card quote on the manager’s phone; standard bill; before-and-after readings',I('approves any part or extra work and pays digitally, from wherever they are')+'<br>'+L('nothing fixed in the audit; anything unsafe is flagged'),'No cash and no negotiating at the door','No extras without approval; rate-card parts; warranty and safety checked','Expert + care desk','Parts from stock; chases the approval','Parts stock, in-app approvals, digital payments','Suppliers, OEMs, warranty partners'],
-    ['Readings &amp; report','Paths meet here: the readings turn a one-time repair into a reason for a plan.',I('readings saved to the Passport')+'<br>'+L('audit report on the dashboard'),I('sees what was wrong; rates the visit; offered the free audit')+'<br>'+L('gets a diagnosis for the whole home'),'Gets a short summary on WhatsApp','Explains readings; no upsell; honest “healthy”; repair-or-replace advice','Senior expert + QA','Reviews flags; saves readings to the Passport','Diagnosis rules, QA, Appliance Passport','Senior experts, QA team'],
-    ['Plan &amp; follow-up','',I('WhatsApp check-in')+'<br>'+L('yearly plan price; trial credited'),I('“Still working?” a week later')+'<br>'+L('picks what goes on the plan; annual Longevity, or a quarterly Steward plan on auto-debit'),'Asked on WhatsApp or a call if all is well','Shows plan price; books the next visit','Care desk + billing','Billing, care calendar, follow-ups','Subscriptions, autopay, CRM','Billing, payment and WhatsApp partners'],
-    ['Check-ups','',I('a call at 6 months')+'<br>'+L('reminders, dashboard, renewal notice'),I('call at 6 months; Longevity offered')+'<br>'+L('every report on the dashboard; renews yearly'),'Told a week before each visit; the same expert returns','Holds a slot; brings it forward if needed; same expert','System + care desk','Next date from readings; renewals','Interval engine, reminders, renewals','Care desk']];
+    ['Readings &amp; report','Paths meet here: the free audit and its Health Report turn a one-time fix into a reason for a plan.',I('readings saved to the Passport')+'<br>'+L('Home Health Report within 24 hours: a score, traffic-light flags and photo proof'),I('sees what was wrong; rates the visit; offered a free 20-minute audit on the same visit')+'<br>'+L('sees what to fix now, what to plan and what is healthy'),'Gets a short summary on WhatsApp','Explains readings; no upsell; honest “healthy”; repair-or-replace advice','Senior expert + QA','Reviews flags; saves readings to the Passport','Diagnosis rules, QA, Home Passport','Senior experts, QA team'],
+    ['Plan &amp; follow-up','',I('WhatsApp check-in')+'<br>'+L('a plan built from the report; today’s repair fee credited if they upgrade in 7 days'),I('“Still working?” a week later')+'<br>'+L('picks what goes on the plan; annual Longevity, or a quarterly Steward plan on auto-debit'),'Asked on WhatsApp or a call if all is well','Shows plan price; books the next visit','Care desk + billing','Billing, care calendar, follow-ups','Subscriptions, autopay, CRM','Billing, payment and WhatsApp partners'],
+    ['Check-ups','',I('a call at 6 months')+'<br>'+L('reminders, dashboard, renewal notice'),I('call at 6 months; Longevity offered')+'<br>'+L('every report on the dashboard; renews yearly; the plan extends to more of the home'),'Told a week before each visit; the same expert returns','Holds a slot; brings it forward if needed; same expert','System + care desk','Next date from readings; renewals','Interval engine, reminders, renewals','Care desk']];
   const FP={3:'Expert late or a no-show → care desk reassigns and tells both people',5:'Approval left waiting → care desk follows up; nothing is fixed until it comes',6:'Reading doesn’t improve → senior expert revisits under the 90-day warranty'};
   const n=S.length, C=i=>i+2; let r=0, h=''; const row=()=>++r;
   const lab=(R,t,sub,cls='')=>`<div class="kbp-lab ${cls}" style="grid-row:${R}">${t}${sub?`<small>${sub}</small>`:''}</div>`;
@@ -16023,9 +16041,9 @@ function klockitCaseHTML(){
     ${kxHeard()}
     <h3 class="kx-h3"><i class="kx-step">02</i>Who we designed for</h3>
     ${kxPersonas()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>User journey when something breaks</h3>
-    ${kxProto()}
-    <h3 class="kx-h3"><i class="kx-step">04</i>The home care market, and where Klockit starts</h3>
+    <div class="kjm-cta"><button type="button" class="kjm-open" onclick="document.getElementById('kjmDlg').showModal()">See their journey map <span aria-hidden="true">↗</span></button><span>When something breaks, stage by stage</span></div>
+    <dialog class="kjm" id="kjmDlg" aria-label="User journey when something breaks" onclick="if(event.target===this)this.close()"><div class="kjm-in"><div class="kjm-hd"><p>User journey when something breaks</p><button type="button" class="kjm-x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>${kxProto()}</div></dialog>
+    <h3 class="kx-h3"><i class="kx-step">03</i>The home care market, and where Klockit starts</h3>
     ${kxMatrix()}
   </section>
 
@@ -16053,7 +16071,9 @@ function klockitCaseHTML(){
     ${kxReport()}
     <h3 class="kx-h3"><i class="kx-step">05</i>Expert standards <small class="kx-lab">Proposed</small></h3>
     ${kxFleetStd()}
-    <h3 class="kx-h3"><i class="kx-step">06</i>Try the app</h3>
+    <h3 class="kx-h3"><i class="kx-step">06</i>Before and with Klockit</h3>
+    ${kxCompare()}
+    <h3 class="kx-h3"><i class="kx-step">07</i>Try the app</h3>
     <div class="kx-try" id="kxTry">
       <div class="kx-try-h"><span class="eyebrow">Interactive prototype</span><h3 class="kx-try-t">Try Klockit yourself</h3><p>A working build of the app: set up a home, book a visit, track it and take the free audit.</p></div>
       <div class="kx-try-f"><iframe class="kx-try-if" title="Klockit interactive prototype" loading="lazy"></iframe><span class="kx-try-ld">Loading the prototype…</span></div>
