@@ -2840,6 +2840,7 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .khl-band .khd-n{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .khl-band .khl{margin-left:auto!important;margin-right:auto!important}
 @keyframes kmxFlow{to{stroke-dashoffset:-16}}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kmx2-flow{animation:kmxFlow .8s linear infinite}@media (prefers-reduced-motion:reduce){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kmx2-flow{animation:none}}
+@keyframes kvtFlow{to{stroke-dashoffset:-18}}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kvt-flow{fill:none;stroke:#253EAB;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round;animation:kvtFlow .9s linear infinite;opacity:.85}@media (prefers-reduced-motion:reduce){html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kvt-flow{animation:none}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -15297,6 +15298,7 @@ function kvTriSvg(){
     <path d="M${pt(A)}L${pt(B)}L${pt(C)}Z" fill="url(#kvtG)" class="kvt-o"/>
     ${tip(A,0,-30)}${tip(B,-26,18)}${tip(C,26,18)}
     ${seg(R[0],R[2])}${seg(R[2],R[1])}${seg(R[1],R[0])}
+    ${[A,B,C].map(P=>`<path d="M${pt(sc(P,.9))}L${pt(sc(P,.53))}" class="kvt-flow" marker-end="url(#kvtAr)"/>`).join('')}
     <path d="M${pt(I[0])}L${pt(I[1])}L${pt(I[2])}Z" fill="#253EAB"/>
     <text x="${G[0]}" y="${f(G[1]+2)}" text-anchor="middle" style="${F};font-size:10.5px;font-weight:700;letter-spacing:.16em;fill:#F9DE4A">CORE NEED</text>
     <text x="${G[0]}" y="${f(G[1]+28)}" text-anchor="middle" style="${F};font-size:21px;font-weight:700;fill:#fff">Peace of mind</text>
