@@ -2369,6 +2369,22 @@ html body #page#page#page#page#page#page#page.kllight #pContent .ksc-ic{display:
 html body #page#page#page#page#page#page#page.kllight #pContent .ksc-c:nth-child(2) .ksc-ic{background:#E8EBF8;color:#253EAB}
 html body #page#page#page#page#page#page#page.kllight #pContent .ksc-c.on .ksc-ic{background:#253EAB;color:#fff}
 html body #page#page#page#page#page#page#page.kllight #pContent .ksc-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Klockit fleet: audit checklist dropdowns */
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd{display:grid;gap:12px}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd details{background:#fff;border:1px solid #E6E1D6}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:110px minmax(0,1fr) auto 18px;gap:14px;align-items:center;padding:18px 20px}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary::-webkit-details-marker{display:none}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary::after{content:"";width:9px;height:9px;border-right:2px solid #253EAB;border-bottom:2px solid #253EAB;transform:rotate(45deg) translateY(-3px);transition:transform .2s;justify-self:center}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary span{font:700 10.5px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8B867C}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary b{font:700 16px/1.25 'Hanken Grotesk',sans-serif;color:#1C1C1C}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary small{font-size:12.5px;color:#6B6B6B}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary:focus-visible{outline:2px solid #253EAB;outline-offset:-2px}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd ul{list-style:none;margin:0;padding:4px 20px 20px 144px;display:grid;gap:10px}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.45;color:#3A3A3A}
+html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd li i{display:grid;place-items:center;width:20px;height:20px;border-radius:5px!important;background:#E8EBF8;color:#253EAB;font-style:normal;font-size:11px;font-weight:700}
+@media (max-width:600px){html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary{grid-template-columns:minmax(0,1fr) auto 18px}html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd summary span{grid-column:1/-1}html body #page#page#page#page#page#page#page.kllight #pContent .kfl-dd ul{padding-left:20px}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14228,12 +14244,14 @@ function kvPlans(){
   return `<div class="kvp"><div class="kvp-c"><span>Reactive care</span><b>Klockit Instant</b><p>Something breaks: a verified expert, readings first, the rate card before you book.</p></div><div class="kvp-c on"><span>Preventive care plan</span><b>Klockit Longevity</b><p>A free audit, then visits booked from the readings, before things break.</p></div></div>`;
 }
 function kxFleetStd(){
-  const A=[['Water','TDS meter','RO output, tap hardness, tank condition'],['Electrical','Thermal and load checks','MCBs, earthing, inverter and battery'],['Structure','Moisture meter','Seepage in walls, ceilings and window frames'],['Appliances','Rated vs measured','Cooling, heating time, filter life']];
+  const A=[['Water','TDS meter',['RO output TDS','Tap water hardness','Overhead and sump tank condition','Leaks at taps, flush tanks and the water motor','Terrace and balcony drains before the monsoon']],
+    ['Electrical','Thermal and load checks',['Thermal scan of every MCB','Earthing test','Load on the main circuits','Inverter battery water level','Battery terminals for corrosion']],
+    ['Structure','Moisture meter',['Seepage in walls','Dampness in ceilings','Cracks around window frames','Termite signs in woodwork','Roof and exterior wall cracks']],
+    ['Appliances','Rated vs measured',['AC cooling against its rating','AC gas pressure','Geyser heating time and scale','RO filter and membrane life','Fridge temperature']]];
   const V=[['Aadhaar e-KYC','Verified'],['Police clearance','Valid till Mar 2027'],['Skill-tested','By a Klockit lead engineer']];
   return `<div class="kfl">
     <div class="kfl-a"><p class="kfl-k">Standardising the audit</p>
-      <p class="kfl-h">Indian homes vary widely in construction, hard water and wiring. A <b>50–100 point checklist</b>, measured with the same instruments in every home, makes the audit tangible and worth paying for.</p>
-      <div class="kfl-g">${A.map(([a,t,d])=>`<div><span>${a}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>
+      <div class="kfl-dd">${A.map(([a,t,items],i)=>`<details${i===0?' open':''}><summary><span>${a}</span><b>${t}</b><small>${items.length} checks</small></summary><ul>${items.map(x=>`<li><i aria-hidden="true">✓</i>${x}</li>`).join('')}</ul></details>`).join('')}</div></div>
     <div class="kfl-t"><p class="kfl-k">Trust at the door</p>
       <p class="kfl-h">Before anyone arrives, both the owner and the person at home see who is coming and why they can be trusted.</p>
       <div class="kfl-card" role="img" aria-label="Illustrative verified expert card: photo, full name Arjun K., Klockit ID KLK-0418; Aadhaar e-KYC verified, police clearance valid till March 2027, skill-tested by a Klockit lead engineer; 140 plus jobs completed with a 4.9 internal quality score; supervised remotely by the Klockit care desk.">
