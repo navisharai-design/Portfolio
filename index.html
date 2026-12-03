@@ -2757,6 +2757,17 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe .kff-in{max-width:680px;margin:0 auto;min-width:560px}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe{overflow-x:auto}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kx-frag-st{display:block;margin-top:6px;font-size:.85em;color:#55524B}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kx-frag-st b{color:#253EAB}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-hint2{margin:0 0 8px!important;font:italic 500 12.5px/1.3 'Hanken Grotesk',sans-serif!important;color:#8B867C!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph{margin-top:0!important}@media (max-width:700px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-hint2{display:none}}
+
+/* Klockit: collapsible extras, compact beta photos */
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-more{margin-top:18px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-more > summary{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid #C9CEEA;border-radius:999px!important;font:600 13px/1 'Hanken Grotesk',sans-serif;color:#253EAB;cursor:pointer;list-style:none}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-more > summary::-webkit-details-marker{display:none}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-more > summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-more[open] > summary::after{transform:rotate(-135deg) translateY(-1px)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-more[open] > summary{margin-bottom:18px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta img{width:100%!important;height:clamp(200px,20vw,280px)!important;object-fit:cover}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:12px!important;height:auto!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta figure{grid-column:auto!important;grid-row:auto!important;height:auto!important;margin:0!important}@media (max-width:700px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta{grid-template-columns:minmax(0,1fr)!important}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -13731,7 +13742,7 @@ function chapterize(root){
 }
 /* one shell for every case: the same six chapters, the same chapter header, the same side menu */
 const STD_CH=[['context','Context'],['research','Research'],['insight','Insight'],['solution','Solution'],['outcome','Outcome'],['learn','Learnings']];
-const STD_CH_P={gp:[['problem','Problem'],['empathise','Empathise'],['define','Define'],['ideate','Ideation'],['prototype','Prototype'],['learn','Learnings']]};
+const STD_CH_P={kl:[['context','Context'],['research','Research'],['insight','Insight'],['solution','Solution'],['outcome','Testing'],['learn','Learnings']],gp:[['problem','Problem'],['empathise','Empathise'],['define','Define'],['ideate','Ideation'],['prototype','Prototype'],['learn','Learnings']]};
 const STD_MAP={
   kl:{context:['context','approach'],research:['research'],insight:['idea'],solution:['klockit','runs'],outcome:['test','next'],learn:['learn']},
   hb:{context:['context'],research:['research'],insight:[{before:'Fishbone analysis',id:'insights'},'validation'],solution:['solution'],outcome:['outcome'],learn:['learn']},
@@ -14692,15 +14703,15 @@ function kxPath(){
   const O=[['Leak, tap and switch repairs','AC, RO and geyser fixes','A published rate card before booking','Verified expert, readings first'],
     ['20 checks across water, power, walls and appliances','Measured readings, not opinions','Flags reviewed by a senior expert','Same visit, 20–30 minutes'],
     ['A score out of 100, by system','Critical, preventive and healthy tags','Photo proof for every flag','Asset and warranty vault, within 24 hours'],
-    ['Longevity: ₹29,999 a year','Steward: ₹8,499 a quarter, for remote families','Visits booked from the report','Today’s repair fee credited if they upgrade in 7 days'],
-    ['Plumbing, electrical, seepage and structure','Cleaning, security and society dues','Brand appliances coordinated, not repaired','One home manager for everything']];
+    ['Longevity: an annual plan','Steward: a quarterly plan, for remote families','Visits booked from the report','Today’s repair fee credited if they upgrade in 7 days'],
+    ['Every system in the home, one manager','See What’s next for how it grows']];
   let svg=`<svg class="kph-s" viewBox="0 0 1100 436" aria-hidden="true">`;
   P.forEach(([k],i)=>{const x=X[i],y=Y[i];svg+=`<path d="M${x-74} ${y-58}V${y-36}Q${x-74} ${y-30} ${x-68} ${y-27}L${x-46} ${y-16}" fill="none" stroke="${L}" stroke-width="1.2" stroke-dasharray="3 3"/>`+card(x-94,y-74,k);});
   P.forEach((_,i)=>svg+=tile(X[i],Y[i],P[i][3]));
   for(let i=0;i<4;i++){const x1=X[i],y1=Y[i],x2=X[i+1],y2=Y[i+1];svg+=`<path d="M${x1} ${y1}V${y1-44}L${x2} ${y2-44}V${y2}" fill="none" stroke="${L}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${x2}" cy="${y2}" r="2.6" fill="${L}"/>`;}
   svg+=`</svg>`;
   const lab=P.map(([k,t,d,f],i)=>`<div class="kph-l${f===1?' a':''}${f===2?' z':''}${i>1?' dn':''}" tabindex="0" style="left:${(X[i]/11).toFixed(2)}%;top:${((Y[i]-36)/4.36).toFixed(2)}%"><span>0${i+1}</span><b>${t}</b><small>${d}</small><div class="kph-pop"><p>What’s offered</p><ul>${O[i].map(x=>`<li>${x}</li>`).join('')}</ul>${i===0?`<p class="kph-w">Why start with plumbing and electrical</p><ul class="kph-wl"><li>Less competition: no brand owns them, people worry more, and nobody is accountable today</li><li>A leak leads to the audit: “let me check your walls and tank too” is the obvious next question</li></ul>`:''}</div></div>`).join('');
-  return `<div class="kph"><p class="ksc-l">From one fix to the whole home <small>Proposed</small><em class="kph-hint">Hover a stage for its offerings</em></p>
+  return `<div class="kph"><p class="kph-hint2">Hover a stage for its offerings</p>
     <div class="kph-v" role="img" aria-label="Klockit's path in five steps: reactive service, appliance fix and maintenance, as the easy way in; a free home audit offered on the same visit; a home health report scored across the home's systems; an annual plan booked from the report; and whole home management as the plan extends to every system.">${svg}${lab}</div></div>`;
 }
 function kxScope(){
@@ -15747,11 +15758,13 @@ function klockitCaseHTML(){
     ${kxProto()}
     <h3 class="kx-h3"><i class="kx-step">04</i>The home care market, and where Klockit starts</h3>
     ${kxMatrix()}
-    <h3 class="kx-h3"><i class="kx-step">05</i>What the research told us</h3>
-    ${kxSynth()}
   </section>
 
-  <section class="kxs kl-f" id="kl-idea">${kvNeedFlow()}
+  <section class="kxs kl-f" id="kl-idea">
+    <h3 class="kx-h3"><i class="kx-step">01</i>Four insights</h3>
+    ${kxSynth()}
+    <h3 class="kx-h3"><i class="kx-step">02</i>Three needs behind it</h3>
+    ${kvNeedFlow()}
     ${kxHMW()}
   </section>
 
@@ -15759,17 +15772,19 @@ function klockitCaseHTML(){
     
     <div class="kl-what-logo"><img src="${IMG.kl_logo_k}" alt="Klockit"></div>
     <h3 class="kl-what-h">Putting the care in home care.</h3>
-    ${kvPlans()}
-    ${kxIntroducing()}
-    ${kxPath()}
     <h3 class="kx-h3"><i class="kx-step">01</i>How Klockit answers each need</h3>
     ${kvNeedTable()}
-    <h3 class="kx-h3"><i class="kx-step">02</i>The free home audit <small class="kx-lab">The turning point</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">02</i>Two plans, one service core</h3>
+    ${kvPlans()}
+    ${kxIntroducing()}
+    <h3 class="kx-h3"><i class="kx-step">03</i>From one fix to the whole home <small class="kx-lab">Proposed</small></h3>
+    ${kxPath()}
+    <h3 class="kx-h3"><i class="kx-step">04</i>The free home audit <small class="kx-lab">The turning point</small></h3>
     ${knAudit()}
     ${kxReport()}
-    <h3 class="kx-h3"><i class="kx-step">03</i>Fleet management <small class="kx-lab">Proposed</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">05</i>Fleet management <small class="kx-lab">Proposed</small></h3>
     ${kxFleetStd()}
-    <h3 class="kx-h3"><i class="kx-step">04</i>Try the app</h3>
+    <h3 class="kx-h3"><i class="kx-step">06</i>Try the app</h3>
     <div class="kx-try" id="kxTry">
       <div class="kx-try-h"><span class="eyebrow">Interactive prototype</span><h3 class="kx-try-t">Try Klockit yourself</h3><p>A working build of the app: set up a home, book a visit, track it and take the free audit.</p></div>
       <div class="kx-try-f"><iframe class="kx-try-if" title="Klockit interactive prototype" loading="lazy"></iframe><span class="kx-try-ld">Loading the prototype…</span></div>
@@ -15781,7 +15796,7 @@ function klockitCaseHTML(){
     ${kxBlueprint()}
     <h3 class="kx-h3"><i class="kx-step">02</i>Business model map</h3>
     <p class="kbm-in">Klockit pays verified experts per visit, and earns more from rate-card repairs, parts and partners.</p>
-    ${kxBizMap()}
+    <details class="kx-more"><summary>See the business model map</summary>${kxBizMap()}</details>
     <h3 class="kx-h3"><i class="kx-step">03</i>Convert, then retain <small class="kx-lab">Proposed, to test in the pilot</small></h3>
     ${kxPricing()}
   </section>
@@ -15800,7 +15815,7 @@ function klockitCaseHTML(){
       <figure class="b2"><img src="${IMG.kl_beta_clean}" alt="A technician opens a laptop for a deep clean"><figcaption><i>02</i>A professional deep clean, on the spot</figcaption></figure>
       <figure class="b3"><img src="${IMG.kl_beta_hand}" alt="The team hands a Klockit brochure to a customer"><figcaption><i>03</i>Hand-over, with a brochure and a feedback form</figcaption></figure>
     </div>
-    ${kxKit()}
+    <details class="kx-more"><summary>See the pop-up kit</summary>${kxKit()}</details>
     <h3 class="kx-h3"><i class="kx-step">03</i>What visitors said</h3>
     <div class="ke-pair">
       ${[['100','%','Open to preventive care',100,'',['0%','100%']],['4.5','/5','Average rating',87.5,'k',['1','5']]].map(([n,u,t,v,c,ax])=>`<div class="ke-big ${c}"><b>${n}<small>${u}</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div><p>${t}</p></div>`).join('')}
