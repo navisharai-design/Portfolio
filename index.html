@@ -2964,6 +2964,7 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kes b{display:block;font:700 14px/1.3 'Hanken Grotesk',sans-serif!important;color:#1C1C1C!important}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kes p{margin:4px 0 0!important;font-size:12.5px!important;line-height:1.45!important;color:#55524B!important}
 @media (max-width:760px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kes{grid-template-columns:minmax(0,1fr)}}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvb{grid-template-columns:repeat(3,minmax(0,220px))!important;justify-content:start;column-gap:clamp(40px,6vw,96px)!important}@media (max-width:600px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvb{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:14px!important}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14434,10 +14435,10 @@ function kxRipple(){
 function kxMatrix(){
   const G=[['Fix when called','y',[[1,'Local technicians','A fix when called, one trade at a time',18,28],[2,'Urban Company','Sells a visit, across many home services',24,74]]],
            ['Plans and contracts','b',[[3,'Croma ZipCare','A contract across appliances',42,46],[4,'Brand AMCs and warranties','A plan for one brand or product',62,24]]],
-           ['Klockit','k',[[5,'Klockit starts here','Preventive, from plumbing, wiring and walls',80,54],[6,'Where it grows','Every system, brand appliances coordinated',88,86]]]];
+           ['Klockit','k',[[5,'Enters with quick fixes','Reactive: leaks, switches, appliances',34,34],[6,'The core: preventive care','A free audit, then care booked from the readings',78,58],[7,'Where it grows','The whole home, brand appliances coordinated',88,88]]]];
   const X0=64,Y0=16,S=420,px=v=>X0+v/100*S,py=v=>Y0+S-v/100*S;
   const col={y:['#F9DE4A','#1C1C1C'],b:['#8C9BE0','#fff'],k:['#253EAB','#fff']};
-  let v=`<svg class="kmx2-s" viewBox="0 0 500 500" role="img" aria-label="Home care competitor matrix. Horizontal axis: how care starts, from reactive to preventive. Vertical axis: what it covers, from one product to the whole home. Local technicians and Urban Company fix when called; Croma ZipCare and brand AMCs sell plans and contracts; Klockit starts preventive from plumbing, wiring and walls, and grows to the whole home, the open space at the top right.">`;
+  let v=`<svg class="kmx2-s" viewBox="0 0 500 500" role="img" aria-label="Home care competitor matrix. Horizontal axis: how care starts, from reactive to preventive. Vertical axis: what it covers, from one product to the whole home. Local technicians and Urban Company fix when called; Croma ZipCare and brand AMCs sell plans and contracts; Klockit enters with reactive quick fixes, moves people to preventive care, its core, and grows to the whole home, the open space at the top right.">`;
   v+=`<rect x="${X0}" y="${Y0}" width="${S}" height="${S}" fill="#F6F5F1" stroke="#D9D5CB"/>`;
   v+=`<path d="M${X0} ${py(0)}L${X0} ${py(75)}L${px(75)} ${py(0)}Z" fill="#fff"/>`;
   v+=`<path d="M${px(50)} ${Y0}L${px(100)} ${Y0}L${px(100)} ${py(50)}Z" fill="#E7E9F6"/>`;
@@ -14449,11 +14450,11 @@ function kxMatrix(){
   v+=T(px(97),py(4),'Partly covered','font-size:10.5px;fill:#A39E93','end');
   v+=T(X0,Y0+S+18,'Reactive','font-size:11.5px;fill:#6F6B63','start')+T(X0+S,Y0+S+18,'Preventive','font-size:11.5px;fill:#6F6B63','end')+T(X0+S/2,Y0+S+40,'How care starts','font-size:13px;font-weight:700;fill:#1C1C1C');
   v+=T(X0-10,Y0+S,'One product','font-size:11.5px;fill:#6F6B63','start',`transform="rotate(-90 ${X0-10} ${Y0+S})"`)+T(X0-10,Y0,'Whole home','font-size:11.5px;fill:#6F6B63','end',`transform="rotate(-90 ${X0-10} ${Y0})"`)+T(X0-34,Y0+S/2,'What it covers','font-size:13px;font-weight:700;fill:#1C1C1C','middle',`transform="rotate(-90 ${X0-34} ${Y0+S/2})"`);
-  const k5=G[2][2][0],k6=G[2][2][1];
-  v+=`<path class="kmx2-flow" d="M${px(k5[3])+4} ${py(k5[4])-15}L${px(k6[3])-3} ${py(k6[4])+15}" stroke="#253EAB" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M0 0L-8 -4L-8 4Z" fill="#253EAB" transform="translate(${px(k6[3])-3} ${py(k6[4])+15}) rotate(${(Math.atan2(py(k6[4])-py(k5[4]),px(k6[3])-px(k5[3]))*180/Math.PI).toFixed(1)})"/>`;
-  G.forEach(([g,c,items])=>items.forEach(([n,nm,d,x,y])=>{const [f,t]=col[c];v+=(c==='k'?`<circle cx="${px(x)}" cy="${py(y)}" r="17" fill="none" stroke="#1C1C1C" stroke-width="1.3"/>`:'')+`<circle cx="${px(x)}" cy="${py(y)}" r="13" fill="${f}"${n===6?' stroke="#253EAB" stroke-dasharray="3 2" fill-opacity=".35"':''}/>`+T(px(x),py(y)+4,n,`font-size:11.5px;font-weight:700;fill:${n===6?'#253EAB':t}`);}));
+  const KK=G[2][2];for(let q=0;q<KK.length-1;q++){const A=KK[q],B=KK[q+1],x1=px(A[3]),y1=py(A[4]),x2=px(B[3]),y2=py(B[4]),L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+    v+=`<path class="kmx2-flow" d="M${(x1+ux*20).toFixed(1)} ${(y1+uy*20).toFixed(1)}L${(x2-ux*21).toFixed(1)} ${(y2-uy*21).toFixed(1)}" stroke="#253EAB" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M0 0L-8 -4L-8 4Z" fill="#253EAB" transform="translate(${(x2-ux*19).toFixed(1)} ${(y2-uy*19).toFixed(1)}) rotate(${(Math.atan2(uy,ux)*180/Math.PI).toFixed(1)})"/>`;}
+  G.forEach(([g,c,items])=>items.forEach(([n,nm,d,x,y])=>{const [f,t]=col[c];v+=(c==='k'&&n===6?`<circle cx="${px(x)}" cy="${py(y)}" r="17" fill="none" stroke="#1C1C1C" stroke-width="1.3"/>`:'')+`<circle cx="${px(x)}" cy="${py(y)}" r="13" fill="${f}"${n===7?' stroke="#253EAB" stroke-dasharray="3 2" fill-opacity=".35"':''}/>`+T(px(x),py(y)+4,n,`font-size:11.5px;font-weight:700;fill:${n===7?'#253EAB':t}`);}));
   v+=`</svg>`;
-  const leg=G.map(([g,c,items])=>`<div class="kmx2-g"><p>${g}</p>${items.map(([n,nm,d])=>`<div class="kmx2-i ${c}${n===6?' z':''}"><i>${n}</i><div><b>${nm}</b><small>${d}</small></div></div>`).join('')}</div>`).join('');
+  const leg=G.map(([g,c,items])=>`<div class="kmx2-g"><p>${g}</p>${items.map(([n,nm,d])=>`<div class="kmx2-i ${c}${n===7?' z':''}"><i>${n}</i><div><b>${nm}</b><small>${d}</small></div></div>`).join('')}</div>`).join('');
   return `<div class="kmx2">${v}<div class="kmx2-l">${leg}<div class="kmx2-z"><span class="w"></span>One fix at a time<span class="m"></span>Partly covered<span class="h"></span>Open space: preventive, whole home</div></div></div>`;
 }
 function kxSpectrum(){
@@ -14486,7 +14487,7 @@ const KX_PJ={
     ['Decide',[[3,'unsure']],'Unsure, tolerating it','A workaround exists, so I can delay. Will they upsell me?','Tries a DIY fix or asks family. Then calls a known technician.','Known local technician by phone, or the Urban Company app.','Skipped descaling for 6 years, then paid about ₹6,000 for a motor.','Vetted technicians with upfront prices.'],
     ['Fix',[[2.5,'annoyed']],'Suspicious, annoyed','Is the diagnosis honest?','Books by app, portal or phone. Stays to watch the work.','Brand portal, Urban Company, technician visit.','Reschedules and no-shows. ₹300 for 15 minutes of work.','Transparent diagnosis and work done in view.','2 to 3'],
     ['Aftercare',[[4,'relief']],'Relieved, then forgets','An AMC only if it costs less than repairs.','Pays, then forgets until the next failure.','Payment, plus yearly service prompts from some brands.','Nobody tracks warranties or when it was last serviced.','Bundled yearly service reminders.']]},
-  a:{n:'The remote caretaker',who:'manages a home from another city',d:'Looks after a home, parents or a rental from afar, through proxies and referrals.',s:[
+  a:{n:'The remote caretaker',who:'a parent’s home, or a flat from abroad',d:'Looks after a home, parents or a rental from afar, through proxies and referrals.',s:[
     ['Sense',[[2,'worried']],'Worried from afar','Elderly parents will postpone repairs. It is not a nice feeling.','Parent or tenant reports an issue. Searches online for numbers.','Phone, WhatsApp, online search.','No central place to find vetted vendors.','One trusted service to call.'],
     ['Delegate',[[3,'relief']],'Relieved to hand it off','Trust comes from referrals. I just want to give instructions and get it done.','Calls a caretaker or property manager. Negotiates the price.','Email or phone with an assigned employee.','Cannot tell if a quote is fair.','Vetted vendors with clear quotes.'],
     ['Oversee',[[2,'unsure']],'Dependent, little control','I depend on what they tell me.','Waits for a video or update from the proxy.','Videos and updates from the caretaker.','Technicians ignore an elderly parent. A manager gave the tenant my number.','Photo and video proof of the work.'],
@@ -14529,7 +14530,7 @@ function kxPersonas(){
     ['assets/kl-p-homeowner.webp','The time-poor homeowner','Care without the interruptions',[['b','Behaviour','Delegates tasks, and forgets schedules'],['v','Values','Convenience']],
       'Wants home maintenance to happen without interrupting daily routines.',['Takes time off to wait for a visit','Agrees to a repair without knowing if it was needed'],['Visits scheduled for them','Nothing to remember','One app for the home']],
     [IMG.kl_p_aditi,'The remote caretaker','Care from a distance',[['b','Behaviour','Coordinates remotely, and needs proof of service'],['v','Values','Trust and reassurance']],
-      'Wants visibility and control over a home they cannot physically supervise.',['Can’t see how bad a problem is','Can’t be there when a stranger visits the parents'],['Proof of every visit','Updates from afar','One trusted provider']]];
+      'Looks after a home from afar: a parent’s home in another city, or an NRI’s flat back in India.',['Can’t see how bad a problem is','Can’t be there when a stranger visits the home'],['Proof of every visit','Updates from afar','One trusted provider']]];
   const ul=a=>`<ul class="kp2-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<div class="kp2">${P.map(([img,n,tag,facts,bio,pain,need],i)=>`<article class="kp2-c${i?' a':''}">
     <p class="kp2-q">${tag}</p>
@@ -14569,7 +14570,7 @@ function kxProtoSVG(k){
 }
 function kxCompare(){
   const J=[[['Notice','It still works, so nobody calls anyone','Unaware','y'],['Decide','A DIY fix, then a known technician by phone','Unsure','y'],['Fix','Reschedules, no-shows, and a diagnosis he can’t check','Suspicious','r'],['Aftercare','Nothing is tracked until the next failure','Forgets','y']],
-    [['Sense','Hears about a problem late, on a call home','Worried','r'],['Delegate','Searches numbers; weighs a local technician against an app','Stretched','y'],['Oversee','A stranger visits her parents; no proof of the work','Little control','r'],['Aftercare','Pays remotely; nothing is recorded','Uneasy','y']]];
+    [['Sense','Hears about a problem late, on a call home','Worried','r'],['Delegate','Searches numbers from afar; weighs a local technician against an app','Stretched','y'],['Oversee','A stranger visits her parents; no proof of the work','Little control','r'],['Aftercare','Pays remotely; nothing is recorded','Uneasy','y']]];
   const K=[[['Notice','The Health Report flags the slow AC before it fails','Calm','g'],['Decide','A verified expert, with the rate card upfront','Confident','g'],['Fix','Readings before and after; he approves the work','Assured','g'],['Aftercare','Saved to the Home Passport; the next check books itself','Peace of mind','g']],
     [['Sense','The app alerts her when a reading drops','Informed','g'],['Delegate','One tap books a verified expert','Relieved','g'],['Oversee','Name, photo and a visit code; proof sent to her phone','In control','g'],['Aftercare','Every visit on record; pay per visit or on a plan, no lock-in','Reassured','g']]];
   const col=(arr,cls)=>`<ol class="kpc-l ${cls}">${arr.map(([t,d,m,c],k)=>`<li style="--d:${k*0.1}s"><span class="kpj-n">${k+1}</span><div><b>${t}</b><p>${d}</p><em class="${c}">${m}</em></div></li>`).join('')}</ol>`;
@@ -14714,7 +14715,7 @@ function kxCorePeri(){
 function kxQR(){ let s=''; const n=21; for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const f=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7); let on; if(f){ const a=x>=n-7?x-(n-7):x, b=y>=n-7?y-(n-7):y; on=a===0||a===6||b===0||b===6||(a>=2&&a<=4&&b>=2&&b<=4); } else on=((x*7+y*13+x*y)%5)<2; if(on) s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`; } return `<svg viewBox="0 0 21 21" class="kx-qr" aria-hidden="true">${s}</svg>`; }
 function kxPricing(){
   const T=[
-    ['Convert','Diagnostic audit','Free <small>or</small> ₹999','Start pay-per-use with Instant. The audit is free; a ₹999 first month is credited if they choose a plan.',''],
+    ['Convert','Free home audit','Free','Start pay-per-use with Instant, then a free audit on the same visit.',''],
     ['For self-managers','Annual Longevity plan','₹29,999<small>/year</small>','Two months free against ₹2,999 a month. Cancel any time: no lock-in.','on'],
     ['For remote caretakers','Quarterly Steward plan','₹8,499<small>/quarter</small>','Paid every three months. Pause or cancel any time: no lock-in.','']];
   return `<div class="kpr">${T.map(([k,n,p,d,c],i)=>`<div class="kpr-c ${c}"><span>${String(i+1).padStart(2,'0')} · ${k}</span><b>${n}</b><em>${p}</em><p>${d}</p></div>`).join('<i class="kpr-a" aria-hidden="true">→</i>')}</div>`;
@@ -14725,12 +14726,12 @@ function kxBlueprint(){
   const S=[
     ['Get started','','Invite or referral; OTP; “Your home is all set”',I('a leak, a tripping switch or a slow AC; a friend suggests Klockit. Adds just that problem')+'<br>'+L('a promoter or neighbour offers a free audit. Adds the home: plumbing, wiring, appliances and warranties'),'Added by phone number; nothing to install','OTP sign-up; one task per screen','Growth team + system','Referral tracking; home profile with local conditions','Referral codes, OTP login, home profiles','Society promoters, support chat'],
     ['Choose a path','Paths split here: fix the problem you have now (Instant), or start with a free audit and a plan (Longevity).','Home screen: Instant and Longevity tabs',I('“What can we help you with today?”')+'<br>'+L('picks a plan or the free audit'),'Can ask on WhatsApp or a call, in their own language','Plain words, your language, voice help','System','Routes to Instant or the audit. No plan before readings','Path rules, voice help','Multilingual desk'],
-    ['Book','','“Care has been klocked in!” on WhatsApp<br>'+I('price before paying'),I('picks the issue and a slot; visit within 24 h')+'<br>'+L('books the free audit, or a paid first month'),'Gets the visit time on WhatsApp','Price before booking','Care desk + system','Triages; matches an expert by skill and area','Rate card, pricing, payments','Care desk'],
+    ['Book','','“Care has been klocked in!” on WhatsApp<br>'+I('price before paying'),I('picks the issue and a slot; visit within 24 h')+'<br>'+L('books the free audit'),'Gets the visit time on WhatsApp','Price before booking','Care desk + system','Triages; matches an expert by skill and area','Rate card, pricing, payments','Care desk'],
     ['Arrive','The parents never vouch for a stranger: the expert’s ID and the OTP reach both people before the visit.','Expert’s name, photo, Klockit ID and OTP, sent to both people; live tracking','Sees who is coming and tracks the visit from wherever they are','Checks the ID, shares the OTP and lets the expert in','Expert details ahead; arrives in the window','Dispatch','Routing, live tracking, society gate pass','Matching, routing, visitor pass','Verified experts with a Klockit ID'],
     ['Check &amp; measure','','Readings logged on the spot','Sees the readings as they are logged','Watches the expert measure '+'before anything is touched, on the standard checklist','Nothing suggested without a reading','Expert','Logs readings in the technician app','The 20-point audit checklist; TDS, moisture and thermal tools','Trained experts'],
     ['Approve &amp; fix','Trust is won or lost here: no part or extra work happens without the manager’s approval, given from their phone, and the readings prove why.','Itemised rate-card quote on the manager’s phone; photo of the old and new part; standard bill; before-and-after readings',I('approves any part or extra work and pays digitally, from wherever they are')+'<br>'+L('nothing fixed in the audit; anything unsafe is flagged'),'No cash and no negotiating at the door','No extras without approval; genuine sealed parts, the old part photographed beside the new; no upsell commission','Expert + care desk','Parts from stock; chases the approval','Parts stock, in-app approvals, digital payments','Suppliers, OEMs, warranty partners'],
     ['Readings &amp; report','Paths meet here: the free audit and its Health Report turn a one-time fix into a reason for a plan.',I('readings saved to the Passport')+'<br>'+L('Home Health Report within 24 hours: a score, traffic-light flags and photo proof'),I('sees what was wrong; rates the visit; offered a free 20-minute audit on the same visit')+'<br>'+L('sees what to fix now, what to plan and what is healthy'),'Gets a short summary on WhatsApp','Explains readings; no upsell; honest “healthy”; repair-or-replace advice','Senior expert + QA','Reviews flags; saves readings to the Passport','Diagnosis rules, QA, Home Passport','Senior experts, QA team'],
-    ['Plan &amp; follow-up','',I('WhatsApp check-in')+'<br>'+L('a plan built from the report; today’s repair fee credited if they upgrade in 7 days'),I('“Still working?” a week later')+'<br>'+L('picks what goes on the plan: annual Longevity or quarterly Steward, cancel any time'),'Asked on WhatsApp or a call if all is well','Shows plan price; books the next visit','Care desk + billing','Billing, care calendar, follow-ups','Subscriptions, autopay, CRM','Billing, payment and WhatsApp partners'],
+    ['Plan &amp; follow-up','',I('WhatsApp check-in')+'<br>'+L('a plan built from the report'),I('“Still working?” a week later')+'<br>'+L('picks what goes on the plan: annual Longevity or quarterly Steward, cancel any time'),'Asked on WhatsApp or a call if all is well','Shows plan price; books the next visit','Care desk + billing','Billing, care calendar, follow-ups','Subscriptions, autopay, CRM','Billing, payment and WhatsApp partners'],
     ['Check-ups','',I('a call at 6 months')+'<br>'+L('reminders, dashboard, renewal notice'),I('call at 6 months; Longevity offered')+'<br>'+L('every report on the dashboard; renews only if they choose; the plan extends to more of the home'),'Told a week before each visit; the same expert returns','Holds a slot; brings it forward if needed; same expert','System + care desk','Next date from readings; renewals','Interval engine, reminders, renewals','Care desk']];
   const FP={3:'Expert late or a no-show → care desk reassigns and tells both people',5:'Approval left waiting → care desk follows up; nothing is fixed until it comes',6:'Reading doesn’t improve → senior expert revisits under the 30-day warranty'};
   const n=S.length, C=i=>i+2; let r=0, h=''; const row=()=>++r;
@@ -14739,7 +14740,7 @@ function kxBlueprint(){
   let R=row(); h+=lab(R,'Stage')+ST.map(([t,a,sp,sub])=>`<div class="kbp-st" style="grid-column:${C(a)}/span ${sp};grid-row:${R}">${t}<small>${sub}</small></div>`).join('');
   R=row(); h+=lab(R,'Step')+S.map((x,i)=>`<div class="kbp-step" style="grid-column:${C(i)};grid-row:${R}">${x[1]?`<button type="button" class="kbp-key" aria-describedby="kbpW${i}"><i>${String(i+1).padStart(2,'0')}</i> ${x[0]}<span class="kbp-why" role="tooltip" id="kbpW${i}">${x[1]}</span></button>`:`<span class="kbp-sn"><i>${String(i+1).padStart(2,'0')}</i> ${x[0]}</span>`}${i===1?'<em class="kbp-tag">Paths split</em>':''}${i===6?'<em class="kbp-tag">Paths meet</em>':''}</div>`).join('');
   R=row(); h+=lab(R,'Evidence','what they see')+S.map((x,i)=>`<div class="kbp-ev" style="grid-column:${C(i)};grid-row:${R}">${x[2]}</div>`).join('');
-  R=row(); h+=lab(R,'Person managing it','homeowner or remote child · app')+S.map((x,i)=>`<div class="kbp-c kbp-lo" style="grid-column:${C(i)};grid-row:${R}">${x[3]}</div>`).join('');
+  R=row(); h+=lab(R,'Person managing it','homeowner or remote caretaker · app')+S.map((x,i)=>`<div class="kbp-c kbp-lo" style="grid-column:${C(i)};grid-row:${R}">${x[3]}</div>`).join('');
   R=row(); h+=lab(R,'Person at home','resident or parents · WhatsApp, call','kbp-lin')+S.map((x,i)=>`<div class="kbp-c kbp-in" style="grid-column:${C(i)};grid-row:${R}">${x[4]}</div>`).join('');
   R=row(); h+=lab(R,'Fail points','and the recovery','kbp-lfp')+Object.entries(FP).map(([i,t])=>`<div class="kbp-fp" style="grid-column:${C(+i)};grid-row:${R}"><b>!</b>${t}</div>`).join('');
   R=row(); h+=line(R,'Line of interaction');
@@ -14878,7 +14879,7 @@ function kxReport(){
   const X=[['r','7 days','Inverter battery water empty, terminals corroded','Electrical','bat'],['r','7 days','Wall moisture 38% behind the wardrobe','Structure','wall'],['y','30–60 days','AC wet service due before summer','Appliances','ac'],['y','30–60 days','RO membrane near expiry · 412 ppm','Water','tds']];
   const C=[['Electrical',54],['Water',72],['Appliances',88],['Structure',58]];
   const V=[['AC · bedroom','6 yrs','2–3 yrs','Mar 2027','Due','y'],['RO purifier','3 yrs','Membrane due','Jan 2027','Due','y'],['Inverter','5 yrs','1–2 yrs','Dec 2026','Critical','r'],['Geyser','4 yrs','4+ yrs','Oct 2027','Healthy','g']];
-  return `<div class="khl-band"><div class="khl"><div class="khl-in"><img class="khl-img" src="assets/kl-laptop2.webp" alt=""><div class="khl-scr"><div class="khd" role="img" aria-label="Illustrative owner dashboard with the Home Health Report, delivered within 24 hours of the audit: score 68 out of 100, two critical and two preventive items with photo proof, health by area, and an appliance and warranty vault.">
+  return `<div class="khl-band"><div class="khl"><div class="khl-in"><img class="khl-img" src="assets/kl-laptop2.webp" alt=""><div class="khl-scr"><div class="khd" role="img" aria-label="Illustrative owner dashboard with the Home Health Report, delivered within 24 hours of the audit: score 68 out of 100, two critical and two preventive items with photo proof, health by area, and the Home Passport.">
   <aside class="khd-side"><span class="khd-logo"><img src="${IMG.kl_logo_k}" alt="Klockit"></span><ul>${nav.map(([k,n,on])=>`<li${on?' class="on"':''}>${I(k)}${n}</li>`).join('')}</ul><p class="khd-lo">${I('out')}Logout</p></aside>
   <div class="khd-main">
     <div class="khd-top"><span class="khd-se">${I('search')}Search your home</span><span class="khd-ic">${I('chat')}<i></i></span><span class="khd-ic">${I('bell')}<i></i></span><span class="khd-av">R</span></div>
@@ -14891,7 +14892,7 @@ function kxReport(){
         <div class="khd-c khd-ar"><div class="khd-h"><b>Health by area</b><u>View all</u></div>
           ${C.map(([n,v])=>`<div class="khd-bar"><p><span>${n}</span><b>${v}%</b></p><i><em style="width:${v}%"></em></i></div>`).join('')}</div>
       </div>
-      <div class="khd-c khd-tb"><div class="khd-h"><b>Appliance vault</b><u>View all</u></div>
+      <div class="khd-c khd-tb"><div class="khd-h"><b>Home Passport</b><u>View all</u></div>
         <table><thead><tr><th>Appliance ▾</th><th>Age ▾</th><th>Life left ▾</th><th>Next service ▾</th><th>Status ▾</th></tr></thead><tbody>${V.map(([a,g,l,n,st,c])=>`<tr><td>${a}</td><td>${g}</td><td>${l}</td><td>${n}</td><td><span class="khd-st ${c}">${st}</span></td></tr>`).join('')}</tbody></table></div>
     </div>
   </div></div></div><span class="khl-notch" aria-hidden="true"></span></div></div><p class="kh-ph khd-n">Illustrative dashboard: score, items and dates are examples.</p></div>`;
@@ -14944,7 +14945,7 @@ function kxPath(){
   const O=[['Leak, tap and switch repairs','AC, RO and geyser fixes','A published rate card before booking','Verified expert, readings first'],
     ['20 checks across water, power, walls and appliances','Measured readings, not opinions','Flags reviewed by a senior expert','Same visit, 20–30 minutes'],
     ['A score out of 100, by system','Critical, preventive and healthy tags','Photo proof for every flag','Asset and warranty vault, within 24 hours'],
-    ['Longevity: an annual plan','Steward: a quarterly plan, for remote families','Visits booked from the report','Today’s repair fee credited if they upgrade in 7 days'],
+    ['Longevity: an annual plan','Steward: a quarterly plan, for remote caretakers','Visits booked from the report','Cancel any time: no lock-in'],
     ['Every system in the home, one manager','See What’s next for how it grows']];
   let svg=`<svg class="kph-s" viewBox="0 0 1100 436" aria-hidden="true">`;
   P.forEach(([k],i)=>{const x=X[i],y=Y[i];svg+=`<path d="M${x-74} ${y-58}V${y-36}Q${x-74} ${y-30} ${x-68} ${y-27}L${x-46} ${y-16}" fill="none" stroke="${L}" stroke-width="1.2" stroke-dasharray="3 3"/>`+card(x-94,y-74,k);});
@@ -15327,14 +15328,14 @@ function kxFrag(){
   const P=[['gig',['On-demand','marketplaces'],'Urban Company, NoBroker','One-off repairs'],['nb',['Neighbourhood','networks'],'Local plumbers, maids','Quick fixes'],['st',['Staffing','agencies'],'Broomees, BookMyBai','Maids, cooks'],['oem',['Brand service','centres'],'LG, Bosch, Kent','Warranty repairs'],['soc',['Society','apps'],'MyGate, NoBrokerHood','Visitor access'],['nri',['Property','managers'],'Housewise, NoBroker','Tenants']];
   const F=[['ch','Many','channels'],['pay','Split','payments'],['sup','Constant','supervision and','follow-up'],['mem','No record','of past work']];
   const R=268,r=84;
-  let s=`<svg viewBox="140 0 720 704" role="img" aria-label="A fragmented home care ecosystem. At the centre, the household, a self-manager or a remote family. Around it, a wall of friction: many channels, split payments, constant supervision and follow-up, and no record of past work. Outside it, six kinds of players that each handle one piece: on-demand marketplaces for one-off repairs, neighbourhood networks for quick fixes, staffing agencies for maids and cooks, brand service centres for warranty repairs, society apps for visitor access, and property managers for tenants. No one manages the home end to end." style="display:block;width:100%;height:auto">`;
+  let s=`<svg viewBox="140 0 720 704" role="img" aria-label="A fragmented home care ecosystem. At the centre, the household, a self-manager or a remote caretaker. Around it, a wall of friction: many channels, split payments, constant supervision and follow-up, and no record of past work. Outside it, six kinds of players that each handle one piece: on-demand marketplaces for one-off repairs, neighbourhood networks for quick fixes, staffing agencies for maids and cooks, brand service centres for warranty repairs, society apps for visitor access, and property managers for tenants. No one manages the home end to end." style="display:block;width:100%;height:auto">`;
   s+=`<defs><path id="kfwArc" d="M${cx-142} ${cy} A142 142 0 0 1 ${cx+142} ${cy}"/></defs>`;
   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#D9DCEA" stroke-width="1.2" stroke-dasharray="2 6"/>`;
   P.forEach((_,i)=>{const a=(-90+i*60)*Math.PI/180,x1=cx+Math.cos(a)*165,y1=cy+Math.sin(a)*165,x2=cx+Math.cos(a)*(R-r),y2=cy+Math.sin(a)*(R-r);s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#C9CEEA" stroke-width="1.2"/>`;});
   s+=`<circle cx="${cx}" cy="${cy}" r="165" fill="#F2F4FC" stroke="#C9CEEA" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="120" fill="none" stroke="#C9CEEA" stroke-width="1" stroke-dasharray="3 4"/>`;
   s+=`<text style="font:700 11px 'Hanken Grotesk',sans-serif;letter-spacing:.18em;fill:${N}"><textPath href="#kfwArc" startOffset="50%" text-anchor="middle">THE WALL OF FRICTION</textPath></text>`;
   F.forEach(([k,a1,a2,a3],i)=>{const a=(-135+i*90+ (i>1?0:0))*Math.PI/180,ang=[-150,-30,30,150][i]*Math.PI/180,x=cx+Math.cos(ang)*120,y=cy+Math.sin(ang)*120;s+=`<circle cx="${x.toFixed(1)}" cy="${(y-6).toFixed(1)}" r="15" fill="#fff" stroke="${N}" stroke-width="1.2"/>`+ic(k,x,y-6,16,N)+T(x,y+24,a1,`font-size:11.5px;font-weight:600;fill:#1C1C1C`)+T(x,y+38,a2,`font-size:11.5px;fill:#55524B`)+(a3?T(x,y+52,a3,`font-size:11.5px;fill:#55524B`):'');});
-  s+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#F9DE4A"/>`+ic('home',cx,cy-18,30,'#1C1C1C')+T(cx,cy+14,'The household','font-size:14px;font-weight:700;fill:#1C1C1C')+T(cx,cy+31,'self-manager or','font-size:11px;fill:#3A3A3A')+T(cx,cy+44,'remote family','font-size:11px;fill:#3A3A3A');
+  s+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#F9DE4A"/>`+ic('home',cx,cy-18,30,'#1C1C1C')+T(cx,cy+14,'The household','font-size:14px;font-weight:700;fill:#1C1C1C')+T(cx,cy+31,'self-manager or','font-size:11px;fill:#3A3A3A')+T(cx,cy+44,'remote caretaker','font-size:11px;fill:#3A3A3A');
   P.forEach(([k,nm,ex,tag],i)=>{const a=(-90+i*60)*Math.PI/180,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
     s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#fff" stroke="${N}" stroke-width="1.3"/>`+ic(k,x,y-44,20,N)+T(x,y-14,nm[0],'font-size:13.5px;font-weight:700;fill:#1C1C1C')+T(x,y+3,nm[1],'font-size:13.5px;font-weight:700;fill:#1C1C1C')+T(x,y+21,ex,`font-size:10.5px;fill:${G}`)+`<rect x="${(x-tag.length*3.3-10).toFixed(1)}" y="${(y+30).toFixed(1)}" width="${(tag.length*6.6+20).toFixed(1)}" height="18" rx="9" fill="#EEF1FB"/>`+T(x,y+43,tag,`font-size:10.5px;font-weight:600;fill:${N}`);});
   s+=`</svg>`;
@@ -15440,9 +15441,9 @@ function kxBMC(){
     ['vp','Value propositions',['A measured health record for the home, across every brand, in one Home Passport','Care booked from the readings, before something breaks','Proof the person paying can see from anywhere: readings before and after, approved from their phone','No upsells: experts earn the same whether or not a part is replaced','Genuine parts: a photo of the old part beside the new sealed one, before billing']],
     ['cr','Customer relationships',['Pay per visit, or a plan with no lock-in','Visits booked for you','Health Report after every visit','WhatsApp updates and a care desk']],
     ['ch','Channels',['App and WhatsApp','Referrals and neighbours','Society audit camps','Plans sold at retail checkout']],
-    ['cs','Customer segments',['Time-poor homeowners, managing it themselves','Remote caretakers, paying for a parent’s home','Societies, signing up in bulk']],
+    ['cs','Customer segments',['Time-poor homeowners, managing it themselves','Remote caretakers: a parent’s home, or an NRI’s flat','Societies, signing up in bulk']],
     ['co','Cost structure',['Expert payouts per visit','Training and verification','Care desk and technology','Acquisition: promoters and camps','Parts stock']],
-    ['rv','Revenue streams',['Instant repairs at a published rate card','Longevity annual plans and Steward quarterly plans','Parts and filters','Commission on plans sold at retail','Buy-back credit on old appliances']]];
+    ['rv','Revenue streams',['Instant repairs at a published rate card','Longevity annual plans and Steward quarterly plans','Parts and filters, at a published price','Commission on plans sold at retail','Buy-back credit on old appliances']]];
   return `<div class="kbc" role="table" aria-label="Klockit business model canvas">${B.map(([k,t,items])=>`<div class="kbc-b kbc-${k}"><p class="kbc-t">${t}</p><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="kh-ph">Proposed: plan prices and payout rates are tested in the pilot.</p>`;
 }
 function kvVenn(){
@@ -15487,7 +15488,7 @@ function kvTriSol(){
   const F="font-family:'Hanken Grotesk',Helvetica Neue,Arial,sans-serif";
   const I=[sc(A,.46),sc(B,.46),sc(C,.46)];
   const box=(cx,y,n,need,sol,c,tc,sub)=>`<g><rect x="${cx-170}" y="${y}" width="340" height="74" fill="#fff" stroke="${c==='#F9DE4A'?'#C9A80A':c}" stroke-width="1.4"/><rect x="${cx-170}" y="${y}" width="44" height="74" fill="${c}"/><text x="${cx-148}" y="${y+42}" text-anchor="middle" style="${F};font-size:14px;font-weight:700;fill:${tc}">${n}</text><text x="${cx-112}" y="${y+24}" style="${F};font-size:11px;font-weight:700;letter-spacing:.12em;fill:#8B867C">${need.toUpperCase()}</text><text x="${cx-112}" y="${y+45}" style="${F};font-size:15px;font-weight:700;fill:#1C1C1C">${sol}</text><text x="${cx-112}" y="${y+63}" style="${F};font-size:12px;fill:#55524B">${sub}</text></g>`;
-  return `<div class="kvt kvt-sol"><svg class="kvt-svg" viewBox="0 0 1000 700" role="img" aria-label="How Klockit answers each need. Foresight: measured efficiency and a performance report, care that is ahead of time. Trust: measured checks and verified experts, care that is trusted. Convenience: one look at everything, care that is handled. Together they deliver peace of mind.">
+  return `<div class="kvt kvt-sol"><svg class="kvt-svg" viewBox="0 0 1000 700" role="img" aria-label="How Klockit answers each need. Foresight: a Health Report and Home Passport, care that is ahead of time. Trust: measured checks and verified experts, care that is trusted. Convenience: care that is handled. Together they deliver peace of mind.">
     <defs><radialGradient id="kvsG" cx="50%" cy="60%" r="42%"><stop offset="0" stop-color="#253EAB" stop-opacity=".2"/><stop offset=".6" stop-color="#253EAB" stop-opacity=".06"/><stop offset="1" stop-color="#253EAB" stop-opacity="0"/></radialGradient>
       <marker id="kvsAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#253EAB"/></marker></defs>
     <path d="M${pt(A)}L${pt(B)}L${pt(C)}Z" fill="url(#kvsG)" stroke="#253EAB" stroke-width="1.2" stroke-dasharray="3 4"/>
@@ -15495,8 +15496,8 @@ function kvTriSol(){
     <path d="M${pt(I[0])}L${pt(I[1])}L${pt(I[2])}Z" fill="#253EAB"/>
     <text x="${G[0]}" y="${f(G[1]+4)}" text-anchor="middle" style="${F};font-size:10.5px;font-weight:700;letter-spacing:.16em;fill:#F9DE4A">KLOCKIT DELIVERS</text>
     <text x="${G[0]}" y="${f(G[1]+30)}" text-anchor="middle" style="${F};font-size:21px;font-weight:700;fill:#fff">Peace of mind</text>
-    ${box(500,40,'01','Foresight','Measured efficiency, performance report','#253EAB','#fff','Care that’s ahead of time')}
-    ${box(170,590,'03','Convenience','One look at everything','#F9DE4A','#1C1C1C','Care that’s handled')}
+    ${box(500,40,'01','Foresight','Health Report + Home Passport','#253EAB','#fff','Care that’s ahead of time')}
+    ${box(170,590,'03','Convenience','Care that’s handled','#F9DE4A','#1C1C1C','')}
     ${box(830,590,'02','Trust','Measured checks + verified experts','#528B60','#fff','Care that’s trusted')}
   </svg></div>`;
 }
@@ -15855,7 +15856,7 @@ function kxContext(){
 }
 /* context in numbers + what people told us */
 function kxHeard(){
-  const D=[[68,'decide, find and remember servicing themselves','Survey'],[48,'say finding a trusted technician is hardest','Survey'],[52,'look after the home through 2+ channels','Survey'],[53,'would like it for their parents (8 of 15)','Interviews']];
+  const D=[[48,'say finding a trusted technician is hardest','Survey'],[52,'look after the home through 2+ channels','Survey'],[53,'would like it for their parents (8 of 15)','Interviews']];
   return `<p class="kh-ss"><b>Survey: 25</b> urban Indians, mostly in tier 1 cities</p>
   <div class="kvb" role="img" aria-label="${D.map(([v,t])=>v+'% '+t).join('; ')}">${D.map(([v,t,src],i)=>`<div class="kvb-c${i%2?' k':''}"><div class="kvb-t"><i style="height:${v}%"></i><b>${v}<small>%</small></b></div><p>${t}</p><span>${src}</span></div>`).join('')}</div>`;
 }
@@ -15870,7 +15871,7 @@ function kxSynth(){
     ['u','The payer isn’t the resident','Booking flows assume the payer is at home','53%','want it for their parents'],
     ['s','Trust deficit','No baseline, no proof','48%','say trust is the hardest step'],
     ['l','Mental load','Scattered and remembered alone','52%','juggle 2+ channels'],
-    ['d','Care follows the stakes','ACs, purifiers, filters get upkeep; toasters get replaced','','From a domain expert']];
+    ['d','Care follows the stakes','Appliances get upkeep because a brand owns them; plumbing, wiring and walls wait until they fail','','Domain expert and our teardown']];
   return `<p class="kh-ss kh-ss3"><b>1:1 in-depth: 15</b> primary decision makers for their family, aged 27–55, owners and tenants, already using AMCs</p>
   <div class="kxo">
     <div class="kxo-orb" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><b class="d1"></b><b class="d2"></b><b class="d3"></b><b class="d4"></b>
@@ -15917,11 +15918,11 @@ function kxGrowth(){
   const ar=(x,y,r)=>`<path d="M-6 -4.5L0 0L-6 4.5" fill="none" stroke="${M}" stroke-width="1.5" transform="translate(${x} ${y}) rotate(${r})"/>`;
   const C=[ // x, r, horizon, name, lines, status, style
     [250,96,'HORIZON 1','The trust wedge',['Quick fixes: leaks, switches,','appliances, then a free','audit on the same visit','Pilot: one city, 1,000 homes'],'Designed and prototyped','core'],
-    [575,122,'HORIZON 2','The continuity layer',['A Health Report from the','audit leads to an annual','plan: Longevity for','self-managers, Steward','for remote families'],'Designed · next to test','next'],
+    [575,122,'HORIZON 2','The continuity layer',['A Health Report from the','audit leads to an annual','plan: Longevity for','self-managers, Steward','for remote caretakers'],'Designed · next to test','next'],
     [935,140,'HORIZON 3','Home stewardship',['Whole home management:','one home manager for','every system, brand','appliances coordinated,','not repaired'],'Proposed','far']
   ];
   const cy=272;
-  let s=`<svg viewBox="0 0 1200 640" class="kgw-s" role="img" aria-label="Klockit's growth path in three horizons, following the service flow. Households enter through social, referrals, retail and RWAs. Horizon 1, the trust wedge: quick fixes for leaks, switches and appliances, then a free audit on the same visit, piloted in one city with 1,000 homes; designed and prototyped. Gate 1: audits that become plans, and experts trained with Klockit IDs. Horizon 2, the continuity layer: a Health Report from the audit leads to an annual plan, Longevity for self-managers and Steward for remote families; designed, next to test. Gate 2: renewals hold and more systems are added. Horizon 3, home stewardship: whole home management with one home manager for every system, brand appliances coordinated rather than repaired; proposed. Every visit feeds the next through the care desk and data. Later: industry B2B partners.">`;
+  let s=`<svg viewBox="0 0 1200 640" class="kgw-s" role="img" aria-label="Klockit's growth path in three horizons, following the service flow. Households enter through social, referrals, retail and RWAs. Horizon 1, the trust wedge: quick fixes for leaks, switches and appliances, then a free audit on the same visit, piloted in one city with 1,000 homes; designed and prototyped. Gate 1: audits that become plans, and experts trained with Klockit IDs. Horizon 2, the continuity layer: a Health Report from the audit leads to an annual plan, Longevity for self-managers and Steward for remote caretakers; designed, next to test. Gate 2: renewals hold and more systems are added. Horizon 3, home stewardship: whole home management with one home manager for every system, brand appliances coordinated rather than repaired; proposed. Every visit feeds the next through the care desk and data. Later: industry B2B partners.">`;
   s+=`<defs><radialGradient id="kgwG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${Y}" stop-opacity=".5"/><stop offset=".6" stop-color="#C9D2F5" stop-opacity=".35"/><stop offset="1" stop-color="#C9D2F5" stop-opacity="0"/></radialGradient></defs>`;
   s+=`<circle cx="900" cy="260" r="430" fill="url(#kgwG)"/>`;
   const G=[[410,'GATE 1','Audits that become plans','Experts trained, with ID'],[748,'GATE 2','Renewals hold','More systems added']];
@@ -16144,7 +16145,7 @@ function klockitCaseHTML(){
 
   <section class="kxs kl-f" id="kl-learn">
     ${stdLearn({ max:4,
-      learned:[['Look for the third need.','Foresight only appeared when the flow, competitors and people sat side by side.'],['Test the price, not just the service.','Our tests didn’t include price. The pop-up showed the service felt right; what people would pay for a plan needs its own test.'],['Appliances alone won’t sell a subscription.','Feedback we received: people won’t pay a subscription for appliance care alone. The next version has to cover more of the home.'],['Bring the supply side in early.','Technicians shape the service as much as households do, so they belong in it from week one.']],
+      learned:[['Look for the third need.','Foresight only appeared when the flow, competitors and people sat side by side.'],['Test the price, not just the service.','Our tests didn’t include price. The pop-up showed the service felt right; what people would pay for a plan needs its own test.'],['Appliances alone won’t sell a plan.','Feedback we received: people won’t pay for a plan for appliance care alone. The next version has to cover more of the home.'],['Bring the supply side in early.','Technicians shape the service as much as households do, so they belong in it from week one.']],
       media:`<div class="ls-m ls-cov"><video class="kx-ty-v" autoplay muted loop playsinline preload="metadata" poster="${IMG.kl_ty_p}" aria-label="The Klockit team walking down a corridor at NID, waving and smiling"><source src="${IMG.kl_ty_v}" type='video/mp4; codecs="avc1.640028"'><source src="${IMG.kl_ty_v_webm}" type='video/webm; codecs="vp9"'></video></div>`})}
   </section>
   <div class="nextrow">${rowHTML({go:'case', i:di, n:'Next', label:WORKS[di].name, meta:WORKS[di].disc, peek:'w'+di, sm:true})}</div>
