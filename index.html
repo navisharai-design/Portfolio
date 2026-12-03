@@ -3085,6 +3085,13 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-cd{margin-top:8px}
 @media (max-width:1000px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-j{grid-template-columns:repeat(3,minmax(0,1fr))}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-g ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-j,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-g ul{grid-template-columns:minmax(0,1fr)}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-cd{grid-template-columns:minmax(0,1fr)!important}}
+
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxl{margin-top:18px;display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 22px;align-items:start;padding:14px 18px;border:1px dashed #C9C5BA;border-radius:12px!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxl b{font:700 10.5px/1.6 'Hanken Grotesk',sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8A6D00!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxl p{margin:0!important;font-size:13.5px!important;line-height:1.45!important;color:#3A3832!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxl p span{display:block;font-weight:700;color:#1C1C1C}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-cd{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:860px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxl{grid-template-columns:minmax(0,1fr)}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kxe-cd{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -16277,6 +16284,7 @@ function klockitCaseHTML(){
       ${[['90','%','Customer satisfaction (CSAT): 9 of 10 rated 4 or 5',90,['0%','100%']],['5.5','','Benefits each person valued, on average',null,null]].map(([n,u,t,v,ax])=>`<div class="ke-s"><b>${n}<small>${u}</small></b>${v!=null?`<div class="ke-g sm"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div>`:'<div class="ke-g sm ke-none"></div><div class="ke-ax"><span>count, no fixed scale</span></div>'}<p>${t}</p></div>`).join('')}
     </div>
     <p class="kx-src">From a paid service prototype with 10 participants over one evening, so read these as signals.</p>
+    <div class="kxl"><b>Not tested yet</b><p><span>Plan price</span>People paid for the pop-up, but no yearly plan price was tested.</p><p><span>Audit tools</span>Which meters the expert carries, how accurate they are and how long readings take still need research.</p></div>
   </section>
 
   <section class="kxs kl-f" id="kl-next">
@@ -16284,13 +16292,13 @@ function klockitCaseHTML(){
     ${kxGrowth()}
     <h3 class="kx-h3"><i class="kx-step">02</i>What we’d measure in a pilot <small class="kx-lab">Goals to test, not results</small></h3>
     <div class="kw-m">${[['Trust','Share of repairs approved remotely with no dispute over price'],['Retention','Share of care plans renewed after a year'],['Conversion','Share of quick fixes that become a free audit, and audits that become a plan'],['Price','What households will pay for a plan, and for how much of the home'],['Experts','Earnings per day, and how many experts stay after three months']].map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
-    <h3 class="kx-h3"><i class="kx-step">03</i>Who we co-design with next</h3>
-    <div class="kn-cd kxe-cd">${[['Households','Card-sort worksheet: where would you spend 100 points?','Done'],['Technicians','Walk a technician through a visit: what would make their advice trusted?','Next'],['Housing societies','Gate pass and audit timing with an RWA','Next']].map(([w,a,st])=>`<div><span class="kn-k">${w}</span><p>${a}</p><span class="kn-st ${st==='Done'?'ok':''}">${st}</span></div>`).join('')}</div>
+    <h3 class="kx-h3"><i class="kx-step">03</i>What we test next</h3>
+    <div class="kn-cd kxe-cd">${[['Households','Card-sort worksheet: where would you spend 100 points?','Done'],['Technicians','Walk a technician through a visit: what would make their advice trusted?','Next'],['Audit tools','Trial the kit on real homes: accuracy, time per audit, cost per kit','Next'],['Housing societies','Gate pass and audit timing with an RWA','Next']].map(([w,a,st])=>`<div><span class="kn-k">${w}</span><p>${a}</p><span class="kn-st ${st==='Done'?'ok':''}">${st}</span></div>`).join('')}</div>
   </section>
 
   <section class="kxs kl-f" id="kl-learn">
     ${stdLearn({ max:4,
-      learned:[['Look for the third need.','Foresight only appeared when the flow, competitors and people sat side by side.'],['Test the plan price, not just the service.','People paid for the pop-up, so the service has a price. What they would pay for a yearly plan still needs its own test.'],['Appliances alone won’t sell a plan.','Feedback we received: people won’t pay for a plan for appliance care alone. The next version has to cover more of the home.'],['Bring the supply side in early.','The pop-up technician wanted to work with us again. Technicians shape the service as much as households do, so they belong in it from week one.']],
+      learned:[['Look for the third need.','Foresight only appeared when the flow, competitors and people sat side by side.'],['Test the plan price, not just the service.','A service that feels right is not yet a price people will pay every year.'],['Appliances alone won’t sell a plan.','Feedback we received: people won’t pay for a plan for appliance care alone. The next version has to cover more of the home.'],['Bring the supply side in early.','The pop-up technician wanted to work with us again. Technicians shape the service as much as households do, so they belong in it from week one.']],
       media:`<div class="ls-m ls-cov"><video class="kx-ty-v" autoplay muted loop playsinline preload="metadata" poster="${IMG.kl_ty_p}" aria-label="The Klockit team walking down a corridor at NID, waving and smiling"><source src="${IMG.kl_ty_v}" type='video/mp4; codecs="avc1.640028"'><source src="${IMG.kl_ty_v_webm}" type='video/webm; codecs="vp9"'></video></div>`})}
   </section>
   <div class="nextrow">${rowHTML({go:'case', i:di, n:'Next', label:WORKS[di].name, meta:WORKS[di].disc, peek:'w'+di, sm:true})}</div>
