@@ -2305,6 +2305,16 @@ html body #page#page#page#page#page#page#page.kllight #pContent .ksc-g{margin-ri
 /* Klockit audit: phone sized to fit the viewport */
 html body #page#page#page#page#page#page#page#page.kllight #pContent .ka-ph2{width:clamp(200px,calc((100vh - 200px) * .347),236px)!important;border-radius:36px!important;padding:7px!important}
 html body #page#page#page#page#page#page#page#page.kllight #pContent .ka-ph2 .ka-scr2{border-radius:30px!important}
+
+/* Klockit: calmer type, more air */
+html body #page#page#page#page#page#page#page.kllight #pContent article .kx-h3{font-size:clamp(19px,1.7vw,22px)!important;margin-top:clamp(110px,11vw,150px)!important}
+html body #page#page#page#page#page#page#page.kllight #pContent article .kxs > p:not([class]),html body #page#page#page#page#page#page#page.kllight #pContent article .kx-p,html body #page#page#page#page#page#page#page.kllight #pContent article .kh-ss,html body #page#page#page#page#page#page#page.kllight #pContent article .kbm-in,html body #page#page#page#page#page#page#page.kllight #pContent article .kv-stk,html body #page#page#page#page#page#page#page.kllight #pContent article .kmx-cap{font-size:15px!important;line-height:1.65!important}
+html body #page#page#page#page#page#page#page.kllight #pContent article .cs-lede{font-size:clamp(17px,1.45vw,19px)!important;line-height:1.6!important}
+html body #page#page#page#page#page#page#page.kllight #pContent article .cs-rq{font-size:clamp(16px,1.35vw,18px)!important}
+html body #page#page#page#page#page#page#page.kllight #pContent article .cs-bw{font-size:16px!important;line-height:1.6!important}
+html body #page#page#page#page#page#page#page.kllight #pContent article .kl-what-h{font-size:clamp(34px,3.6vw,48px)!important}
+html body #page#page#page#page#page#page#page.kllight #pContent article .cs-chap{margin-top:clamp(120px,12vw,170px)!important}
+html body #page#page#page#page#page#page#page.kllight #pContent article .kx-h3 + *{margin-top:clamp(28px,3vw,40px)!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -15110,10 +15120,10 @@ function knConcepts(){
   return `<div class="kn-con">${C.map(([n,t,d,v,why])=>`<div class="${v==='Chosen'?'on':''}"><span class="kn-cn">${n}</span><b>${t}</b><p>${d}</p><span class="kn-v">${v}</span><small>${why}</small></div>`).join('')}</div>`;
 }
 function knAudit(){
-  const H=1000, P=[[1,'l',182],[2,'r',247],[3,'l',276],[4,'r',350],[5,'l',599],[6,'r',955]];
+  const H=1000, P=[[1,'l',278],[2,'r',378],[3,'l',423],[4,'r',536],[5,'l',649],[6,'r',931]];
   const N=[['1','Who measured it','Expert named; flags get a senior review'],['2','Health at a glance','Status per appliance'],['3','Readings, not opinions','Measured vs rated value'],['4','A diagnosis with evidence','What the reading means, what to do'],['5','Honest “healthy”','No work sold where none is needed'],['6','Memory for the home','Saved to the home dashboard']];
   const note=([n,t,d])=>`<div class="ka-note" style="order:${n}"><i class="ka-pin">${n}</i><div><b>${t}</b><p>${d}</p></div></div>`;
-  const phone=`<div class="ka-ph ka-ph2"><div class="ka-scr2"><img src="${IMG.kds_audit}" alt="Klockit home audit screen: every appliance measured by the expert; the AC needs care at 68% of rated cooling, the RO filter is due soon, the fridge is healthy, the geyser is slow from hard water; each with a diagnosis, then save to the home dashboard." loading="lazy">${P.map(([n,side,y])=>`<i class="ka-pin ka-pin2 ${side}" style="top:${(y/H*100).toFixed(2)}%">${n}</i>`).join('')}</div></div>`;
+  const phone=`<div class="ka-ph ka-ph2"><div class="ka-scr2"><img src="assets/kl-audit-2.webp" alt="Klockit home audit screen: every appliance measured by the expert; the AC needs care at 68% of rated cooling and the fridge is healthy, each with a diagnosis, then save to the home dashboard." loading="lazy">${P.map(([n,side,y])=>`<i class="ka-pin ka-pin2 ${side}" style="top:${(y/H*100).toFixed(2)}%">${n}</i>`).join('')}</div></div>`;
   return `<div class="ka"><div class="ka-col">${N.filter((_,i)=>i%2===0).map(note).join('')}</div>${phone}<div class="ka-col">${N.filter((_,i)=>i%2===1).map(note).join('')}</div></div><p class="kh-ph" style="text-align:center">Illustrative screen and readings.</p>`;
 }
 function knTech(){
