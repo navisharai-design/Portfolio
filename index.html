@@ -2327,6 +2327,8 @@ html body #page#page#page#page#page#page#page.kllight #pContent article .kv-nf-r
 html body #page#page#page#page#page#page#page.kllight #pContent article .kbp-c{line-height:1.5}
 html body #page#page#page#page#page#page#page.kllight #pContent article .ka{column-gap:clamp(32px,4vw,64px)}
 html body #page#page#page#page#page#page#page.kllight #pContent article .ka-col{gap:28px!important}
+
+@media (min-width:761px){html body #page#page#page#page.kllight .kv-nf-h,html body #page#page#page#page.kllight .kv-nf-r{grid-template-columns:170px 170px minmax(0,1fr)!important;gap:40px!important}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14700,14 +14702,13 @@ function kvNeedFlow(){
 }
 function kvNeedTable(){
   const R=[
-    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Trust deficit · Mental load · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check'],
-    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Payer isn’t the resident · Trust deficit · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix'],
-    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Payer isn’t the resident · Mental load · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing']];
+    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Trust deficit · Mental load · 68% manage it alone','ahead of time','Appliance Passport + Health Report','Health, risk and the next check, plus one record of every fix, filter and warranty, in place of scattered WhatsApp updates'],
+    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Payer isn’t the resident · Trust deficit · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix, and proof of the work for owners who aren’t there to let the expert in'],
+    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Payer isn’t the resident · Mental load · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing. One accountable care desk, so no vendors to coordinate']];
   return `<div class="kv-nf">
-    <div class="kv-nf-h"><span>Need</span><span>What we found</span><span>They want</span><span>Klockit’s answer</span></div>
+    <div class="kv-nf-h"><span>Need</span><span>They want</span><span>Klockit’s answer</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
       <div class="kv-nf-n"><i></i><b>${n}</b></div>
-      <div class="kv-nf-q"><p>“${q}”</p><small>${src}</small></div>
       <div class="kv-nf-w"><span>Care that’s</span><b>${want}</b></div>
       <div class="kv-nf-f"><b>${feat}</b><p>${d}</p></div>
     </div>`).join('')}
