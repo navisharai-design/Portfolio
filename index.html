@@ -16132,7 +16132,7 @@ function klockitCaseHTML(){
     <details class="kx-more"><summary>See the pop-up kit</summary>${kxKit()}</details>
     <h3 class="kx-h3"><i class="kx-step">03</i>What visitors said</h3>
     <div class="ke-pair">
-      ${[['100','%','Open to preventive care',100,'',['0%','100%']],['4.5','/5','Average rating',87.5,'k',['1','5']]].map(([n,u,t,v,c,ax])=>`<div class="ke-big ${c}"><b>${n}<small>${u}</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div><p>${t}</p></div>`).join('')}
+      ${[['100','%','Agreed to a health report and an annual maintenance plan',100,'',['0%','100%']],['4.5','/5','Average rating',87.5,'k',['1','5']]].map(([n,u,t,v,c,ax])=>`<div class="ke-big ${c}"><b>${n}<small>${u}</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div><p>${t}</p></div>`).join('')}
     </div>
     <div class="ke-four ke-three ke-two">
       ${[['90','%','Customer satisfaction (CSAT): 9 of 10 rated 4 or 5',90,['0%','100%']],['5.5','','Benefits each person valued, on average',null,null]].map(([n,u,t,v,ax])=>`<div class="ke-s"><b>${n}<small>${u}</small></b>${v!=null?`<div class="ke-g sm"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div>`:'<div class="ke-g sm ke-none"></div><div class="ke-ax"><span>count, no fixed scale</span></div>'}<p>${t}</p></div>`).join('')}
