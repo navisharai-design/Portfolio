@@ -14641,7 +14641,7 @@ function kxFunnel(){
   F.forEach(([k],i)=>svg+=cube(X[i],70,i===3,k));
   svg+=`</svg>`;
   return `<div class="kfn"><p class="ksc-l">From one fix to a plan <small>Proposed</small></p>${svg}
-    <div class="kfn-g">${F.map(([k,t,sub,why,fix],i)=>`<div class="kfn-c${i===3?' on':''}"><p class="kfn-h"><span>0${i+1}</span>${t}<small>${sub}</small></p><p class="kfn-w"><b>Why it works</b> ${why}</p><p class="kfn-f"><i>Design move</i>${fix}</p></div>`).join('')}</div></div>`;
+    <div class="kfn-g">${F.map(([k,t,sub,why,fix],i)=>`<div class="kfn-c${i===3?' on':''}"><p class="kfn-h"><span>0${i+1}</span>${t}<small>${sub}</small></p><p class="kfn-w"><b>Why it works</b> ${why}</p></div>`).join('')}</div></div>`;
 }
 function kxScope(){
   const I={s1:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',s2:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 16c0 1.5 1 2 1 3M12 16c0 1.5 1 2 1 3M17 16c0 1.5-1 2-1 3"/>',s3:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/>'};
