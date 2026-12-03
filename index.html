@@ -2752,6 +2752,10 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-pop .kph-w{margin:10px 0 6px!important;padding-top:10px;border-top:1px dashed #D9DCEF;color:#8A6D00!important}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-wl li::before{background:#E2BE10!important}
 @media (min-width:701px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:first-of-type .kph-pop{left:calc(100% - 10px)!important;bottom:0!important;top:auto!important;transform:translateX(-6px)}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:first-of-type:hover .kph-pop,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:first-of-type:focus .kph-pop{transform:none}}
+
+/* Klockit: fragmented ecosystem diagram */
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe .kff-in{max-width:680px;margin:0 auto;min-width:560px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe{overflow-x:auto}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -15062,35 +15066,28 @@ function kzQuote(){
 const KX_FRI={find:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M12 14h2M16 14h0"/>',wait:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',again:'<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',wrench:'<path d="M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/>',stack:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>'};
 const kxFi=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${KX_FRI[k]}</g></svg>`;
 function kxFrag(){
-  const S=[['find','Identify the problem','Noticed only','when it fails'],['call','Find a technician','Who can','I trust?'],['cal','Coordinate a visit','Stay home','for the slot'],['wait','Wait for diagnosis','Prices are','unclear'],['doc','Approve repairs','Upselling','at the door'],['again','Hope it doesn’t happen again','No record of','what was done']];
-  const W=1180,H=560,x0=70,x1=1100,amp=46,cy=236,n=S.length;
-  const Y=x=>cy+amp*Math.sin((x-x0)/(x1-x0)*Math.PI*2.5);
-  let d=`M${x0-40} ${Y(x0-40).toFixed(1)}`;for(let x=x0-40;x<=x1+40;x+=10)d+=` L${x} ${Y(x).toFixed(1)}`;
-  const B='#253EAB';
-  let s=`<svg viewBox="0 0 ${W} ${H}" class="kff-s" role="img" aria-label="The reactive home-care journey today, in six steps along one winding path: identify the problem, noticed only when it fails; find a technician, not knowing who to trust; coordinate a visit, staying home for the slot; wait for diagnosis, with unclear prices; approve repairs, with upselling at the door; and hope it doesn’t happen again, with no record of what was done. Then it starts again at the next breakdown.">
-   <defs><linearGradient id="kffG" x1="0" x2="1"><stop offset="0" stop-color="#EEF1FC"/><stop offset=".55" stop-color="#DCE2F8"/><stop offset="1" stop-color="#FCF0B0"/></linearGradient>
-   <marker id="kffA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${B}"/></marker></defs>
-   <path d="${d}" fill="none" stroke="url(#kffG)" stroke-width="64" stroke-linecap="round"/>
-   <path d="${d}" fill="none" stroke="${B}" stroke-width="1.2" stroke-dasharray="3 7" opacity=".45"/>`;
-  S.forEach(([k,t,a,b],i)=>{
-    const x=x0+60+i*((x1-x0-120)/(n-1)), y=Y(x), up=i%2===0, cx=x, cyy=up?y-128:y+128;
-    const words=t.split(' '); let l1=t,l2=''; if(t.length>18){const h=Math.ceil(words.length/2);l1=words.slice(0,h).join(' ');l2=words.slice(h).join(' ');}
-    const pw=Math.max(l1.length,l2.length)*7.6+34, ph=l2?48:32;
-    s+=`<path d="M${cx} ${up?cyy+26:cyy-26}V${up?y-ph/2-4:y+ph/2+4}" stroke="${B}" stroke-width="1.2" stroke-dasharray="2 4" fill="none"/>`;
-    s+=`<g><rect x="${(x-pw/2).toFixed(1)}" y="${(y-ph/2).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph}" rx="${ph/2}" fill="${i===5?'#1C1C1C':B}"/>`
-      +`<text x="${x}" y="${(l2?y-4:y+4.5).toFixed(1)}" text-anchor="middle" style="font:600 13px var(--sans);fill:#fff">${l1}</text>`+(l2?`<text x="${x}" y="${(y+13).toFixed(1)}" text-anchor="middle" style="font:600 13px var(--sans);fill:#fff">${l2}</text>`:'')+`</g>`;
-    s+=`<circle cx="${cx}" cy="${cyy}" r="25" fill="#fff" stroke="#E2DFD7"/><circle cx="${cx}" cy="${cyy}" r="19" fill="${i===5?'#FCF0B0':'#EEF1FC'}"/>`
-      +kxFi(k).replace('<svg ',`<svg x="${cx-11}" y="${cyy-11}" width="22" height="22" style="color:${B}" `);
-    const ty=up?cyy-52:cyy+44;
-    s+=`<text x="${cx}" y="${ty}" text-anchor="middle" style="font:500 12.5px var(--sans);fill:#575D70">${a}</text><text x="${cx}" y="${ty+16}" text-anchor="middle" style="font:500 12.5px var(--sans);fill:#575D70">${b}</text>`;
-    s+=`<text x="${cx}" y="${up?cyy-84:cyy+84}" text-anchor="middle" style="font:700 10.5px var(--sans);letter-spacing:.12em;fill:${B}">0${i+1}</text>`;
-  });
-  const ex=x1+40, ey=Y(ex);
-  s+=`<path d="M${ex+6} ${ey+30} C ${ex+40} ${H-40}, ${ex-60} ${H-46}, ${W/2} ${H-46} S ${x0-60} ${H-50}, ${x0-24} ${Y(x0-40)+34}" fill="none" stroke="${B}" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#kffA)"/>`;
-  s+=`<text x="${W/2}" y="${H-16}" text-anchor="middle" style="font:italic 500 13px var(--sans);fill:${B}">…and again, at the next breakdown</text></svg>`;
-  return `<div class="kfx kfx-flow"><div class="kfx-a"><h3 class="kx-h3">A fragmented service ecosystem</h3>
-  <div class="kff"><div class="kff-in">${s}</div></div><p class="kff-hint">Scroll sideways →</p>
-  <p class="kx-frag-x"><b>No single home care service</b> manages the home end to end.</p></div></div>`;
+  const N='#253EAB',G='#8B867C',cx=500,cy=352;
+  const I={gig:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/>',nb:'<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c3 .2 5.5 2.4 5.5 5.5"/>',st:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',oem:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',soc:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/>',nri:'<circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/>',
+    ch:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',pay:'<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M13 8c2 0 2 5-2 5l4 4"/>',sup:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',mem:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>'};
+  const ic=(k,x,y,sz,col)=>`<g transform="translate(${x-sz/2} ${y-sz/2}) scale(${sz/24})" fill="none" stroke="${col}" stroke-width="${1.6*24/sz}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</g>`;
+  const T=(x,y,t,st)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-family:'Hanken Grotesk',sans-serif;${st}">${t}</text>`;
+  const P=[['gig',['On-demand','marketplaces'],'Urban Company, NoBroker','One-off repairs'],['nb',['Neighbourhood','networks'],'Local plumbers, maids','Quick fixes'],['st',['Staffing','agencies'],'Broomees, BookMyBai','Maids, cooks'],['oem',['Brand service','centres'],'LG, Bosch, Kent','Warranty repairs'],['soc',['Society','apps'],'MyGate, NoBrokerHood','Visitor access'],['nri',['Property','managers'],'Housewise, NoBroker','Tenants']];
+  const F=[['ch','Many','channels'],['pay','Split','payments'],['sup','Constant','follow-up'],['mem','No record','of past work']];
+  const R=268,r=84;
+  let s=`<svg viewBox="140 0 720 704" role="img" aria-label="A fragmented home care ecosystem. At the centre, the household, a self-manager or a remote family. Around it, a wall of friction: many channels, split payments, constant follow-up and no record of past work. Outside it, six kinds of players that each handle one piece: on-demand marketplaces for one-off repairs, neighbourhood networks for quick fixes, staffing agencies for maids and cooks, brand service centres for warranty repairs, society apps for visitor access, and property managers for tenants. No one manages the home end to end." style="display:block;width:100%;height:auto">`;
+  s+=`<defs><path id="kfwArc" d="M${cx-142} ${cy} A142 142 0 0 1 ${cx+142} ${cy}"/></defs>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#D9DCEA" stroke-width="1.2" stroke-dasharray="2 6"/>`;
+  P.forEach((_,i)=>{const a=(-90+i*60)*Math.PI/180,x1=cx+Math.cos(a)*165,y1=cy+Math.sin(a)*165,x2=cx+Math.cos(a)*(R-r),y2=cy+Math.sin(a)*(R-r);s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#C9CEEA" stroke-width="1.2"/>`;});
+  s+=`<circle cx="${cx}" cy="${cy}" r="165" fill="#F2F4FC" stroke="#C9CEEA" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="120" fill="none" stroke="#C9CEEA" stroke-width="1" stroke-dasharray="3 4"/>`;
+  s+=`<text style="font:700 11px 'Hanken Grotesk',sans-serif;letter-spacing:.18em;fill:${N}"><textPath href="#kfwArc" startOffset="50%" text-anchor="middle">THE WALL OF FRICTION</textPath></text>`;
+  F.forEach(([k,a1,a2],i)=>{const a=(-135+i*90+ (i>1?0:0))*Math.PI/180,ang=[-150,-30,30,150][i]*Math.PI/180,x=cx+Math.cos(ang)*120,y=cy+Math.sin(ang)*120;s+=`<circle cx="${x.toFixed(1)}" cy="${(y-6).toFixed(1)}" r="15" fill="#fff" stroke="${N}" stroke-width="1.2"/>`+ic(k,x,y-6,16,N)+T(x,y+24,a1,`font-size:11.5px;font-weight:600;fill:#1C1C1C`)+T(x,y+38,a2,`font-size:11.5px;fill:#55524B`);});
+  s+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#F9DE4A"/>`+ic('home',cx,cy-18,30,'#1C1C1C')+T(cx,cy+14,'The household','font-size:14px;font-weight:700;fill:#1C1C1C')+T(cx,cy+31,'self-manager or','font-size:11px;fill:#3A3A3A')+T(cx,cy+44,'remote family','font-size:11px;fill:#3A3A3A');
+  P.forEach(([k,nm,ex,tag],i)=>{const a=(-90+i*60)*Math.PI/180,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#fff" stroke="${N}" stroke-width="1.3"/>`+ic(k,x,y-44,20,N)+T(x,y-14,nm[0],'font-size:13.5px;font-weight:700;fill:#1C1C1C')+T(x,y+3,nm[1],'font-size:13.5px;font-weight:700;fill:#1C1C1C')+T(x,y+21,ex,`font-size:10.5px;fill:${G}`)+`<rect x="${(x-tag.length*3.3-10).toFixed(1)}" y="${(y+30).toFixed(1)}" width="${(tag.length*6.6+20).toFixed(1)}" height="18" rx="9" fill="#EEF1FB"/>`+T(x,y+43,tag,`font-size:10.5px;font-weight:600;fill:${N}`);});
+  s+=`</svg>`;
+  return `<div class="kfx kfx-flow"><div class="kfx-a"><h3 class="kx-h3">A fragmented home care ecosystem</h3>
+  <div class="kff kfe"><div class="kff-in">${s}</div></div><p class="kff-hint">Scroll sideways →</p>
+  <p class="kx-frag-x"><b>No single home care service</b> manages the home end to end. The household sits in the middle, coordinating all of them.</p></div></div>`;
 }
 
 /* Klockit · service core and periphery, and a compact business model */
