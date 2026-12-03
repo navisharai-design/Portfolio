@@ -15435,7 +15435,7 @@ function kzDD(){
   const arrow=(x,y,a)=>`<path d="M-6 -4.5L0 0L-6 4.5" fill="none" stroke="${KZ.mut}" stroke-width="1.4" transform="translate(${x} ${y}) rotate(${a})"/>`;
   const node=(x,label,dot,anchor)=>`<circle cx="${x}" cy="220" r="4.5" fill="${KZ.mut}"/>`;
   const C=KZ.mut;
-  let s=`<svg viewBox="0 0 1120 450" class="kx kz-dd" role="img" aria-label="Our process as a double diamond. From the problem, reactive care: discover through context, competitor teardown, survey and interviews; define through personas, needs triangulation, the worksheet and the brief, arriving at the core need. Then develop the care loop, blueprint, ecosystem and journey, and deliver the business model, market size, growth plan and pilot tests, arriving at the solution, Klockit.">`;
+  let s=`<svg viewBox="0 0 1120 450" class="kx kz-dd" role="img" aria-label="Our process as a double diamond. From the problem, reactive care: discover through context, competitor teardown, survey and interviews; define through personas, needs triangulation, the co-creation worksheet and the brief, arriving at the core need. Then develop the care loop, blueprint, ecosystem and journey, and deliver the business model, market size, growth plan and pilot tests, arriving at the solution, Klockit.">`;
   // labels
   s+=`<circle cx="22" cy="220" r="7" fill="${KZ.ink}"/>`+T(36,226,'Reactive care',`fill:${KZ.ink};font-size:17px;font-weight:600`);
   s+=`<rect x="508" y="211" width="18" height="18" fill="${KZ.c}"/>`+T(534,226,'Core need',`fill:${KZ.ink};font-size:17px;font-weight:600`);
@@ -15450,7 +15450,7 @@ function kzDD(){
   s+=`<path d="M818 40V400" stroke="${KZ.ln}" stroke-dasharray="4 5"/>`+T(806,226,'Develop',`fill:${KZ.mut};font-size:12px`,'end')+T(830,226,'Deliver',`fill:${KZ.mut};font-size:12px`);
   // pills
   s+=stack(222,[262,294,326,358],[['Desk research · market',''],['Competitor teardown','y'],['Survey · n = 25',''],['1:1 interviews · 15','']]);
-  s+=stack(420,[82,114,146,178],[['Personas',''],['Journey mapping',''],['Needs triangulation','c'],['Worksheet · brief','']]);
+  s+=stack(420,[82,114,146,178],[['Personas',''],['Journey mapping',''],['Needs triangulation','c'],['Co-creation worksheet · brief','']]);
   s+=stack(710,[272,304,336],[['How might we',''],['Care loop · blueprint','g'],['Ecosystem · journey','']]);
   s+=stack(908,[100,132,164],[['Business model',''],['Market size · growth','y'],['Pop-up testing','']]);
   // discipline tags
@@ -16315,10 +16315,10 @@ function klockitCaseHTML(){
   </section>
 
   <section class="kxs kl-f" id="kl-test">
-        <h3 class="kx-h3"><i class="kx-step">01</i>Alpha: where would a household spend 100 points?</h3>
-    <p class="kx-p">A one-page worksheet with a card set, to test whether foresight, trust and time really decide how a home is looked after.</p>
+        <h3 class="kx-h3"><i class="kx-step">01</i>Alpha: co-creating with households</h3>
+    <p class="kx-p">A co-creation worksheet with a card set: where would you spend 100 points on your home? Households mapped their own care, to test whether foresight, trust and time really decide how a home is looked after.</p>
     <div class="kx-sheet">
-      <figure class="kx-paper"><span class="kx-paper-u" aria-hidden="true"></span><img src="${IMG.kl_ws}" alt="The Klockit worksheet, What does your home ask of you?: allocate 100 points across home cards, sort how each is looked after and pick an archetype, then sort 18 services into must have, should have and don’t need"><figcaption>The worksheet, used with a separate physical card set.</figcaption></figure>
+      <figure class="kx-paper"><span class="kx-paper-u" aria-hidden="true"></span><img src="${IMG.kl_ws}" alt="The Klockit worksheet, What does your home ask of you?: allocate 100 points across home cards, sort how each is looked after and pick an archetype, then sort 18 services into must have, should have and don’t need"><figcaption>The co-creation worksheet, used with a separate physical card set.</figcaption></figure>
       <div class="kx-sheet-st">${[['01 · Allocate','100','points to spend across 23 cards: home systems, appliances and home care.'],['02 · Sort','5','ways a home gets looked after, from “I regularly take care of this” to “not sure”.'],['Archetypes','8','care personalities to pick from, from the Delayer to the Self-maintainer.'],['03 · Evaluate','18','services sorted into must have, should have and don’t need.']].map(([l,v,t])=>`<div><span>${l}</span><b>${v}</b><p>${t}</p></div>`).join('')}</div>
     </div>
     <h3 class="kx-h3"><i class="kx-step">02</i>Beta: one evening, a working service</h3>
@@ -16345,8 +16345,8 @@ function klockitCaseHTML(){
     ${kxGrowth()}
     <h3 class="kx-h3"><i class="kx-step">02</i>What we’d measure in a pilot <small class="kx-lab">Goals to test, not results</small></h3>
     <div class="kw-m">${[['Trust','Share of repairs approved remotely with no dispute over price'],['Retention','Share of care plans renewed after a year'],['Conversion','Share of quick fixes that become a free audit, and audits that become a plan'],['Price','What households will pay for a plan, and for how much of the home'],['Experts','Earnings per day, and how many experts stay after three months']].map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
-    <h3 class="kx-h3"><i class="kx-step">03</i>What we test next</h3>
-    <div class="kn-cd kxe-cd">${[['Households','Card-sort worksheet: where would you spend 100 points?','Done'],['Technicians','Walk a technician through a visit: what would make their advice trusted?','Next'],['Audit tools','Trial the kit on real homes: accuracy, time per audit, cost per kit','Next'],['Housing societies','Gate pass and audit timing with an RWA','Next']].map(([w,a,st])=>`<div><span class="kn-k">${w}</span><p>${a}</p><span class="kn-st ${st==='Done'?'ok':''}">${st}</span></div>`).join('')}</div>
+    <h3 class="kx-h3"><i class="kx-step">03</i>What we co-create next</h3>
+    <div class="kn-cd kxe-cd">${[['Households','Card-sort worksheet: where would you spend 100 points?','Done'],['Technicians','Walk a technician through a visit: what would make their advice trusted?','Next'],['Audit tools','Trial the kit with technicians on real homes: accuracy, time per audit, cost per kit','Next'],['Housing societies','Gate pass and audit timing with an RWA','Next']].map(([w,a,st])=>`<div><span class="kn-k">${w}</span><p>${a}</p><span class="kn-st ${st==='Done'?'ok':''}">${st}</span></div>`).join('')}</div>
   </section>
 
   <section class="kxs kl-f" id="kl-learn">
