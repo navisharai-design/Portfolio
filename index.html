@@ -2730,6 +2730,24 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l.a b,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l.z b{color:#253EAB!important}
 @media (max-width:700px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-v{aspect-ratio:auto;display:grid;gap:10px;counter-reset:k}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-s{display:none}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l{position:static;transform:none;width:auto;text-align:left;padding:12px 14px;border:1px solid #E3E5F3;border-radius:10px!important;background:#fff}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l.a,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l.z{background:#F4F5FC;border-color:#C9CEEA}}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-v{aspect-ratio:1100/436!important}@media (max-width:700px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-v{aspect-ratio:auto!important}}
+
+/* Klockit path: hover offerings */
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l{padding-top:8.2%;cursor:default;outline:none;z-index:1}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:hover,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:focus{z-index:5}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:hover b,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:focus b{color:#253EAB!important;text-decoration:underline;text-underline-offset:3px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-pop{position:absolute;left:50%;bottom:calc(100% - 8.2%*0 + 4px);width:250px;margin-left:-125px;padding:12px 14px;background:#fff;border:1px solid #C9CEEA;border-radius:12px!important;box-shadow:0 14px 34px rgba(30,40,110,.14);text-align:left;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l.dn .kph-pop{bottom:auto;top:calc(100% + 8px)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:not(.dn) .kph-pop{bottom:calc(100% - 7.5vw*0 - 0px)}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:hover .kph-pop,html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:focus .kph-pop{opacity:1;visibility:visible;transform:none}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-pop p{margin:0 0 6px!important;font:700 10px/1.2 'Hanken Grotesk',sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#253EAB!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-pop ul{list-style:none;margin:0!important;padding:0!important;display:grid;gap:5px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-pop li{position:relative;margin:0!important;padding-left:14px;font-size:12.5px!important;line-height:1.4!important;color:#3A3A3A!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-pop li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%!important;background:#253EAB}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-hint{margin-left:10px;font:italic 500 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:0;text-transform:none;color:#8B867C}
+@media (max-width:700px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l{padding-top:12px!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-pop{position:static;width:auto;margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px dashed #D9DCEF;border-radius:0!important;box-shadow:none;opacity:1;visibility:visible;transform:none}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-hint{display:none}}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:first-of-type .kph-pop{left:0;margin-left:0}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kph-l:last-of-type .kph-pop{left:auto;right:0;margin-left:0}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .ksc-l{white-space:normal}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14662,13 +14680,18 @@ function kxPath(){
   const tile=(x,y,f)=>{const on=f>0,top=on?'#5B67E0':'#fff',l=on?'#3B47C4':'#F1F2FB',r=on?'#2F3AAE':'#E6E8F7',st=on?'#2E37A0':L,da='';
     return `<g stroke="${st}" stroke-width="1.4" stroke-linejoin="round"${da}><path d="M${x-A} ${y}L${x} ${y+B}L${x} ${y+B+T}L${x-A} ${y+T}Z" fill="${l}"/><path d="M${x} ${y+B}L${x+A} ${y}L${x+A} ${y+T}L${x} ${y+B+T}Z" fill="${r}"/><path d="M${x} ${y-B}L${x+A} ${y}L${x} ${y+B}L${x-A} ${y}Z" fill="${top}"/></g><ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="none" stroke="${on?'#fff':L}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.8" fill="${on?'#fff':L}"/>`;};
   const card=(x,y,k)=>`<g transform="translate(${x} ${y}) matrix(1 -.5 0 1 0 0)"><rect x="0" y="0" width="40" height="30" rx="5" fill="#fff" stroke="${L}" stroke-width="1.3"/><rect x="3" y="3" width="40" height="30" rx="5" fill="#F4F5FC" stroke="${L}" stroke-width="1.1" transform="translate(-3 -3)" opacity="0"/><g transform="translate(10 5) scale(.83)" fill="none" stroke="${L}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</g></g>`;
+  const O=[['AC, RO, geyser and inverter repairs','A published rate card before booking','Verified expert, readings first','90-day work warranty'],
+    ['20 checks across water, power, walls and appliances','Measured readings, not opinions','Flags reviewed by a senior expert','Same visit, 20–30 minutes'],
+    ['A score out of 100, by system','Critical, preventive and healthy tags','Photo proof for every flag','Asset and warranty vault, within 24 hours'],
+    ['Longevity: ₹29,999 a year','Steward: ₹8,499 a quarter, for remote families','Visits booked from the report','Today’s repair fee credited if they upgrade in 7 days'],
+    ['Plumbing, electrical, seepage and structure','Cleaning, security and society dues','Brand appliances coordinated, not repaired','One home manager for everything']];
   let svg=`<svg class="kph-s" viewBox="0 0 1100 436" aria-hidden="true">`;
   P.forEach(([k],i)=>{const x=X[i],y=Y[i];svg+=`<path d="M${x-74} ${y-58}V${y-36}Q${x-74} ${y-30} ${x-68} ${y-27}L${x-46} ${y-16}" fill="none" stroke="${L}" stroke-width="1.2" stroke-dasharray="3 3"/>`+card(x-94,y-74,k);});
   P.forEach((_,i)=>svg+=tile(X[i],Y[i],P[i][3]));
   for(let i=0;i<4;i++){const x1=X[i],y1=Y[i],x2=X[i+1],y2=Y[i+1];svg+=`<path d="M${x1} ${y1}V${y1-44}L${x2} ${y2-44}V${y2}" fill="none" stroke="${L}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${x2}" cy="${y2}" r="2.6" fill="${L}"/>`;}
   svg+=`</svg>`;
-  const lab=P.map(([k,t,d,f],i)=>`<div class="kph-l${f===1?' a':''}${f===2?' z':''}" style="left:${(X[i]/11).toFixed(2)}%;top:${((Y[i]+50)/4.36).toFixed(2)}%"><span>0${i+1}</span><b>${t}</b><small>${d}</small></div>`).join('');
-  return `<div class="kph"><p class="ksc-l">From one fix to the whole home <small>Proposed</small></p>
+  const lab=P.map(([k,t,d,f],i)=>`<div class="kph-l${f===1?' a':''}${f===2?' z':''}${i>1?' dn':''}" tabindex="0" style="left:${(X[i]/11).toFixed(2)}%;top:${((Y[i]-36)/4.36).toFixed(2)}%"><span>0${i+1}</span><b>${t}</b><small>${d}</small><div class="kph-pop"><p>What’s offered</p><ul>${O[i].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+  return `<div class="kph"><p class="ksc-l">From one fix to the whole home <small>Proposed</small><em class="kph-hint">Hover a stage for its offerings</em></p>
     <div class="kph-v" role="img" aria-label="Klockit's path in five steps: reactive service, appliance fix and maintenance, as the easy way in; a free home audit offered on the same visit; a home health report scored across the home's systems; an annual plan booked from the report; and whole home management as the plan extends to every system.">${svg}${lab}</div></div>`;
 }
 function kxScope(){
