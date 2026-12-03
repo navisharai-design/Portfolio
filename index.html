@@ -3145,6 +3145,8 @@ html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-roles
 html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role .kn-tm li{display:flex;align-items:center;gap:12px;margin:0!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role .kn-tm li::marker{content:none}
 html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role .kn-tm li i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%!important;background:#fff;color:#253EAB;font:700 11px/1 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.04em;border:1px solid #DAD8E8}
+
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kxl{margin-top:10px!important;padding:12px 18px!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -16331,12 +16333,12 @@ function klockitCaseHTML(){
     <details class="kx-more"><summary>See the pop-up kit</summary>${kxKit()}</details>
     <h3 class="kx-h3"><i class="kx-step">03</i>What visitors said</h3>
     <div class="ke-pair">
-      ${[['100','%','Agreed to a health report and an annual maintenance plan',100,'',['0%','100%']],['4.5','/5','Average rating',87.5,'k',['1','5']]].map(([n,u,t,v,c,ax])=>`<div class="ke-big ${c}"><b>${n}<small>${u}</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div><p>${t}</p></div>`).join('')}
+      ${[['100','%','Said they would get a health report and an annual maintenance plan',100,'',['0%','100%']],['4.5','/5','Average rating',87.5,'k',['1','5']]].map(([n,u,t,v,c,ax])=>`<div class="ke-big ${c}"><b>${n}<small>${u}</small></b><div class="ke-g"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div><p>${t}</p></div>`).join('')}
     </div>
     <div class="ke-four ke-three ke-two">
       ${[['90','%','Customer satisfaction (CSAT): 9 of 10 rated 4 or 5',90,['0%','100%']],['5.5','','Benefits each person valued, on average',null,null]].map(([n,u,t,v,ax])=>`<div class="ke-s"><b>${n}<small>${u}</small></b>${v!=null?`<div class="ke-g sm"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div>`:'<div class="ke-g sm ke-none"></div><div class="ke-ax"><span>count, no fixed scale</span></div>'}<p>${t}</p></div>`).join('')}
     </div>
-    <p class="kx-src">From a paid service prototype with 10 participants over one evening, so read these as signals.</p>
+    <p class="kx-src">From a paid service prototype with 10 participants over one evening, so read these as signals. A laptop stood in for the home: it tested the service flow and whether people would pay, not home care itself, and “said they would” is intent, not a sign-up.</p>
     <div class="kxl"><b>Not tested yet</b><p><span>Plan price</span>People paid for the pop-up, but no yearly plan price was tested.</p><p><span>Audit tools</span>Which meters the expert carries, how accurate they are and how long readings take still need research.</p></div>
   </section>
 
