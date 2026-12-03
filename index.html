@@ -3100,6 +3100,11 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbx-split b{font-weight:700}
 
 @media (min-width:861px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-sec > .kbx{margin-top:16px!important;margin-bottom:20px!important;padding-top:22px!important;padding-bottom:22px!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbx-facts{margin-bottom:16px!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbx-facts>div{padding:12px 14px!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kbx-split{margin:-6px 0 16px}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-sec > .kx-beta{margin-top:0!important;margin-bottom:16px!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-sec > .kx-beta img{max-height:230px}}
+
+/* tighter gap between the case breadcrumb and the title, all projects */
+html body #page#page#page#page#page#page#page#page#page#page #pContent .sh-head > .sh-h1,html body #page#page#page#page#page#page#page#page#page#page #pContent .sh-head > .sh-h1row{margin-top:clamp(20px,2.6vw,36px)!important}
+/* "In short" centred on the case area, like the diagrams */
+@media (min-width:861px){html body #page#page#page#page#page#page#page#page#page#page #pContent article.kx .kx-sec > .kl-ctx-c{margin-left:auto!important;margin-right:auto!important;width:auto!important;max-width:860px!important;align-self:center}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -16109,9 +16114,9 @@ function kxGrowth(){
 /* ===== Klockit · added evidence and depth ===== */
 
 function knRole(){
-  return `<div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Service blueprint and the two plans','Pop-up service kit and the visit flow','Research synthesis: insights and needs'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  return `<div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Research plan and synthesis','Strategy and branding','Design process and service flow','Service blueprint and the two plans','Pop-up service kit','Documentation'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">I supported</span><ul>${['Interviews and the survey','App prototype','Business model'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
-  <div><span class="kn-k">Team</span><p>Team project</p></div></div>`;
+  <div><span class="kn-k">Team</span><p>Avni Joshi, Navisha Rai, Sowmya J</p></div></div>`;
 }
 function knVoices(){
   const Q=[['A real quote about a breakdown that could have been caught early','Participant, age, city'],['A real quote about not trusting a technician’s advice','Participant, age, city'],['A real quote about managing a parent’s home from afar','Participant, age, city']];
