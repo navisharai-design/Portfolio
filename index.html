@@ -14721,7 +14721,7 @@ function kxPricing(){
   const T=[
     ['Convert','Free home audit','Free','Start pay-per-use with Instant, then a free audit on the same visit.',''],
     ['For self-managers','Annual Longevity plan','Yearly','Paid once a year. Cancel any time: no lock-in.','on'],
-    ['For remote caretakers','Quarterly Steward plan','₹8,499<small>/quarter</small>','Paid every three months. Pause or cancel any time: no lock-in.','']];
+    ['For remote caretakers','Quarterly Steward plan','Quarterly','Paid every three months. Pause or cancel any time: no lock-in.','']];
   return `<div class="kpr">${T.map(([k,n,p,d,c],i)=>`<div class="kpr-c ${c}"><span>${String(i+1).padStart(2,'0')} · ${k}</span><b>${n}</b><em>${p}</em><p>${d}</p></div>`).join('<i class="kpr-a" aria-hidden="true">→</i>')}</div>`;
 }
 function kxBlueprint(){
