@@ -14624,9 +14624,9 @@ function kxPersonas(){
   const I={p:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',b:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',v:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',bio:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',pain:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/>',need:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'};
   const ic=k=>`<i class="kp2-i"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg></i>`;
   const P=[
-    ['assets/kl-p-homeowner.webp','The time-poor homeowner','Care without the interruptions',[['b','Behaviour','Delegates tasks, and forgets schedules'],['v','Values','Convenience']],
+    ['assets/kl-p-homeowner.webp','The time-poor homeowner','Fixed without taking a day off',[['b','Behaviour','Delegates tasks, and forgets schedules'],['v','Values','Convenience']],
       'Wants home maintenance to happen without interrupting daily routines.',['Takes time off to wait for a visit','Agrees to a repair without knowing if it was needed'],['Visits scheduled for them','Nothing to remember','One app for the home']],
-    [IMG.kl_p_aditi,'The remote caretaker','Care from a distance',[['b','Behaviour','Coordinates remotely, and needs proof of service'],['v','Values','Trust and reassurance']],
+    [IMG.kl_p_aditi,'The remote caretaker','Done right, even from afar',[['b','Behaviour','Coordinates remotely, and needs proof of service'],['v','Values','Trust and reassurance']],
       'Looks after a home from afar: a parent’s home in another city, or an NRI’s flat back in India.',['Can’t see how bad a problem is','Can’t be there when a stranger visits the home'],['Proof of every visit','Updates from afar','One trusted provider']]];
   const ul=a=>`<ul class="kp2-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<div class="kp2">${P.map(([img,n,tag,facts,bio,pain,need],i)=>`<article class="kp2-c${i?' a':''}">
@@ -15585,7 +15585,7 @@ function kvTriSol(){
   const F="font-family:'Hanken Grotesk',Helvetica Neue,Arial,sans-serif";
   const I=[sc(A,.46),sc(B,.46),sc(C,.46)];
   const box=(cx,y,n,need,sol,c,tc,sub)=>`<g><rect x="${cx-220}" y="${y}" width="440" height="92" fill="#fff" stroke="${c==='#F9DE4A'?'#C9A80A':c}" stroke-width="1.4"/><rect x="${cx-220}" y="${y}" width="54" height="92" fill="${c}"/><text x="${cx-193}" y="${y+52}" text-anchor="middle" style="${F};font-size:17px;font-weight:700;fill:${tc}">${n}</text><text x="${cx-151}" y="${y+28}" style="${F};font-size:13.5px;font-weight:700;letter-spacing:.12em;fill:#8B867C">${need.toUpperCase()}</text><text x="${cx-151}" y="${y+55}" style="${F};font-size:19px;font-weight:700;fill:#1C1C1C">${sol}</text><text x="${cx-151}" y="${y+77}" style="${F};font-size:15px;fill:#55524B">${sub}</text></g>`;
-  return `<div class="kvt kvt-sol"><svg class="kvt-svg" viewBox="-40 0 1080 700" role="img" aria-label="How Klockit answers each need. Foresight: a Health Report and Home Passport, care that is ahead of time. Trust: measured checks and verified experts, care that is trusted. Convenience: care that is handled. Together they deliver peace of mind.">
+  return `<div class="kvt kvt-sol"><svg class="kvt-svg" viewBox="-40 0 1080 700" role="img" aria-label="How Klockit answers each need. Foresight: a Health Report and Home Passport, so problems are caught before they fail. Trust: measured checks and verified experts, care that is trusted. Convenience: booked and handled for you. Together they deliver peace of mind.">
     <defs><radialGradient id="kvsG" cx="50%" cy="60%" r="42%"><stop offset="0" stop-color="#253EAB" stop-opacity=".2"/><stop offset=".6" stop-color="#253EAB" stop-opacity=".06"/><stop offset="1" stop-color="#253EAB" stop-opacity="0"/></radialGradient>
       <marker id="kvsAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#253EAB"/></marker></defs>
     <path d="M${pt(A)}L${pt(B)}L${pt(C)}Z" fill="url(#kvsG)" stroke="#253EAB" stroke-width="1.2" stroke-dasharray="3 4"/>
@@ -15593,9 +15593,9 @@ function kvTriSol(){
     <path d="M${pt(I[0])}L${pt(I[1])}L${pt(I[2])}Z" fill="#253EAB"/>
     <text x="${G[0]}" y="${f(G[1]+4)}" text-anchor="middle" style="${F};font-size:13px;font-weight:700;letter-spacing:.16em;fill:#F9DE4A">KLOCKIT DELIVERS</text>
     <text x="${G[0]}" y="${f(G[1]+34)}" text-anchor="middle" style="${F};font-size:26px;font-weight:700;fill:#fff">Peace of mind</text>
-    ${box(500,20,'01','Foresight','Health Report + Home Passport','#253EAB','#fff','Care that’s ahead of time')}
-    ${box(190,590,'03','Convenience','Care that’s handled','#F9DE4A','#1C1C1C','')}
-    ${box(810,590,'02','Trust','Measured checks + verified experts','#528B60','#fff','Care that’s trusted')}
+    ${box(500,20,'01','Foresight','Health Report + Home Passport','#253EAB','#fff','Problems caught before they fail')}
+    ${box(190,590,'03','Convenience','Booked and handled for you','#F9DE4A','#1C1C1C','')}
+    ${box(810,590,'02','Trust','Measured checks + verified experts','#528B60','#fff','Work you can verify')}
   </svg></div>`;
 }
 function kvTriSvg(){
@@ -15626,14 +15626,14 @@ function kvTriSvg(){
     <text x="${G[0]}" y="${f(G[1]+28)}" text-anchor="middle" style="${F};font-size:21px;font-weight:700;fill:#fff">Peace of mind</text>
     ${lab(B,A,.76,16,['JOB','Keep the home running'],'#253EAB')}${lab(A,C,.24,16,['PAIN','No early warning'],'#253EAB')}
     ${lab(A,C,.76,16,['JOB','Know the work is right'],'#3F7A4E')}${lab(C,B,.24,20,['PAIN','An unreliable process'],'#3F7A4E')}
-    ${lab(C,B,.76,20,['JOB','Care without chasing'],'#9A7B00')}${lab(B,A,.24,16,['PAIN','Effort outweighs urgency'],'#9A7B00')}
+    ${lab(C,B,.76,20,['JOB','Get help without chasing'],'#9A7B00')}${lab(B,A,.24,16,['PAIN','Effort outweighs urgency'],'#9A7B00')}
     ${box(395,40,'01','Foresight','#253EAB','#fff')}
     ${box(770,592,'02','Trust','#528B60','#fff')}
     ${box(20,592,'03','Convenience','#F9DE4A','#1C1C1C')}
   </svg>`;
 }
 function kvNeedFlow(){
-  const V=[['f','Foresight','Keep the home running','No early warning'],['c','Convenience','Care without chasing','Effort outweighs urgency'],['t','Trust','Know the work is right','An unreliable process']];
+  const V=[['f','Foresight','Keep the home running','No early warning'],['c','Convenience','Get help without chasing','Effort outweighs urgency'],['t','Trust','Know the work is right','An unreliable process']];
   return `${kvTriSvg()}<div class="kv-tri" role="img" aria-label="Needs triangulation. Three needs, foresight, convenience and trust, each from a job and a pain, hold up the core need: peace of mind.">
     <svg class="kv-tri-s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L17 84H83Z"/><path class="sp" d="M50 14L50 50M17 84L50 50M83 84L50 50"/></svg>
     ${V.map(([k,n,job,pain])=>`<div class="kv-tv ${k}"><b><i></i>${n}</b><p><em>Job</em>${job}</p><p><em>Pain</em>${pain}</p></div>`).join('')}
@@ -15642,14 +15642,14 @@ function kvNeedFlow(){
 }
 function kvNeedTable(){
   const R=[
-    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Trust deficit · Mental load · 68% manage it alone','ahead of time','Home Passport + Health Report','Health, risk and the next check, plus one record of every fix, filter and warranty, in place of scattered WhatsApp updates'],
-    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Payer isn’t the resident · Trust deficit · 48% say trust is hardest','trusted','Measured checks + verified experts','Readings before and after every fix. Owners away from home approve extra work and get proof from afar'],
-    ['c','Convenience','Care without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Payer isn’t the resident · Mental load · 53% want it for parents','handled','Auto-booked visits + family updates','Confirm the slot, or do nothing. Parents need no app: a call or WhatsApp, and a code at the door. One care desk, no vendors to chase']];
+    ['f','Foresight','Keep the home running','No early warning','Nobody notices until it forces itself into view.','Trust deficit · Mental load · 68% manage it alone','Problems caught early','Home Passport + Health Report','Health, risk and the next check, plus one record of every fix, filter and warranty, in place of scattered WhatsApp updates'],
+    ['t','Trust','Know the work is right','An unreliable process','Is this repair really needed, or is someone selling?','Payer isn’t the resident · Trust deficit · 48% say trust is hardest','Work you can verify','Measured checks + verified experts','Readings before and after every fix. Owners away from home approve extra work and get proof from afar'],
+    ['c','Convenience','Get help without chasing','Effort outweighs urgency','Every extra step is a reason to live with it a little longer.','Payer isn’t the resident · Mental load · 53% want it for parents','Nothing to chase','Auto-booked visits + family updates','Confirm the slot, or do nothing. Parents need no app: a call or WhatsApp, and a code at the door. One care desk, no vendors to chase']];
   return `<div class="kv-nf">
     <div class="kv-nf-h"><span>Need</span><span>They want</span><span>Klockit’s answer</span></div>
     ${R.map(([k,n,job,pain,q,src,want,feat,d])=>`<div class="kv-nf-r ${k}">
       <div class="kv-nf-n"><i></i><b>${n}</b></div>
-      <div class="kv-nf-w"><span>Care that’s</span><b>${want}</b></div>
+      <div class="kv-nf-w"><b>${want}</b></div>
       <div class="kv-nf-f"><b>${feat}</b><p>${d}</p></div>
     </div>`).join('')}
   </div>`;
@@ -16177,7 +16177,6 @@ function klockitCaseHTML(){
   <section class="kxs kl-f" id="kl-klockit">
     
     <div class="kl-what-logo"><img src="${IMG.kl_logo_k}" alt="Klockit"></div>
-    <h3 class="kl-what-h">Putting the care in home care.</h3>
     <h3 class="kx-h3"><i class="kx-step">01</i>How Klockit answers each need</h3>
     ${kvTriSol()}
     <div class="kvt-sol-m">${kvNeedTable()}</div>
