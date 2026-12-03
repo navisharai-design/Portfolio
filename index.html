@@ -14264,7 +14264,6 @@ function kxFleetStd(){
     <div class="kfl-a"><p class="kfl-k">Standardising the audit</p>
       <div class="kfl-dd">${A.map(([a,t,items],i)=>`<details${i===0?' open':''}><summary><span>${a}</span><b>${t}</b><small>${items.length} checks</small></summary><ul>${items.map(x=>`<li><i aria-hidden="true">✓</i>${x}</li>`).join('')}</ul></details>`).join('')}</div></div>
     <div class="kfl-t"><p class="kfl-k">Trust at the door</p>
-      <p class="kfl-h">Before anyone arrives, both the owner and the person at home see who is coming and why they can be trusted.</p>
       <div class="kfl-card" role="img" aria-label="Illustrative verified expert card: photo, full name Arjun K., Klockit ID KLK-0418; Aadhaar e-KYC verified, police clearance valid till March 2027, skill-tested by a Klockit lead engineer; 140 plus jobs completed with a 4.9 internal quality score; supervised remotely by the Klockit care desk.">
         <div class="kfl-id"><span class="kfl-av" aria-hidden="true">AK</span><div><b>Arjun K.</b><small>Klockit ID · KLK-0418</small></div><em>Verified expert</em></div>
         <ul>${V.map(([v,d])=>`<li><i aria-hidden="true">✓</i><span><b>${v}</b>${d}</span></li>`).join('')}</ul>
