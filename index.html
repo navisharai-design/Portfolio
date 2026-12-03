@@ -2841,6 +2841,8 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .khl-band .khl{margin-left:auto!important;margin-right:auto!important}
 @keyframes kmxFlow{to{stroke-dashoffset:-16}}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kmx2-flow{animation:kmxFlow .8s linear infinite}@media (prefers-reduced-motion:reduce){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kmx2-flow{animation:none}}
 @keyframes kvtFlow{to{stroke-dashoffset:-18}}html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kvt-flow{fill:none;stroke:#253EAB;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round;animation:kvtFlow .9s linear infinite;opacity:.85}@media (prefers-reduced-motion:reduce){html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kvt-flow{animation:none}}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvt-sol{max-width:860px;margin:0 auto}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvt-sol .kvt-svg{display:block;width:100%;height:auto;overflow:visible}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvt-sol-m{display:none}@media (max-width:700px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvt-sol{display:none}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvt-sol-m{display:block}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -15275,6 +15277,25 @@ function kvState(){
     </ol>
   </figure>`;
 }
+function kvTriSol(){
+  const A=[500,150],B=[200,560],C=[800,560],G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+  const sc=(P,k)=>[G[0]+k*(P[0]-G[0]),G[1]+k*(P[1]-G[1])], f=v=>v.toFixed(1), pt=P=>f(P[0])+' '+f(P[1]);
+  const F="font-family:'Hanken Grotesk',Helvetica Neue,Arial,sans-serif";
+  const I=[sc(A,.46),sc(B,.46),sc(C,.46)];
+  const box=(cx,y,n,need,sol,c,tc,sub)=>`<g><rect x="${cx-170}" y="${y}" width="340" height="74" fill="#fff" stroke="${c==='#F9DE4A'?'#C9A80A':c}" stroke-width="1.4"/><rect x="${cx-170}" y="${y}" width="44" height="74" fill="${c}"/><text x="${cx-148}" y="${y+42}" text-anchor="middle" style="${F};font-size:14px;font-weight:700;fill:${tc}">${n}</text><text x="${cx-112}" y="${y+24}" style="${F};font-size:11px;font-weight:700;letter-spacing:.12em;fill:#8B867C">${need.toUpperCase()}</text><text x="${cx-112}" y="${y+45}" style="${F};font-size:15px;font-weight:700;fill:#1C1C1C">${sol}</text><text x="${cx-112}" y="${y+63}" style="${F};font-size:12px;fill:#55524B">${sub}</text></g>`;
+  return `<div class="kvt kvt-sol"><svg class="kvt-svg" viewBox="0 0 1000 700" role="img" aria-label="How Klockit answers each need. Foresight: Home Passport and Health Report, care that is ahead of time. Trust: measured checks and verified experts, care that is trusted. Convenience: auto-booked visits and family updates, care that is handled. Together they deliver peace of mind.">
+    <defs><radialGradient id="kvsG" cx="50%" cy="60%" r="42%"><stop offset="0" stop-color="#253EAB" stop-opacity=".2"/><stop offset=".6" stop-color="#253EAB" stop-opacity=".06"/><stop offset="1" stop-color="#253EAB" stop-opacity="0"/></radialGradient>
+      <marker id="kvsAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#253EAB"/></marker></defs>
+    <path d="M${pt(A)}L${pt(B)}L${pt(C)}Z" fill="url(#kvsG)" stroke="#253EAB" stroke-width="1.2" stroke-dasharray="3 4"/>
+    ${[A,B,C].map(P=>`<path d="M${pt(sc(P,.9))}L${pt(sc(P,.53))}" class="kvt-flow" marker-end="url(#kvsAr)"/>`).join('')}
+    <path d="M${pt(I[0])}L${pt(I[1])}L${pt(I[2])}Z" fill="#253EAB"/>
+    <text x="${G[0]}" y="${f(G[1]+4)}" text-anchor="middle" style="${F};font-size:10.5px;font-weight:700;letter-spacing:.16em;fill:#F9DE4A">KLOCKIT DELIVERS</text>
+    <text x="${G[0]}" y="${f(G[1]+30)}" text-anchor="middle" style="${F};font-size:21px;font-weight:700;fill:#fff">Peace of mind</text>
+    ${box(500,40,'01','Foresight','Home Passport + Health Report','#253EAB','#fff','Care that’s ahead of time')}
+    ${box(170,590,'03','Convenience','Auto-booked visits + updates','#F9DE4A','#1C1C1C','Care that’s handled')}
+    ${box(830,590,'02','Trust','Measured checks + verified experts','#528B60','#fff','Care that’s trusted')}
+  </svg></div>`;
+}
 function kvTriSvg(){
   const A=[500,130],B=[190,560],C=[810,560],G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
   const sc=(P,k)=>[G[0]+k*(P[0]-G[0]),G[1]+k*(P[1]-G[1])], f=v=>v.toFixed(1), pt=P=>f(P[0])+' '+f(P[1]);
@@ -15854,7 +15875,8 @@ function klockitCaseHTML(){
     <div class="kl-what-logo"><img src="${IMG.kl_logo_k}" alt="Klockit"></div>
     <h3 class="kl-what-h">Putting the care in home care.</h3>
     <h3 class="kx-h3"><i class="kx-step">01</i>How Klockit answers each need</h3>
-    ${kvNeedTable()}
+    ${kvTriSol()}
+    <div class="kvt-sol-m">${kvNeedTable()}</div>
     <h3 class="kx-h3"><i class="kx-step">02</i>Two plans, one service core</h3>
     ${kvPlans()}
     ${kxIntroducing()}
