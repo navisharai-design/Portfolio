@@ -3138,6 +3138,24 @@ html body #page#page#page#page#page#page#page#page#page#page #pContent article .
 html body #page#page#page#page#page#page#page#page#page#page #pContent article .kpc .kpc-a .kpj-n{background:#253EAB!important;border-color:#253EAB!important;color:#fff!important}
 
 html body #page#page#page#page#page#page#page#page#page#page #pContent article .kpc-ac{z-index:2}html body #page#page#page#page#page#page#page#page#page#page #pContent article .kpc-h{z-index:3}html body #page#page#page#page#page#page#page#page#page#page #pContent article .kpc-r{z-index:4}
+
+/* role strip: clean, editorial */
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role{display:grid!important;grid-template-columns:1.25fr 1fr .9fr!important;gap:0!important;border-top:1px solid #1C1C1C;border-bottom:1px solid #E3E1DA}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div{background:none!important;border:0!important;border-radius:0!important;padding:22px 28px 26px!important;box-shadow:none!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div+div{border-left:1px solid #E3E1DA!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div:first-child{padding-left:0!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role .kn-k{display:block;margin:0 0 14px!important;font:700 11px/1.2 'Hanken Grotesk',sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;color:#253EAB!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role ul{list-style:none!important;margin:0!important;padding:0!important;counter-reset:kr}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role ul li{position:relative;margin:0!important;padding:7px 0 7px 30px!important;font:400 15.5px/1.35 'Hanken Grotesk',sans-serif!important;color:#1C1C1C!important;border-bottom:1px dashed #ECEAE3}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role ul li:last-child{border-bottom:0}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role ul li::marker{content:none}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div:not(:last-child) ul li::before{counter-increment:kr;content:counter(kr,decimal-leading-zero);position:absolute;left:0;top:9px;font:600 11px/1.3 ui-monospace,Menlo,monospace;color:#9A958A}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div:first-child ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div:first-child ul li:nth-last-child(2){border-bottom:0}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role .kn-tm li{display:flex;align-items:center;gap:12px;padding-left:0!important;border-bottom:0!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role .kn-tm li i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%!important;background:#F2F4FC;color:#253EAB;font:700 11px/1 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.04em}
+@media (max-width:900px){html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role{grid-template-columns:minmax(0,1fr)!important}html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div{padding:20px 0!important}html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div+div{border-left:0!important;border-top:1px solid #E3E1DA!important}}
+@media (max-width:520px){html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div:first-child ul{grid-template-columns:minmax(0,1fr)}html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role>div:first-child ul li:nth-last-child(2){border-bottom:1px dashed #ECEAE3}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -16149,7 +16167,7 @@ function kxGrowth(){
 function knRole(){
   return `<div class="kn-role"><div><span class="kn-k">I led</span><ul>${['Research plan and synthesis','Strategy and branding','Design process and service flow','Service blueprint and the two plans','Pop-up service kit','Documentation'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><span class="kn-k">I supported</span><ul>${['Interviews and the survey','App prototype','Business model'].map(t=>`<li>${t}</li>`).join('')}</ul></div>
-  <div><span class="kn-k">Team</span><p>Avni Joshi, Navisha Rai, Sowmya J</p></div></div>`;
+  <div><span class="kn-k">Team</span><ul class="kn-tm">${[['AJ','Avni Joshi'],['NR','Navisha Rai'],['SJ','Sowmya J']].map(([i,n])=>`<li><i>${i}</i>${n}</li>`).join('')}</ul></div></div>`;
 }
 function knVoices(){
   const Q=[['A real quote about a breakdown that could have been caught early','Participant, age, city'],['A real quote about not trusting a technician’s advice','Participant, age, city'],['A real quote about managing a parent’s home from afar','Participant, age, city']];
