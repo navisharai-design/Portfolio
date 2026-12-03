@@ -2768,6 +2768,18 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-more[open] > summary{margin-bottom:18px}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta img{width:100%!important;height:clamp(200px,20vw,280px)!important;object-fit:cover}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:12px!important;height:auto!important}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta figure{grid-column:auto!important;grid-row:auto!important;height:auto!important;margin:0!important}@media (max-width:700px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kx-beta{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Klockit ecosystem: map left, number right */
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe .kff-in{margin:0!important;max-width:640px!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-side{padding-left:clamp(16px,2.4vw,32px);border-left:2px solid #253EAB}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-n{margin:0!important;font:800 clamp(56px,7vw,96px)/1 'Hanken Grotesk',sans-serif!important;letter-spacing:-.03em;color:#253EAB!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-n small{font-size:.45em;font-weight:700;margin-left:2px}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-t{margin:10px 0 0!important;font-size:16px!important;line-height:1.45!important;color:#1C1C1C!important;max-width:28ch}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-x{margin:22px 0 0!important;padding-top:16px;border-top:1px solid #E6E1D6;font-size:14.5px!important;line-height:1.5!important;color:#55524B!important;max-width:30ch}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-x b{color:#253EAB}
+@media (max-width:860px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-row{grid-template-columns:minmax(0,1fr)}html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-side{order:-1}}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent article.kx .kfe-n small{font:700 clamp(28px,3.2vw,44px)/1 'Hanken Grotesk',sans-serif!important;color:#253EAB!important;vertical-align:top;margin-left:4px}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -15098,8 +15110,8 @@ function kxFrag(){
     s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#fff" stroke="${N}" stroke-width="1.3"/>`+ic(k,x,y-44,20,N)+T(x,y-14,nm[0],'font-size:13.5px;font-weight:700;fill:#1C1C1C')+T(x,y+3,nm[1],'font-size:13.5px;font-weight:700;fill:#1C1C1C')+T(x,y+21,ex,`font-size:10.5px;fill:${G}`)+`<rect x="${(x-tag.length*3.3-10).toFixed(1)}" y="${(y+30).toFixed(1)}" width="${(tag.length*6.6+20).toFixed(1)}" height="18" rx="9" fill="#EEF1FB"/>`+T(x,y+43,tag,`font-size:10.5px;font-weight:600;fill:${N}`);});
   s+=`</svg>`;
   return `<div class="kfx kfx-flow"><div class="kfx-a"><h3 class="kx-h3">A fragmented home care ecosystem</h3>
-  <div class="kff kfe"><div class="kff-in">${s}</div></div><p class="kff-hint">Scroll sideways →</p>
-  <p class="kx-frag-x"><b>No single home care service</b> manages the home end to end. <span class="kx-frag-st"><b>68%</b> of people we surveyed decide, find and remember servicing themselves.</span></p></div></div>`;
+  <div class="kfe-row"><div class="kff kfe"><div class="kff-in">${s}</div></div>
+  <div class="kfe-side"><p class="kfe-n">68<small>%</small></p><p class="kfe-t">of people we surveyed decide, find and remember servicing themselves.</p><p class="kfe-x"><b>No single home care service</b> manages the home end to end.</p></div></div><p class="kff-hint">Scroll sideways →</p></div></div>`;
 }
 
 /* Klockit · service core and periphery, and a compact business model */
