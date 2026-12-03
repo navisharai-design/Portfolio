@@ -2965,6 +2965,10 @@ html body #page#page#page#page#page#page#page#page#page.kllight #pContent articl
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kes p{margin:4px 0 0!important;font-size:12.5px!important;line-height:1.45!important;color:#55524B!important}
 @media (max-width:760px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kes{grid-template-columns:minmax(0,1fr)}}
 html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvb{grid-template-columns:repeat(3,minmax(0,220px))!important;justify-content:start;column-gap:clamp(40px,6vw,96px)!important}@media (max-width:600px){html body #page#page#page#page#page#page#page#page#page.kllight #pContent article .kvb{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:14px!important}}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kfl-pg{grid-template-columns:minmax(0,1fr)!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kfl-paper{max-width:360px!important}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kes p i{display:block;margin:8px 0 2px;font:700 10px/1.3 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#253EAB}
+html body #page#page#page#page#page#page#page#page#page.kllight #pContent .kes p i:first-child{margin-top:2px;color:#B23B2E}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14905,9 +14909,9 @@ function kxFleetStd(){
   const V=[['Aadhaar e-KYC','Verified'],['Police clearance','Valid till Mar 2027'],['Skill-tested','By a Klockit lead engineer']];
   return `<div class="kfl">
     <div class="kfl-a"><p class="kfl-k">Standardising the audit</p>
-      <div class="kfl-paper" role="img" aria-label="Illustrative home audit checklist on paper: four areas with five measured checks each, water and electrical already ticked, with a handwritten note naming the tool used for each area.">
+      <div class="kfl-paper" role="img" aria-label="Illustrative home audit checklist on paper: water, electrical, structure and appliance checks, with water and electrical already ticked.">
         <p class="kfl-pt">HOME AUDIT CHECKLIST:</p>
-        ${A.map(([a,t,items],i)=>`<div class="kfl-pg"><ul>${items.slice(0,3).map(x=>`<li class="${i<2?'on':''}"><i aria-hidden="true">${i<2?'<svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3 6-6.6"/></svg>':''}</i><span>${x}</span></li>`).join('')}</ul><div class="kfl-pn" aria-hidden="true"><svg viewBox="0 0 90 60"><path d="M4 46c14 2 20-30 34-30 10 0 6 22-4 18-9-4 10-24 50-26"/></svg><em>${a}<br>${t.toLowerCase()}</em></div></div>`).join('')}
+        ${A.map(([a,t,items],i)=>`<div class="kfl-pg"><ul>${items.slice(0,3).map(x=>`<li class="${i<2?'on':''}"><i aria-hidden="true">${i<2?'<svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3 6-6.6"/></svg>':''}</i><span>${x}</span></li>`).join('')}</ul></div>`).join('')}
       </div>
     </div>
     <div class="kfl-t"><p class="kfl-k">Trust at the door</p>
@@ -16092,7 +16096,7 @@ function klockitCaseHTML(){
     ${kxReport()}
     <h3 class="kx-h3"><i class="kx-step">05</i>Expert standards <small class="kx-lab">Proposed</small></h3>
     ${kxFleetStd()}
-    <div class="kes">${[['No upsells','Experts earn the same whether or not a part is replaced'],['Genuine parts','The old part is photographed beside the new sealed one before billing'],['30-day warranty','If a repair fails, Klockit fixes it free, even if the expert has moved on']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+    <div class="kes">${[['No upsells','<i>What happened</i> People agreed to repairs they couldn’t check, and wondered: “Will they upsell me?”<i>What Klockit does</i> Experts earn the same whether or not a part is replaced, so there is nothing to push.'],['Genuine parts','The old part is photographed beside the new sealed one before billing'],['30-day warranty','If a repair fails, Klockit fixes it free, even if the expert has moved on']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <h3 class="kx-h3"><i class="kx-step">06</i>Before and with Klockit</h3>
     ${kxCompare()}
     <h3 class="kx-h3"><i class="kx-step">07</i>Try the app</h3>
