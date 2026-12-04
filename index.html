@@ -16484,6 +16484,7 @@ function klockitCaseHTML(){
 
   <section class="kxs kl-f" id="kl-context">
     ${kxFrag()}
+    ${kdAsset()}
     <div class="kl-ctx-c"><span>In short</span><p>Klockit proposes a system that <b>takes home care off the household</b>.</p></div>
   </section>
 
@@ -16678,7 +16679,7 @@ function kxSecWrap(){
   art.querySelectorAll(':scope > section.kl-f').forEach(sec=>{
     const kids=[...sec.children]; if(!kids.length) return;
     const groups=[]; let cur=[];
-    kids.forEach(el=>{ if((el.classList.contains('kx-h3')||el.classList.contains('khl-band')||el.classList.contains('kst-q')||el.classList.contains('kl-ctx-c')) && cur.length && !cur.every(c=>c.classList.contains('kl-what-logo')||c.classList.contains('kl-what-h'))){ groups.push(cur); cur=[]; } cur.push(el); });
+    kids.forEach(el=>{ if((el.classList.contains('kx-h3')||el.classList.contains('khl-band')||el.classList.contains('kst-q')||el.classList.contains('kd-asset')) && cur.length && !cur.every(c=>c.classList.contains('kl-what-logo')||c.classList.contains('kl-what-h'))){ groups.push(cur); cur=[]; } cur.push(el); });
     if(cur.length) groups.push(cur);
     groups.forEach(gr=>{ const g=document.createElement('div'); g.className='kx-sec'; gr[0].before(g); gr.forEach(e=>g.appendChild(e)); });
   });
