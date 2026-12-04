@@ -3315,6 +3315,16 @@ html body #page#page#page#page#page#page#page#page#page#page #pContent article .
 html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-m{margin-top:6px!important;padding:6px 9px!important;font-size:12px!important;line-height:1.35!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-core .kp5-h b{font-size:18px!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-key{margin-top:10px!important}
+
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w{margin-top:22px;padding-top:18px;border-top:1px solid #E3E1DA}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-wk{margin:0 0 12px!important;font:700 11px/1.2 'Hanken Grotesk',sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#253EAB!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w ol{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w li{margin:0!important;display:flex;gap:10px;padding:14px 16px;background:#F2F4FC;border-radius:12px!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w li > span{flex:none;font:600 12px/1.5 ui-monospace,Menlo,monospace;color:#253EAB}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w b{display:block;font:700 15px/1.25 'Hanken Grotesk',sans-serif!important;color:#1C1C1C!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#6F80D6}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w p{margin:6px 0 0!important;font-size:13px!important;line-height:1.45!important;color:#3A3832!important}
+@media (max-width:1000px){html body #page#page#page#page#page#page#page#page#page#page #pContent article .kp5-w ol{grid-template-columns:minmax(0,1fr)}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -15842,15 +15852,20 @@ function kxDiff(){
   <p class="kh-ph">From our competitor teardown; services change, and the dots are our reading, not an audit.</p>`;
 }
 function kxFive(){
-  const card=(k,t,lv,c,pts,m)=>`<div class="kp5-c kp5-${k} ${c}"><p class="kp5-h"><b>${t}</b><span>${lv}</span></p><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="kp5-m"><i>For Klockit</i>${m}</p></div>`;
+  const card=(k,t,lv,c,pts,m)=>`<div class="kp5-c kp5-${k} ${c}"><p class="kp5-h"><b>${t}</b><span>${lv}</span></p><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   return `<div class="kp5" role="group" aria-label="Porter's five forces for urban home care in India, and what each means for Klockit">
     ${card('t','Threat of substitutes','High','hi',['Inertia: the small leak ignored until it breaks','DIY, the watchman, or the plumber on WhatsApp'],'Show the cost of waiting early (412 ppm TDS, 38% wall moisture); win the remote caretaker, whom local help can’t serve')}
     ${card('l','Supplier power · technicians','Medium–high','mh',['Skilled multi-trade technicians are scarce','They earn more on commission-heavy apps or cash jobs'],'Visits planned weeks ahead and grouped by society give dense routes, so flat pay works without upsells')}
-    <div class="kp5-c kp5-core"><p class="kp5-h"><b>Competitive rivalry</b><span>High</span></p><ul><li>Urban Company leads on-demand services</li><li>NoBroker and MyGate own apartment gates</li><li>Croma ZipCare and brands sell appliance AMCs</li><li>Local technicians win on speed and price</li></ul><p class="kp5-m"><i>For Klockit</i>Don’t race on cheap, fast repairs. Compete on accountability and prevention: the Home Passport becomes the home’s system of record</p></div>
+    <div class="kp5-c kp5-core"><p class="kp5-h"><b>Competitive rivalry</b><span>High</span></p><ul><li>Urban Company leads on-demand services</li><li>NoBroker and MyGate own apartment gates</li><li>Croma ZipCare and brands sell appliance AMCs</li><li>Local technicians win on speed and price</li></ul></div>
     ${card('r','Buyer power','High','hi',['Switching costs are near zero','Wary of subscriptions; won’t pay before seeing value'],'Enter with a quick fix or free audit, not a cold plan. Once the home’s records live in the Home Passport, switching means losing them')}
     ${card('b','Threat of new entrants','Medium','md',['A booking app is cheap to launch','A verified field operation with standard diagnostics, parts and quality checks is hard to build'],'The moat is the field operation and the home record, not the app')}
   </div>
-  <div class="kp5-key"><span><i class="hi"></i>High</span><span><i class="mh"></i>Medium–high</span><span><i class="md"></i>Medium</span><em>Each line is a force pressing on rivalry. Ratings are our reading of the market.</em></div>`;
+  <div class="kp5-key"><span><i class="hi"></i>High</span><span><i class="mh"></i>Medium–high</span><span><i class="md"></i>Medium</span><em>Each line is a force pressing on rivalry. Ratings are our reading of the market.</em></div>
+  <div class="kp5-w"><p class="kp5-wk">What this means for Klockit</p><ol>${[
+    ['Own the system of record','Against rivalry and buyer switching','Once a home’s electrical, water, appliance and structural readings live in the Home Passport, switching to a random technician means losing its maintenance history and warranty proof. Data creates retention.'],
+    ['Win the remote caretaker','Underserved by substitutes','Local plumbers and standard apps break down when the payer lives in another city or country: NRIs, or children looking after their parents’ home. Split approvals and timestamped photo proof serve a segment willing to pay more.'],
+    ['From repair margin to predictable prevention','Easing supplier pressure','Preventive visits are scheduled weeks ahead from reading intervals, not as emergencies, so Klockit can group them by apartment society. Technicians get dense, predictable routes without relying on upsell commissions.']
+  ].map(([t,f,d],i)=>`<li><span>0${i+1}</span><div><b>${t}</b><em>${f}</em><p>${d}</p></div></li>`).join('')}</ol></div>`;
 }
 function kxBMC(){
   const B=[['kp','Key partners',['Verified experts, paid per visit, with steady, planned work','Verified parts vendors: genuine, traceable spares','Filter suppliers','Societies and RWAs','Brands and retailers','Recyclers for buy-back']],
