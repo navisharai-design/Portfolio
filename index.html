@@ -16407,11 +16407,10 @@ function kxGrowth(){
   s+=`<circle cx="900" cy="260" r="430" fill="url(#kgwG)"/>`;
   const G=[[410,'GATE 1','Audits that become plans','Experts trained, with ID'],[748,'GATE 2','Renewals hold','More systems added']];
   G.forEach(([x,g,t,t2])=>{ s+=`<path d="M${x} 106V490" stroke="${K}" stroke-opacity=".45" stroke-dasharray="4 5"/>`+T(x,56,g,`fill:${K};font-size:10.5px;font-weight:700;letter-spacing:1.6px`)+T(x,74,t,`fill:${M};font-size:11px`)+T(x,89,t2,`fill:${M};font-size:11px`); });
-  for(let i=0;i<C.length;i++){ const [x,r]=C[i], [px,pr]=i?C[i-1]:[70,22];
-    const y0=cy-pr, y1=cy-r, mx=(px+x)/2, top=Math.min(y0,y1)-34;
-    s+=`<path d="M${px} ${y0}C${px+20} ${top} ${x-20} ${top} ${x} ${y1}" fill="none" stroke="${M}" stroke-width="1.3"/>`+ar(mx,top+9,0);
-    if(i){ const b0=cy+pr, b1=cy+r, bot=Math.max(b0,b1)+30; s+=`<path d="M${x} ${b1}C${x-20} ${bot} ${px+20} ${bot} ${px} ${b0}" fill="none" stroke="${M}" stroke-width="1.1" stroke-dasharray="3 4"/>`+ar(mx,bot-8,180); }
-  }
+  const pt=(x,r,a)=>[x+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+  const link=(x0,r0,a0,x1,r1,a1,lift,dash)=>{ const [ax,ay]=pt(x0,r0,a0),[bx,by]=pt(x1,r1,a1),qx=(ax+bx)/2,qy=Math.min(ay,by)-lift,ang=Math.atan2(by-qy,bx-qx)*180/Math.PI;
+    return `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="${M}" stroke-width="1.4"${dash?' stroke-dasharray="3 4"':''}/>`+ar(bx.toFixed(1),by.toFixed(1),ang.toFixed(1)); };
+  s+=link(70,24,-30,250,98,-150,40)+link(250,98,-35,575,124,-145,62)+link(575,124,-35,935,142,-145,62);
   s+=`<circle cx="70" cy="${cy}" r="22" fill="#fff" stroke="${Y}" stroke-width="3"/>`+T(70,cy+4,'HOMES',`fill:${K};font-size:9px;font-weight:700;letter-spacing:1px`);
   s+=T(70,136,'Social · referrals',`fill:${M};font-size:10.5px`)+T(70,150,'retail · RWAs',`fill:${M};font-size:10.5px`);
   C.forEach(([x,r,h,n,ls,stt,st])=>{
@@ -16425,13 +16424,13 @@ function kxGrowth(){
     s+=`<rect x="${x-w/2}" y="${cy+r-12}" width="${w}" height="24" rx="12" fill="${st==='core'?B:'#fff'}" stroke="${st==='core'?B:K}" stroke-width="1"${st==='far'?' stroke-dasharray="4 3"':''}/>`+T(x,cy+r+4,stt,`fill:${st==='core'?'#fff':K};font-size:10.5px;font-weight:600`);
   });
   s+=`<circle cx="410" cy="182" r="20" fill="${K}"/>`+T(410,186,'TEST',`fill:#fff;font-size:9px;font-weight:700;letter-spacing:1px`);
-  s+=`<path d="M935 ${cy-140}C960 ${cy-170} 1120 ${cy-150} 1140 ${cy-36}" fill="none" stroke="${M}" stroke-width="1.1" stroke-dasharray="3 4"/>`+ar(1140,cy-38,85);
-  s+=`<circle cx="1140" cy="${cy}" r="36" fill="#fff" stroke="${K}" stroke-width="1.2" stroke-dasharray="4 4"/>`+T(1140,cy-3,'LATER',`fill:${K};font-size:9px;font-weight:700;letter-spacing:1px`)+T(1140,cy+11,'Industry B2B',`fill:${M};font-size:9.5px`)+T(1140,cy+58,'Gate 3:',`fill:${M};font-size:10px`)+T(1140,cy+72,'B2B partners',`fill:${M};font-size:10px`);
+  s+=link(935,142,-22,1140,38,-165,26,true);
+  s+=`<circle cx="1140" cy="${cy}" r="36" fill="#fff" stroke="${K}" stroke-width="1.2" stroke-dasharray="4 4"/>`+T(1140,cy-3,'LATER',`fill:${K};font-size:9px;font-weight:700;letter-spacing:1px`)+T(1140,cy+11,'Industry B2B',`fill:${M};font-size:9.5px`)+T(1146,cy-62,'Gate 3:',`fill:${M};font-size:10px`)+T(1146,cy-48,'B2B partners',`fill:${M};font-size:10px`);
   const badge=(x,y,t,c)=>{ const w=Math.round(t.length*6.2+22); return `<g><rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12" fill="${c==='y'?Y:c==='b'?B:'#fff'}" stroke="${c?'none':L}"/>${T(x,y+4,t,`fill:${c==='b'?'#fff':K};font-size:10.5px;font-weight:600`)}</g>`; };
   s+=badge(250,426,'Repairs at rate card','y')+T(250,454,'Money in',`fill:${M};font-size:10.5px`);
   s+=badge(575,446,'Annual plans','b')+badge(575,476,'Filters','y')+T(575,504,'Money in',`fill:${M};font-size:10.5px`);
   s+=badge(935,470,'Home management fee','b')+badge(935,500,'Retail commission','')+T(935,528,'Money in',`fill:${M};font-size:10.5px`);
-  s+=`<path d="M1140 ${cy+36}V552H70V${cy+22}" fill="none" stroke="${K}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="5 5"/>`+ar(70,cy+30,-90);
+  s+=`<path d="M1140 ${cy+37}V552H70V${cy+25}" fill="none" stroke="${K}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="5 5"/>`+ar(70,cy+24,-90)+ar(1000,552,180)+ar(240,552,180);
   s+=`<circle cx="745" cy="552" r="38" fill="#fff" stroke="${B}" stroke-width="3"/>`+T(745,549,'CARE DESK',`fill:${B};font-size:8.5px;font-weight:700;letter-spacing:.8px`)+T(745,562,'&amp; DATA',`fill:${B};font-size:8.5px;font-weight:700;letter-spacing:.8px`);
   s+=T(400,545,'Every visit feeds the next',`fill:${M};font-size:11px`);
   s+=`<path d="M70 610H560" stroke="${K}" stroke-width="1.2"/><path d="M640 610H1140" stroke="${K}" stroke-width="1.2"/>`+ar(70,610,180)+ar(560,610,0)+ar(640,610,180)+ar(1140,610,0);
