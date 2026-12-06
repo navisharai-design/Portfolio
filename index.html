@@ -3384,6 +3384,7 @@ html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role 
 html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role-tm li::marker{content:none}
 html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role-tm li i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #DAD8E8;color:#253EAB;font-style:normal;font-size:12px!important;font-weight:700;letter-spacing:.04em}
 @media (max-width:900px){html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role{grid-template-columns:minmax(0,1fr);gap:12px}}
+html body #page#page#page#page.hbdark .hb2.rt2.rt2.rt2 .hs.rx.rx-wide .hs-b>.hh{max-width:none!important;text-wrap:pretty}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14234,7 +14235,7 @@ function policeCaseHTML(){
   const lvl = (n,t) => `<div class="lvl"><span>LVL ${n}:</span><b>${t}</b></div>`;
   const sec = (k,h,body,id) => `<section class="hs"${id?` id="${id}"`:''}><span class="eyebrow">${k}</span><div class="hs-b"><h3 class="hh">${h}</h3>${body}</div></section>`;
 
-  const RXH=h=>{ if(h.includes('<em>')) return h; const m=h.match(/^(.{10,}?[.,:])\s+(.+)$/); return m?`${m[1]} <em>${m[2]}</em>`:h; };
+  const RXH=h=>{ if(h.startsWith('!')) return h.slice(1); if(h.includes('<em>')) return h; const m=h.match(/^(.{10,}?[.,:])\s+(.+)$/); return m?`${m[1]} <em>${m[2]}</em>`:h; };
   const RX=(k,h,body,o={})=>`<section class="hs rx${o.c?' '+o.c:''}"><span class="eyebrow">${k}</span><div class="hs-b"><h3 class="hh">${RXH(h)}</h3>${o.l?`<p class="rx-lede">${o.l}</p>`:''}${body}</div></section>`;
   const RC=(items,n)=>`<div class="rx-cards" style="--n:${n||items.length}">${items.map(it=>`<div class="rx-card${it.hl?' hl':''}">${it.k?`<span class="rx-k">${it.k}</span>`:''}${it.n?`<b class="rx-n">${it.n}</b>`:''}${it.t?`<b class="rx-t">${it.t}</b>`:''}${it.p?`<p>${it.p}</p>`:''}${it.ul?`<ul>${it.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${it.f?`<span class="rx-f">${it.f}</span>`:''}</div>`).join('')}</div>`;
   const RS=(b,t)=>`<div class="rx-stat"><b>${b}</b><span>${t}</span></div>`;
@@ -14247,9 +14248,9 @@ function policeCaseHTML(){
     ['Discipline','Human behaviour study'],['Team','Diya, Navisha, Sanchi, Sowmya'],['Timeline','5 weeks'],['Context','Human Behaviour &amp; Strategy, NID · Mentor: S Guruprasad'],['Methods','Ethnography · Fly on the wall · Simulation · Fishbone']])}
   <div class="hb-cover">${policeCover()}</div>
   <div id="hb-context"></div>
-  ${RX('Context','Constant wireless broadcasts disrupt the front desk during rush hours, dividing the officer’s attention and worsening the complainant’s experience',`<span class="rx-sub">Areas of investigation</span>${RC([{k:'Police stations',p:'Gandhinagar &amp; Ahmedabad'},{k:'Control rooms',p:'State and District Control Room'},{k:'Offices',p:'Workshop &amp; DSP Office'}])}`)}
+  ${RX('Context','!Constant wireless broadcasts disrupt the front desk during rush hours, dividing the officer’s attention and worsening the complainant’s experience',`<span class="rx-sub">Areas of investigation</span>${RC([{k:'Police stations',p:'Gandhinagar &amp; Ahmedabad'},{k:'Control rooms',p:'State and District Control Room'},{k:'Offices',p:'Workshop &amp; DSP Office'}])}`,{c:'rx-wide'})}
   ${RX('Design brief','How might we <em>enable the information-receiving behaviour of the front desk officer</em> when he is attending the wireless, and <em>empower him to respond better</em> to a complainant?','',{c:'rx-hero'})}
-  ${RX('Approach','Five weeks, from slow ethnography to a working pilot',`<div class="kz-proc rt-proc"><figure class="kx-fig">${rtDD()}</figure></div>`)}
+  ${RX('Approach','!Five weeks, from slow ethnography to a working pilot',`<div class="kz-proc rt-proc"><figure class="kx-fig">${rtDD()}</figure></div>`)}
 
   <div id="hb-research"></div>
   ${RX('Spatial &amp; functional mapping','Six hours of entry-flow mapping pointed us to the front desk',`<div class="rt-map"><figure class="fig rt-fp">${rtFloor()}<figcaption>Entry flows</figcaption></figure><div class="phs n3 rt-ph"><figure class="ph"><img src="${IMG.rtp_filing}" alt="Filing complaint" loading="lazy"><figcaption>Filing complaint</figcaption></figure><figure class="ph"><img src="${IMG.rtp_interact}" alt="Interacting with the desk officer" loading="lazy"><figcaption>Interacting with the desk officer</figcaption></figure><figure class="ph"><img src="${IMG.rtp_water}" alt="Drinking water" loading="lazy"><figcaption>Drinking water</figcaption></figure><figure class="ph"><img src="${IMG.rtp_waiting}" alt="Waiting area" loading="lazy"><figcaption>Waiting area</figcaption></figure><figure class="ph"><img src="${IMG.rtp_docu}" alt="Documentation" loading="lazy"><figcaption>Documentation</figcaption></figure><figure class="ph"><img src="${IMG.rtp_ctrl}" alt="Controller area" loading="lazy"><figcaption>Controller area</figcaption></figure></div></div><div class="rx-pso"><span class="rx-sub">Why the front desk</span>${RC([{n:'01',t:'Highest density area'},{n:'02',t:'First point of contact'},{n:'03',t:'Consistent structure across different stations'}])}</div>`)}
