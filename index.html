@@ -18661,6 +18661,7 @@ document.querySelectorAll('.pcd:not([data-b])').forEach((sec,k)=>{sec.dataset.b=
       if(!a||!b||!arw) return; const ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect(), rc=c.getBoundingClientRect();
       if(!rc.width) return; const gap=rb.left-ra.right, re=c.classList.contains('hf-re'), w=Math.max(re?110:28,gap-(re?32:28));
       c.style.width=w+'px';
+      const lt=c.querySelector('.hf-re-t'); if(lt){ lt.style.fontSize=''; const fs=parseFloat(getComputedStyle(lt).fontSize), lw=lt.scrollWidth; if(lw>w-8) lt.style.fontSize=Math.max(13,fs*(w-8)/lw).toFixed(1)+'px'; }
       const r2=c.getBoundingClientRect(), ar=arw.getBoundingClientRect();
       const midX=(ra.right+rb.left)/2, midY=((ra.top+ra.bottom)/2+(rb.top+rb.bottom)/2)/2;
       c.style.transform='translate('+(midX-(r2.left+r2.width/2)).toFixed(1)+'px,'+(midY-(ar.top+ar.height/2)).toFixed(1)+'px)'; });
