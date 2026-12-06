@@ -3447,6 +3447,7 @@ html body #page#page#page#page#page#page#page#page#page#page #pContent .dlx .vt-
 html body #page#page#page#page#page#page#page#page#page#page #pContent .dlx .vt-stat b{margin:0!important;padding-left:2px}
 html body #page#page#page#page#page#page#page#page#page#page #pContent .dlx .vt-stat svg.seg{display:block!important;width:96px!important;max-width:96px!important;height:28px!important;margin:16px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;outline:0!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent .dlx .vt-stat span{margin-top:14px!important;max-width:24ch}
+@media (min-width:861px){html body #page#page#page#page#page#page#page#page#page#page #pContent .kpr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)!important;max-width:none!important}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -15209,7 +15210,8 @@ function kxCorePeri(){
 function kxQR(){ let s=''; const n=21; for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const f=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7); let on; if(f){ const a=x>=n-7?x-(n-7):x, b=y>=n-7?y-(n-7):y; on=a===0||a===6||b===0||b===6||(a>=2&&a<=4&&b>=2&&b<=4); } else on=((x*7+y*13+x*y)%5)<2; if(on) s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`; } return `<svg viewBox="0 0 21 21" class="kx-qr" aria-hidden="true">${s}</svg>`; }
 function kxPricing(){
   const T=[
-    ['Convert','Free home audit','Free','Start with Instant: reactive fixes, paid per visit at standard rate-card prices. The free audit is offered on that visit and booked for later.',''],
+    ['Reactive care','Instant visits','Per visit','Fixes when something breaks, at standard rate-card prices.',''],
+    ['Convert','Free home audit','Free','Offered on the Instant visit and booked for later.',''],
     ['For self-managers','Annual Longevity plan','Yearly','Paid once a year. Cancel any time: no lock-in.','on'],
     ['For remote caretakers','Quarterly Steward plan','Quarterly','Paid every three months. Pause or cancel any time: no lock-in.','']];
   return `<div class="kpr">${T.map(([k,n,p,d,c],i)=>`<div class="kpr-c ${c}"><span>${String(i+1).padStart(2,'0')} · ${k}</span><b>${n}</b><em>${p}</em><p>${d}</p></div>`).join('<i class="kpr-a" aria-hidden="true">→</i>')}</div>`;
@@ -15229,8 +15231,7 @@ function kxRaci(){
     ['Save readings, set the next check','To the home dashboard',['I','I','C','','A/R']]];
   const cell=v=>v?`<td><span class="krc-c krc-${v.replace('/','')}" title="${({R:'Responsible',A:'Accountable',C:'Consulted',I:'Informed','A/R':'Accountable and responsible'})[v]}">${v}</span></td>`:'<td><span class="krc-e" aria-label="Not involved">·</span></td>';
   return `<div class="krc"><div class="krc-scroll"><table class="krc-t"><thead><tr><th scope="col">Free home audit</th>${R.map(r=>`<th scope="col">${r}</th>`).join('')}</tr></thead><tbody>${T.map(([t,d,v],i)=>`<tr><th scope="row"><div class="krc-r"><i>${String(i+1).padStart(2,'0')}</i><b>${t}</b><small>${d}</small></div></th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table></div>
-  <div class="krc-lg"><span><span class="krc-c krc-R">R</span>Responsible: does the work</span><span><span class="krc-c krc-A">A</span>Accountable: owns the outcome</span><span><span class="krc-c krc-C">C</span>Consulted</span><span><span class="krc-c krc-I">I</span>Informed</span></div>
-  <p class="kh-ph">Proposed: one accountable owner per step, so nothing in the audit waits on a single person.</p></div>`;
+  <div class="krc-lg"><span><span class="krc-c krc-R">R</span>Responsible: does the work</span><span><span class="krc-c krc-A">A</span>Accountable: owns the outcome</span><span><span class="krc-c krc-C">C</span>Consulted</span><span><span class="krc-c krc-I">I</span>Informed</span></div></div>`;
 }
 function kxBlueprint(){
   const I=t=>`<b class="kbp-ei">Instant:</b> ${t}`, L=t=>`<b class="kbp-el">Longevity:</b> ${t}`;
@@ -16695,7 +16696,7 @@ function klockitCaseHTML(){
   <section class="kxs kl-f" id="kl-runs">
     <h3 class="kx-h3"><i class="kx-step">01</i>Service blueprint</h3>
     ${kxBlueprint()}
-    <h3 class="kx-h3"><i class="kx-step">02</i>Who does what in the free home audit <small class="kx-lab">Proposed</small></h3>
+    <h3 class="kx-h3"><i class="kx-step">02</i>RACI matrix: who does what in the free home audit <small class="kx-lab">Proposed</small></h3>
     ${kxRaci()}
   </section>
 
