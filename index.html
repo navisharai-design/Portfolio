@@ -3372,6 +3372,8 @@ html body #page .hb-side .hb-tl-pop{bottom:auto!important;top:calc(100% + 8px)!i
 #page.pxlight p.px-ws-c{max-width:none!important;width:100%;margin-left:0!important;margin-right:0!important;font-size:12.5px!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent article .kbx .kx-beta.kbx-ph{margin:20px 0 0!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent article .ke-four.ke-uni{margin:24px 0 22px!important;padding-top:0!important;border-top:0!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent article .ke-four.ke-uni{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:640px){html body #page#page#page#page#page#page#page#page#page#page #pContent article .ke-four.ke-uni{grid-template-columns:minmax(0,1fr)!important}}
 html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px 0 0!important;padding:0!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role>div{background:#fff;border:1px solid #E6E1D8;border-radius:18px;padding:22px;min-width:0;width:auto!important;max-width:none!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role-k{display:block;margin:0 0 10px;font-size:12px!important;font-weight:700;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#253EAB}
@@ -3391,6 +3393,12 @@ html body #page#page#page#page#page#page#page#page#page#page #pContent .cs-role.
 html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role.kn-role-2{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
 html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role.kn-role-2>div:first-child ul{columns:2;column-gap:28px}
 @media (max-width:900px){html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role.kn-role-2{grid-template-columns:minmax(0,1fr)!important}html body #page#page#page#page#page#page#page#page#page#page #pContent #kl-rolestrip .kn-role.kn-role-2>div:first-child ul{columns:1}}
+html body #page#page#page#page#page#page#page#page#page#page #pContent .ls-learn .ls-g .ls-k{display:block;margin:0 0 20px!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent .ls-learn .ls-g ul{display:grid!important;gap:20px!important;margin:0!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent .ls-learn .ls-g li{margin:0!important;line-height:1.6!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent .ls-learn .ls-ty .ls-t{margin:24px 0 0!important}
+html body #page#page#page#page#page#page#page#page#page#page #pContent .ls-learn .ls-ty{margin:0!important}
+@media (max-width:900px){html body #page#page#page#page#page#page#page#page#page#page #pContent .ls-learn .ls-ty{margin-top:32px!important}}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -16655,7 +16663,7 @@ function klockitCaseHTML(){
     <details class="kx-more"><summary>See the pop-up kit</summary>${kxKit()}</details>
     <h3 class="kx-h3"><i class="kx-step">03</i>What visitors said</h3>
     <div class="ke-four ke-uni">
-      ${[['100','%','Said they would get a health report and an annual maintenance plan',100,['0%','100%']],['4.5','/5','Average rating',87.5,['1','5']],['90','%','Customer satisfaction (CSAT): 9 of 10 rated 4 or 5',90,['0%','100%']],['5.5','','Benefits each person valued, on average',null,null]].map(([n,u,t,v,ax])=>`<div class="ke-s"><b>${n}<small>${u}</small></b>${v!=null?`<div class="ke-g sm"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div>`:'<div class="ke-g sm ke-none"></div><div class="ke-ax"><span>count, no fixed scale</span></div>'}<p>${t}</p></div>`).join('')}
+      ${[['100','%','Said they would get a health report and an annual maintenance plan',100,['0%','100%']],['4.5','/5','Average rating',87.5,['1','5']],['90','%','Customer satisfaction (CSAT): 9 of 10 rated 4 or 5',90,['0%','100%']]].map(([n,u,t,v,ax])=>`<div class="ke-s"><b>${n}<small>${u}</small></b>${v!=null?`<div class="ke-g sm"><i style="width:${v}%"></i><em style="left:${v}%"></em></div><div class="ke-ax"><span>${ax[0]}</span><span>${ax[1]}</span></div>`:'<div class="ke-g sm ke-none"></div><div class="ke-ax"><span>count, no fixed scale</span></div>'}<p>${t}</p></div>`).join('')}
     </div>
     <div class="kxl"><b>Not tested yet</b><p><span>Plan price</span>People paid for the pop-up, but no yearly plan price was tested.</p><p><span>Audit tools</span>Which meters the expert carries, how accurate they are and how long readings take still need research.</p></div>
   </section>
