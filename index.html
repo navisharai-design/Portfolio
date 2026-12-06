@@ -3361,6 +3361,15 @@ html body #page .hb-side .hb-tl-h svg{flex:none;width:14px;height:14px;fill:none
 html body #page .hb-side .hb-tools li{display:block!important;padding:1px 0 1px 21px!important}
 
 html body #page .hb-side .hb-tl-pop{bottom:auto!important;top:calc(100% + 8px)!important}
+
+/* Chirpmonks: adoption workshop */
+#page.pxlight .px-ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+#page.pxlight .px-ws figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#EEF4F5}
+#page.pxlight .px-ws img{width:100%;height:100%;object-fit:cover;display:block}
+#page.pxlight .px-ws-c{margin:8px 0 18px;font-size:12.5px;color:#6E6A61;text-align:center}
+@media (max-width:600px){#page.pxlight .px-ws{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#page.pxlight .px-ws figure:last-child{grid-column:1/-1;aspect-ratio:4/3}}
+
+#page.pxlight p.px-ws-c{max-width:none!important;width:100%;margin-left:0!important;margin-right:0!important;font-size:12.5px!important}
 </style><style id="pp-case-css">
 /* ===================== PocketPal case: editorial, diagram-led ===================== */
 /* type scale: eyebrow 12 mono · key message 30–54 · sub 22–34 · body 16 · caption 13 */
@@ -14695,6 +14704,10 @@ function pixCaseHTML(){
   <p class="pr-lab pr-labo">The outcome <span aria-hidden="true">↘</span></p>
   ${sec('The outcome','Consistency without rigidity.',`<div class="pr-out">${[[75,'Brand consistency','More product web pages using illustrations in one consistent style, compared with before','#3F8F99'],[60,'Time to create','Less time for the team to decide on an illustration, compared with before','#3F8F99'],[90,'Adoption','Of the design team using the system within six months','#3F8F99']].map(([v,t,d,c])=>`<div class="pr-oc"><span class="pr-stk">${t}</span><b>${v}%</b><div class="pr-ob" style="--c:${c}" role="img" aria-label="${v}%">${Array.from({length:24},(_,k)=>`<i class="${k<Math.round(v*24/100)?'on':''}"></i>`).join('')}</div><p>${d}</p></div>`).join('')}</div><p class="pr-outn">Tracked by SurveySparrow’s design team over the six months after handover. These results gave the team <span>a shared base for every new illustration.</span></p>
 
+    <span class="cm-sub">Workshop for adoption</span>
+    <p>To help the team adopt the system, we ran a clay workshop: people built Chirpmonks by hand from the same simple shapes, before using them on screen.</p>
+    <div class="px-ws">${[['px-ws-1','A Chirpmonk in clay, made from a reference on screen'],['px-ws-2','A team member’s own character, built from the brand shapes'],['px-ws-3','Finishing a Chirpmonk at the workshop']].map(([f,a])=>`<figure><img src="assets/${f}.webp" alt="${a}" loading="lazy"></figure>`).join('')}</div>
+    <p class="px-ws-c">Clay workshop with the SurveySparrow team, for illustration adoption.</p>
     <p>The handover was the Chirpmonks guidelines book, SurveySparrow’s brand illustration book. It documents every character and the components it’s built from, so the next designer can assemble a new Chirpmonk without starting from scratch.</p>
     <span class="cm-sub">What’s inside the guidelines</span>
     <ol class="cm-steps toc">${[['Defining our brand','Who we are, why an illustration system, brand values, voice and tone, persona and personality'],['Design elements','Identity and editorial style'],['Illustration guidelines','Shape language, anatomy and characters'],['Harris','The mascot: construction, turnaround, wings, feet, posing'],['Stylisation','How far to push the style, and where to stop']].map(([t,d],i)=>`<li><i>${i+1}</i><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
